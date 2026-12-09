@@ -222,6 +222,15 @@
   .points li { position: relative; padding: 8px 0 8px 22px; font-size: 17px; border-bottom: 1px solid var(--line); }
   .points li:last-child { border-bottom: 0; }
   .points li::before { content: ""; position: absolute; left: 4px; top: 18px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+  /* 설명 바로 아래에 붙는 사진 (집 사용 안내·괄사·체크인) */
+  .points li.has-photo { padding-bottom: 14px; }
+  .pt-photos { display: grid; gap: 8px; margin: 10px 0 2px; justify-items: center; }
+  .pt-photos.two { grid-template-columns: 1fr 1fr; align-items: start; justify-items: stretch; }
+  .pt-photos .photo { width: fit-content; max-width: 100%; background: #FFFFFF; border: 1px solid var(--line); }
+  .pt-photos .photo img { width: auto; max-width: 100%; height: auto; max-height: 420px; aspect-ratio: auto; object-fit: contain; background: #FFFFFF; }
+  .pt-photos.two .photo { width: auto; }
+  .pt-photos.two .photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; max-height: none; }
+  .pt-photos .photo-cap { margin-top: 0; padding: 6px 10px 8px; }
   .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .btn-row .btn { margin-top: 0; }
 
@@ -2246,7 +2255,18 @@ var CONFIG = {
         "en": "Enter the code on the keypad, then press Enter. We send the code by message one hour before check-in, around 3 PM.",
         "ja": "キーパッドで暗証番号を入力し、Enterキーを押します。暗証番号はチェックイン1時間前（15時頃）にメッセージでお送りします。",
         "zh": "在密码键盘上输入密码后按Enter。密码会在入住前1小时（下午3点左右）通过消息发送。"
-       }
+       },
+       [
+        [
+         "images/gate-c.jpg",
+         {
+          "ko": "대문 도어락",
+          "en": "Gate keypad",
+          "ja": "ゲートの暗証番号盤",
+          "zh": "大门密码锁"
+         }
+        ]
+       ]
       ],
       [
        {
@@ -2288,30 +2308,18 @@ var CONFIG = {
         "en": "Use the storage room behind the glass door on the left of the main gate, next to the wall. We send the lock code when you ask us to keep your bags.",
         "ja": "門の左（壁の横）のガラス扉の奥の保管スペースをご利用ください。ロックの暗証番号はご依頼時にメッセージでお知らせします。",
         "zh": "请使用大门左侧（墙边）玻璃门内的存放空间。需要寄存时我们会通过消息发送锁的密码。"
-       }
-      ]
-     ]
-    },
-    {
-     "type": "photos",
-     "items": [
-      [
-       "images/gate-c.jpg",
-       {
-        "ko": "대문 도어락",
-        "en": "Gate keypad",
-        "ja": "ゲートの暗証番号盤",
-        "zh": "大门密码锁"
-       }
-      ],
-      [
-       "images/luggage.jpg",
-       {
-        "ko": "짐 보관 유리문",
-        "en": "Luggage storage door",
-        "ja": "荷物預かりの扉",
-        "zh": "行李寄存门"
-       }
+       },
+       [
+        [
+         "images/luggage.jpg",
+         {
+          "ko": "짐 보관 유리문",
+          "en": "Luggage storage door",
+          "ja": "荷物預かりの扉",
+          "zh": "行李寄存门"
+         }
+        ]
+       ]
       ]
      ],
      "cap": true
@@ -3457,79 +3465,90 @@ var CONFIG = {
      "type": "points",
      "items": [
       {
-       "ko": "가장 왼쪽 키 큰 장 에 와인잔, 커피머신, 전기포트, 전자레인지가 있습니다.",
-       "en": "The tall cabinet on the far left holds wine glasses, the coffee machine, the electric kettle and the microwave.",
-       "ja": "一番左の背の高い棚 にワイングラス、コーヒーマシン、電気ケトル、電子レンジがあります。",
-       "zh": "最左侧的高柜 里有酒杯、咖啡机、电热水壶和微波炉。"
+       "t": {
+        "ko": "가장 왼쪽 키 큰 장 에 와인잔, 커피머신, 전기포트, 전자레인지가 있습니다.",
+        "en": "The tall cabinet on the far left holds wine glasses, the coffee machine, the electric kettle and the microwave.",
+        "ja": "一番左の背の高い棚 にワイングラス、コーヒーマシン、電気ケトル、電子レンジがあります。",
+        "zh": "最左侧的高柜 里有酒杯、咖啡机、电热水壶和微波炉。"
+       },
+       "photos": [
+        [
+         "images/kitchen-cabinet.jpg",
+         {
+          "ko": "키 큰 장 (와인잔 · 커피머신)",
+          "en": "Tall cabinet (wine glasses · coffee)",
+          "ja": "食器棚（ワイングラス・コーヒー）",
+          "zh": "高柜（酒杯 · 咖啡机）"
+         }
+        ]
+       ]
       },
       {
-       "ko": "왼쪽에서 두 번째 키 큰 장 이 냉장고입니다(위 냉장, 아래 냉동).",
-       "en": "The second tall cabinet from the left is the refrigerator (fridge above, freezer below).",
-       "ja": "左から2番目の背の高い棚 が冷蔵庫です（上：冷蔵、下：冷凍）。",
-       "zh": "左起第二个高柜 是冰箱（上层冷藏、下层冷冻）。"
+       "t": {
+        "ko": "왼쪽에서 두 번째 키 큰 장 이 냉장고입니다(위 냉장, 아래 냉동).",
+        "en": "The second tall cabinet from the left is the refrigerator (fridge above, freezer below).",
+        "ja": "左から2番目の背の高い棚 が冷蔵庫です（上：冷蔵、下：冷凍）。",
+        "zh": "左起第二个高柜 是冰箱（上层冷藏、下层冷冻）。"
+       },
+       "photos": [
+        [
+         "images/kitchen-fridge.jpg",
+         {
+          "ko": "빌트인 냉장고 (위 냉장 · 아래 냉동)",
+          "en": "Built-in fridge (top fridge · bottom freezer)",
+          "ja": "ビルトイン冷蔵庫（上冷蔵・下冷凍）",
+          "zh": "嵌入式冰箱（上冷藏 · 下冷冻）"
+         }
+        ]
+       ]
       },
       {
-       "ko": "싱크대 상판 은 왼쪽부터 주방 세제 디스펜서, 수전, 수전 레버, 정수기입니다. 서랍장에 식기·냄비·프라이팬·도마, 상부장에 여분 그릇, 하부장에 키친타월·일회용 행주·고무장갑·진공 음식물 쓰레기통이 있습니다.",
-       "en": "On the countertop , from left to right: dish soap dispenser, faucet, faucet lever, and water purifier. The drawers hold dishes, pots, pans and cutting boards; the upper cabinet has spare plates and the base cabinet has paper towels, disposable dishcloths, rubber gloves and the vacuum food-waste bin.",
-       "ja": "シンクの天板 は左から食器用洗剤ディスペンサー、水栓、水栓レバー、浄水器です。引き出しに食器・鍋・フライパン・まな板、上部棚に予備の皿、下部棚にキッチンペーパー・使い捨てふきん・ゴム手袋・真空生ゴミ入れがあります。",
-       "zh": "水槽台面 从左到右是洗洁精按压器、水龙头、水龙头开关和净水器。抽屉里有餐具、锅、平底锅与砧板，上柜有备用碗盘，下柜有厨房纸、一次性抹布、橡胶手套与真空厨余垃圾桶。"
+       "t": {
+        "ko": "싱크대 상판 은 왼쪽부터 주방 세제 디스펜서, 수전, 수전 레버, 정수기입니다. 서랍장에 식기·냄비·프라이팬·도마, 상부장에 여분 그릇, 하부장에 키친타월·일회용 행주·고무장갑·진공 음식물 쓰레기통이 있습니다.",
+        "en": "On the countertop , from left to right: dish soap dispenser, faucet, faucet lever, and water purifier. The drawers hold dishes, pots, pans and cutting boards; the upper cabinet has spare plates and the base cabinet has paper towels, disposable dishcloths, rubber gloves and the vacuum food-waste bin.",
+        "ja": "シンクの天板 は左から食器用洗剤ディスペンサー、水栓、水栓レバー、浄水器です。引き出しに食器・鍋・フライパン・まな板、上部棚に予備の皿、下部棚にキッチンペーパー・使い捨てふきん・ゴム手袋・真空生ゴミ入れがあります。",
+        "zh": "水槽台面 从左到右是洗洁精按压器、水龙头、水龙头开关和净水器。抽屉里有餐具、锅、平底锅与砧板，上柜有备用碗盘，下柜有厨房纸、一次性抹布、橡胶手套与真空厨余垃圾桶。"
+       },
+       "photos": [
+        [
+         "images/kitchen-countertop.jpg",
+         {
+          "ko": "싱크대 상판 (주방 세제 · 수전 · 정수기)",
+          "en": "Countertop (dish soap · faucet · purifier)",
+          "ja": "シンク天板（洗剤・水栓・浄水器）",
+          "zh": "水槽台面（洗洁精 · 水龙头 · 净水器）"
+         }
+        ],
+        [
+         "images/kitchen-foodwaste.jpg",
+         {
+          "ko": "하부장 (음식물 쓰레기통 · 행주)",
+          "en": "Under-sink (food-waste bin · dishcloths)",
+          "ja": "下収納（生ゴミ入れ・ふきん）",
+          "zh": "下柜（厨余垃圾桶 · 抹布）"
+         }
+        ]
+       ]
       },
       {
-       "ko": "정수기 는 * 표시가 있는 버튼을 3초간 길게 눌러 작동합니다. 상단: 온수(°C) *잠금/풀림 · 용량(ml) / 중간: 정수(*Wi-Fi) · 연속 / 하단: 냉수 · *출수구살균, 맨 아래 큰 원형 버튼이 출수입니다.",
-       "en": "On the water purifier , * means press and hold for 3 seconds. Top row: Hot Water (°C) *Lock/Unlock · Capacity (ml) / Middle row: Purified Water (*Wi-Fi) · Continuous / Bottom row: Cold Water · *Spout Sterilization, with the large round button at the bottom to dispense.",
-       "ja": "浄水器 は*印のあるボタンを3秒長押しして操作します。上段：温水（°C）*ロック/解除・容量（ml）／中段：浄水（*Wi-Fi）・連続／下段：冷水・*出水口殺菌、一番下の丸いボタンで出水します。",
-       "zh": "净水器 带 * 号的按键需长按 3 秒操作。上排：热水（°C）*童锁/解锁 · 容量（ml）／中排：净水（*Wi-Fi）· 连续出水／下排：冷水 · *出水口杀菌，最下方圆形按钮为出水键。"
+       "t": {
+        "ko": "정수기 는 * 표시가 있는 버튼을 3초간 길게 눌러 작동합니다. 상단: 온수(°C) *잠금/풀림 · 용량(ml) / 중간: 정수(*Wi-Fi) · 연속 / 하단: 냉수 · *출수구살균, 맨 아래 큰 원형 버튼이 출수입니다.",
+        "en": "On the water purifier , * means press and hold for 3 seconds. Top row: Hot Water (°C) *Lock/Unlock · Capacity (ml) / Middle row: Purified Water (*Wi-Fi) · Continuous / Bottom row: Cold Water · *Spout Sterilization, with the large round button at the bottom to dispense.",
+        "ja": "浄水器 は*印のあるボタンを3秒長押しして操作します。上段：温水（°C）*ロック/解除・容量（ml）／中段：浄水（*Wi-Fi）・連続／下段：冷水・*出水口殺菌、一番下の丸いボタンで出水します。",
+        "zh": "净水器 带 * 号的按键需长按 3 秒操作。上排：热水（°C）*童锁/解锁 · 容量（ml）／中排：净水（*Wi-Fi）· 连续出水／下排：冷水 · *出水口杀菌，最下方圆形按钮为出水键。"
+       },
+       "photos": [
+        [
+         "images/kitchen-purifier.jpg",
+         {
+          "ko": "정수기 버튼 안내 (* 3초간 누름)",
+          "en": "Water purifier controls (* hold 3 sec)",
+          "ja": "浄水器ボタン（* 3秒長押し）",
+          "zh": "净水器按键（* 长按 3 秒）"
+         }
+        ]
+       ]
       }
-     ]
-    },
-    {
-     "type": "photos",
-     "items": [
-      [
-       "images/kitchen-countertop.jpg",
-       {
-        "ko": "싱크대 상판 (주방 세제 · 수전 · 정수기)",
-        "en": "Countertop (dish soap · faucet · purifier)",
-        "ja": "シンク天板（洗剤・水栓・浄水器）",
-        "zh": "水槽台面（洗洁精 · 水龙头 · 净水器）"
-       }
-      ],
-      [
-       "images/kitchen-purifier.jpg",
-       {
-        "ko": "정수기 버튼 안내 (* 3초간 누름)",
-        "en": "Water purifier controls (* hold 3 sec)",
-        "ja": "浄水器ボタン（* 3秒長押し）",
-        "zh": "净水器按键（* 长按 3 秒）"
-       }
-      ],
-      [
-       "images/kitchen-cabinet.jpg",
-       {
-        "ko": "키 큰 장 (와인잔 · 커피머신)",
-        "en": "Tall cabinet (wine glasses · coffee)",
-        "ja": "食器棚（ワイングラス・コーヒー）",
-        "zh": "高柜（酒杯 · 咖啡机）"
-       }
-      ],
-      [
-       "images/kitchen-fridge.jpg",
-       {
-        "ko": "빌트인 냉장고 (위 냉장 · 아래 냉동)",
-        "en": "Built-in fridge (top fridge · bottom freezer)",
-        "ja": "ビルトイン冷蔵庫（上冷蔵・下冷凍）",
-        "zh": "嵌入式冰箱（上冷藏 · 下冷冻）"
-       }
-      ],
-      [
-       "images/kitchen-foodwaste.jpg",
-       {
-        "ko": "하부장 (음식물 쓰레기통 · 행주)",
-        "en": "Under-sink (food-waste bin · dishcloths)",
-        "ja": "下収納（生ゴミ入れ・ふきん）",
-        "zh": "下柜（厨余垃圾桶 · 抹布）"
-       }
-      ]
      ],
      "zoom": true,
      "cap": true
@@ -3548,31 +3567,32 @@ var CONFIG = {
      "type": "points",
      "items": [
       {
-       "ko": "스피커 는 전원을 켜고 블루투스(STANMORE III)로 연결해 사용하세요.",
-       "en": "The speaker works once you switch it on and connect by Bluetooth (STANMORE III).",
-       "ja": "スピーカー は電源を入れ、Bluetooth（STANMORE III）で接続してご使用ください。",
-       "zh": "音箱 请开机后通过蓝牙（STANMORE III）连接使用。"
+       "t": {
+        "ko": "스피커 는 전원을 켜고 블루투스(STANMORE III)로 연결해 사용하세요.",
+        "en": "The speaker works once you switch it on and connect by Bluetooth (STANMORE III).",
+        "ja": "スピーカー は電源を入れ、Bluetooth（STANMORE III）で接続してご使用ください。",
+        "zh": "音箱 请开机后通过蓝牙（STANMORE III）连接使用。"
+       },
+       "photos": [
+        [
+         "images/living-speaker.jpg",
+         {
+          "ko": "거실 스피커",
+          "en": "Living room speaker",
+          "ja": "リビングのスピーカー",
+          "zh": "客厅音箱"
+         }
+        ]
+       ]
       },
       {
-       "ko": "TV 리모컨 은 거실에 있습니다. 사용 후 원래 자리에 두어 주세요.",
-       "en": "The TV remote is in the living room; please put it back after use.",
-       "ja": "テレビのリモコン はリビングにあります。ご使用後は元の場所にお戻しください。",
-       "zh": "电视遥控器 在客厅，使用后请放回原处。"
-      }
-     ]
-    },
-    {
-     "type": "photos",
-     "items": [
-      [
-       "images/living-speaker.jpg",
-       {
-        "ko": "거실 스피커",
-        "en": "Living room speaker",
-        "ja": "リビングのスピーカー",
-        "zh": "客厅音箱"
+       "t": {
+        "ko": "TV 리모컨 은 거실에 있습니다. 사용 후 원래 자리에 두어 주세요.",
+        "en": "The TV remote is in the living room; please put it back after use.",
+        "ja": "テレビのリモコン はリビングにあります。ご使用後は元の場所にお戻しください。",
+        "zh": "电视遥控器 在客厅，使用后请放回原处。"
        }
-      ]
+      }
      ],
      "zoom": true,
      "cap": true
@@ -3591,31 +3611,32 @@ var CONFIG = {
      "type": "points",
      "items": [
       {
-       "ko": "1층 (왼쪽부터) 계단 매입등 · 계단 난간등 · 발코니등 · 화단 조명 · 1층 일괄 소등 · 2층 일괄 소등",
-       "en": "1st floor (left to right) staircase downlights · staircase handrail light · balcony light · garden light · all 1F lights off · all 2F lights off",
-       "ja": "1階 （左から）階段ダウンライト・階段手すり灯・バルコニー灯・花壇灯・1階一括消灯・2階一括消灯",
-       "zh": "1 层 （左起）楼梯筒灯 · 楼梯扶手灯 · 阳台灯 · 花坛灯 · 1 层全部关闭 · 2 层全部关闭"
+       "t": {
+        "ko": "1층 (왼쪽부터) 계단 매입등 · 계단 난간등 · 발코니등 · 화단 조명 · 1층 일괄 소등 · 2층 일괄 소등",
+        "en": "1st floor (left to right) staircase downlights · staircase handrail light · balcony light · garden light · all 1F lights off · all 2F lights off",
+        "ja": "1階 （左から）階段ダウンライト・階段手すり灯・バルコニー灯・花壇灯・1階一括消灯・2階一括消灯",
+        "zh": "1 层 （左起）楼梯筒灯 · 楼梯扶手灯 · 阳台灯 · 花坛灯 · 1 层全部关闭 · 2 层全部关闭"
+       },
+       "photos": [
+        [
+         "images/switch-1f.jpg",
+         {
+          "ko": "1층 스위치",
+          "en": "1F switches",
+          "ja": "1階のスイッチ",
+          "zh": "1 层开关"
+         }
+        ]
+       ]
       },
       {
-       "ko": "2층 (왼쪽부터) 에어컨 간접등+다운라이트 · 커튼 간접등 · 발코니등 · 계단 매입등 · 계단 난간등",
-       "en": "2nd floor (left to right) air-conditioner ambient light + downlights · curtain ambient light · balcony light · staircase downlights · staircase handrail light",
-       "ja": "2階 （左から）エアコン間接灯＋ダウンライト・カーテン間接灯・バルコニー灯・階段ダウンライト・階段手すり灯",
-       "zh": "2 层 （左起）空调间接灯＋筒灯 · 窗帘间接灯 · 阳台灯 · 楼梯筒灯 · 楼梯扶手灯"
-      }
-     ]
-    },
-    {
-     "type": "photos",
-     "items": [
-      [
-       "images/switch-1f.jpg",
-       {
-        "ko": "1층 스위치",
-        "en": "1F switches",
-        "ja": "1階のスイッチ",
-        "zh": "1 层开关"
+       "t": {
+        "ko": "2층 (왼쪽부터) 에어컨 간접등+다운라이트 · 커튼 간접등 · 발코니등 · 계단 매입등 · 계단 난간등",
+        "en": "2nd floor (left to right) air-conditioner ambient light + downlights · curtain ambient light · balcony light · staircase downlights · staircase handrail light",
+        "ja": "2階 （左から）エアコン間接灯＋ダウンライト・カーテン間接灯・バルコニー灯・階段ダウンライト・階段手すり灯",
+        "zh": "2 层 （左起）空调间接灯＋筒灯 · 窗帘间接灯 · 阳台灯 · 楼梯筒灯 · 楼梯扶手灯"
        }
-      ]
+      }
      ],
      "zoom": true,
      "cap": true
@@ -3634,31 +3655,32 @@ var CONFIG = {
      "type": "points",
      "items": [
       {
-       "ko": "보일러 조절기는 1층 4인실 문 옆 벽 에 있습니다.",
-       "en": "The boiler controller is on the wall next to the door of the 1st-floor four-person room .",
-       "ja": "ボイラー調節器は 1階4人室のドア横の壁 にあります。",
-       "zh": "锅炉控制器位于 1 层四人房门旁的墙面 。"
+       "t": {
+        "ko": "보일러 조절기는 1층 4인실 문 옆 벽 에 있습니다.",
+        "en": "The boiler controller is on the wall next to the door of the 1st-floor four-person room .",
+        "ja": "ボイラー調節器は 1階4人室のドア横の壁 にあります。",
+        "zh": "锅炉控制器位于 1 层四人房门旁的墙面 。"
+       },
+       "photos": [
+        [
+         "images/boiler-heating.jpg",
+         {
+          "ko": "보일러 조절기",
+          "en": "Boiler controller",
+          "ja": "ボイラー調節器",
+          "zh": "锅炉控制器"
+         }
+        ]
+       ]
       },
       {
-       "ko": "온수만 쓰실 때는 ‘온수 전용’, 침실·주방 바닥 난방 까지 쓰실 때는 난방 모드로 두세요. 다이얼을 돌려 온도를 맞추고 다이얼을 눌러 설정합니다.",
-       "en": "Use hot water only when you just need hot water; use heating mode for underfloor heating in the bedrooms and kitchen. Turn the dial to the temperature you want, then press the dial to set it.",
-       "ja": "お湯のみ のときは「給湯専用」、寝室とキッチンの 床暖房 を使うときは暖房モードにしてください。ダイヤルを回して温度を合わせ、ダイヤルを押して設定します。",
-       "zh": "只需 热水 时选「热水专用」，需要卧室与厨房的 地暖 时选供暖模式。转动旋钮调节温度，按下旋钮确认设定。"
-      }
-     ]
-    },
-    {
-     "type": "photos",
-     "items": [
-      [
-       "images/boiler-heating.jpg",
-       {
-        "ko": "보일러 조절기",
-        "en": "Boiler controller",
-        "ja": "ボイラー調節器",
-        "zh": "锅炉控制器"
+       "t": {
+        "ko": "온수만 쓰실 때는 ‘온수 전용’, 침실·주방 바닥 난방 까지 쓰실 때는 난방 모드로 두세요. 다이얼을 돌려 온도를 맞추고 다이얼을 눌러 설정합니다.",
+        "en": "Use hot water only when you just need hot water; use heating mode for underfloor heating in the bedrooms and kitchen. Turn the dial to the temperature you want, then press the dial to set it.",
+        "ja": "お湯のみ のときは「給湯専用」、寝室とキッチンの 床暖房 を使うときは暖房モードにしてください。ダイヤルを回して温度を合わせ、ダイヤルを押して設定します。",
+        "zh": "只需 热水 时选「热水专用」，需要卧室与厨房的 地暖 时选供暖模式。转动旋钮调节温度，按下旋钮确认设定。"
        }
-      ]
+      }
      ],
      "zoom": true,
      "cap": true
@@ -4271,83 +4293,87 @@ var CONFIG = {
      "sub": ""
     },
     {
-     "type": "photos",
-     "items": [
-      [
-       "images/guasha-comb.jpg",
-       {
-        "ko": "빗살형 · 목·두피·어깨",
-        "en": "Comb · neck, scalp, shoulders",
-        "ja": "くし型・首・頭皮・肩",
-        "zh": "梳型 · 颈部、头皮、肩"
-       }
-      ],
-      [
-       "images/guasha-heart.jpg",
-       {
-        "ko": "하트형 · 턱선·볼",
-        "en": "Heart · jawline and cheeks",
-        "ja": "ハート型・フェイスライン・頬",
-        "zh": "心型 · 下颌线、脸颊"
-       }
-      ]
-     ],
-     "zoom": true,
-     "cap": true
-    },
-    {
-     "type": "photos",
-     "items": [
-      [
-       "images/guasha-roller.jpg",
-       {
-        "ko": "롤러 · 열감·붓기",
-        "en": "Roller · heat and puffiness",
-        "ja": "ローラー・ほてり・むくみ",
-        "zh": "滚轮 · 退热、消肿"
-       }
-      ],
-      [
-       "images/guasha-ceramic.jpg",
-       {
-        "ko": "도자기 · 초보자에게",
-        "en": "Ceramic · good for beginners",
-        "ja": "陶器・初心者に",
-        "zh": "陶瓷 · 适合新手"
-       }
-      ]
-     ],
-     "zoom": true,
-     "cap": true
-    },
-    {
      "type": "points",
      "items": [
       {
-       "ko": "빗살형 목, 두피, 어깨를 풀 때 편합니다.",
-       "en": "Comb is handy for the neck, scalp and shoulders.",
-       "ja": "くし型 は首・頭皮・肩をほぐすのに便利です。",
-       "zh": "梳型 适合放松颈部、头皮和肩部。"
+       "t": {
+        "ko": "빗살형 목, 두피, 어깨를 풀 때 편합니다.",
+        "en": "Comb is handy for the neck, scalp and shoulders.",
+        "ja": "くし型 は首・頭皮・肩をほぐすのに便利です。",
+        "zh": "梳型 适合放松颈部、头皮和肩部。"
+       },
+       "photos": [
+        [
+         "images/guasha-comb.jpg",
+         {
+          "ko": "빗살형 · 목·두피·어깨",
+          "en": "Comb · neck, scalp, shoulders",
+          "ja": "くし型・首・頭皮・肩",
+          "zh": "梳型 · 颈部、头皮、肩"
+         }
+        ]
+       ]
       },
       {
-       "ko": "하트형 턱선과 볼에 쓰기 좋습니다.",
-       "en": "Heart works well on the jawline and cheeks.",
-       "ja": "ハート型 はフェイスラインと頬に。",
-       "zh": "心型 适合下颌线和脸颊。"
+       "t": {
+        "ko": "하트형 턱선과 볼에 쓰기 좋습니다.",
+        "en": "Heart works well on the jawline and cheeks.",
+        "ja": "ハート型 はフェイスラインと頬に。",
+        "zh": "心型 适合下颌线和脸颊。"
+       },
+       "photos": [
+        [
+         "images/guasha-heart.jpg",
+         {
+          "ko": "하트형 · 턱선·볼",
+          "en": "Heart · jawline and cheeks",
+          "ja": "ハート型・フェイスライン・頬",
+          "zh": "心型 · 下颌线、脸颊"
+         }
+        ]
+       ]
       },
       {
-       "ko": "롤러 열감을 내리고 붓기를 뺄 때 좋습니다.",
-       "en": "Roller is good for cooling and reducing puffiness.",
-       "ja": "ローラー はほてりを下げ、むくみを取るのに向いています。",
-       "zh": "滚轮 适合降温、消除浮肿。"
+       "t": {
+        "ko": "롤러 열감을 내리고 붓기를 뺄 때 좋습니다.",
+        "en": "Roller is good for cooling and reducing puffiness.",
+        "ja": "ローラー はほてりを下げ、むくみを取るのに向いています。",
+        "zh": "滚轮 适合降温、消除浮肿。"
+       },
+       "photos": [
+        [
+         "images/guasha-roller.jpg",
+         {
+          "ko": "롤러 · 열감·붓기",
+          "en": "Roller · heat and puffiness",
+          "ja": "ローラー・ほてり・むくみ",
+          "zh": "滚轮 · 退热、消肿"
+         }
+        ]
+       ]
       },
       {
-       "ko": "도자기 어느 부위에나 쓸 수 있고 위생적이라 처음 쓰기에 좋습니다.",
-       "en": "Ceramic suits any area, is hygienic and is the easiest to start with.",
-       "ja": "陶器 はどの部位にも使え、衛生的で初めての方にも使いやすいです。",
-       "zh": "陶瓷 各个部位都能用，卫生又好上手。"
+       "t": {
+        "ko": "도자기 어느 부위에나 쓸 수 있고 위생적이라 처음 쓰기에 좋습니다.",
+        "en": "Ceramic suits any area, is hygienic and is the easiest to start with.",
+        "ja": "陶器 はどの部位にも使え、衛生的で初めての方にも使いやすいです。",
+        "zh": "陶瓷 各个部位都能用，卫生又好上手。"
+       },
+       "photos": [
+        [
+         "images/guasha-ceramic.jpg",
+         {
+          "ko": "도자기 · 초보자에게",
+          "en": "Ceramic · good for beginners",
+          "ja": "陶器・初心者に",
+          "zh": "陶瓷 · 适合新手"
+         }
+        ]
+       ]
       }
-     ]
+     ],
+     "zoom": true,
+     "cap": true
     },
     {
      "type": "heading",
@@ -8455,6 +8481,17 @@ var CONFIG = {
   }
   function naverUrl(q) { return "https://map.naver.com/p/search/" + encodeURIComponent(q); }
 
+  /* 설명 한 줄 바로 밑에 붙는 사진 묶음 */
+  function inlinePhotos(items, b) {
+    var w = el("div", "pt-photos" + (items.length > 1 ? " two" : ""));
+    items.forEach(function (it) {
+      var fg = photo(it[0], it[1], b.zoom);
+      if (fg && b.cap && !isEmpty(it[1])) { add(fg, el("figcaption", "photo-cap", it[1])); }
+      add(w, fg);
+    });
+    return w;
+  }
+
   function photo(src, alt, zoom) {
     if (!src) { return null; }
     var fig = el("figure", "photo");
@@ -8519,6 +8556,7 @@ var CONFIG = {
         var li = el("li", "step");
         var body = el("div");
         add(body, el("p", "step-title", it[0]), !isEmpty(it[1]) ? el("p", "step-text", it[1]) : null);
+        if (it[2] && it[2].length) { body.appendChild(inlinePhotos(it[2], b)); }
         add(li, el("span", "step-num", String(i + 1)), body);
         ol.appendChild(li);
       });
@@ -8641,9 +8679,18 @@ var CONFIG = {
       return w;
     },
     points: function (b) {
-      var ul = el("ul", "block points");
-      (b.items || []).forEach(function (it) { ul.appendChild(el("li", "", it)); });
-      return ul;
+      /* 항목은 {ko,en,ja,zh} 이거나, 사진을 함께 쓰면 {t: {ko,...}, photos: [[src, 설명], ...]} */
+      var wrap = el("div", "block"), ul = el("ul", "points"), withPhoto = false;
+      (b.items || []).forEach(function (it) {
+        var paired = it && typeof it === "object" && !Array.isArray(it) && it.t != null;
+        var li = el("li", "", paired ? it.t : it);
+        var ps = (paired && it.photos) ? it.photos : [];
+        if (ps.length) { withPhoto = true; li.classList.add("has-photo"); li.appendChild(inlinePhotos(ps, b)); }
+        ul.appendChild(li);
+      });
+      add(wrap, ul);
+      if (b.zoom && withPhoto && !zoomHintShown && !isEmpty(U.zoomHint)) { add(wrap, el("p", "zoom-hint", U.zoomHint)); zoomHintShown = true; }
+      return wrap;
     },
     linkcard: function (b) {
       var c = el("div", "block card");
