@@ -498,6 +498,8 @@
   .xm { border: 1px solid var(--line); border-radius: 16px; background: #FFFFFF; box-shadow: var(--shadow); overflow: hidden; }
   .xm + .xm { margin-top: 14px; }
   .xm-badge { margin: 0; padding: 9px 18px; background: var(--accent); color: #FFFFFF; font-size: 14px; font-weight: 800; letter-spacing: 0.01em; }
+  .xm-photo { display: block; width: 100%; aspect-ratio: 16 / 10; margin: 0; padding: 0; border: 0; cursor: zoom-in; background: var(--soft); }
+  .xm-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
   .xm-body { padding: 14px 18px 16px; }
   .xm-name { margin: 0; font-size: 19px; font-weight: 800; line-height: 1.3; }
   .xm-meta { margin: 4px 0 0; font-size: 15.5px; line-height: 1.45; color: var(--muted); }
@@ -6388,6 +6390,13 @@ var CONFIG = {
      },
      "items": [
       {
+       "photo": "images/xmas-lotte.jpg",
+       "photoAlt": {
+        "ko": "밤에 바라본 롯데월드타워와 석촌호수 일대",
+        "en": "Lotte World Tower and Seokchon Lake at night",
+        "ja": "夜のロッテワールドタワーと石村湖一帯",
+        "zh": "夜晚的乐天世界大厦与石村湖一带"
+       },
        "name": {
         "ko": "잠실 롯데타운 크리스마스 마켓",
         "en": "Jamsil Lotte Town Christmas Market",
@@ -6441,6 +6450,13 @@ var CONFIG = {
        }
       },
       {
+       "photo": "images/xmas-coex.jpg",
+       "photoAlt": {
+        "ko": "별마당도서관 중앙 광장에 세워진 대형 크리스마스 트리와 별 장식",
+        "en": "The giant Christmas tree and star decorations in the central plaza of Starfield Library",
+        "ja": "ピョルマダン図書館の中央広場に立つ巨大クリスマスツリーと星の飾り",
+        "zh": "星空图书馆中央广场的巨型圣诞树与星星装饰"
+       },
        "name": {
         "ko": "코엑스 별마당도서관 K-크리스마스",
         "en": "COEX Starfield Library K-Christmas",
@@ -6488,6 +6504,13 @@ var CONFIG = {
        }
       },
       {
+       "photo": "images/xmas-cheonggyecheon.jpg",
+       "photoAlt": {
+        "ko": "청계천 겨울 빛축제의 'Merry Christmas' 조명",
+        "en": "The 'Merry Christmas' lights at Cheonggyecheon in winter",
+        "ja": "清渓川の冬のライトフェスティバル「Merry Christmas」の電飾",
+        "zh": "清溪川冬季灯光节的“Merry Christmas”灯饰"
+       },
        "name": {
         "ko": "명동 → 청계천 → 광화문 저녁 코스",
         "en": "Myeongdong → Cheonggyecheon → Gwanghwamun evening walk",
@@ -6582,6 +6605,13 @@ var CONFIG = {
        "google": "https://maps.google.com/?q=%EC%8B%A0%EC%84%B8%EA%B3%84%EB%B0%B1%ED%99%94%EC%A0%90%20%EB%B3%B8%EC%A0%90"
       },
       {
+       "photo": "images/xmas-hyundai.jpg",
+       "photoAlt": {
+        "ko": "더현대 서울 5층 사운즈 포레스트에 차린 크리스마스 빌리지",
+        "en": "The Christmas village in Sounds Forest on the 5th floor of The Hyundai Seoul",
+        "ja": "ザ・ヒョンデ・ソウル5階サウンズフォレストのクリスマスビレッジ",
+        "zh": "现代首尔5层 Sounds Forest 布置的圣诞村"
+       },
        "name": {
         "ko": "더현대 서울 크리스마스 빌리지 'H빌리지'",
         "en": "The Hyundai Seoul Christmas Village 'H-Village'",
@@ -6634,6 +6664,13 @@ var CONFIG = {
        "google": "https://maps.google.com/?q=%EB%8D%94%ED%98%84%EB%8C%80%20%EC%84%9C%EC%9A%B8%20%EC%97%AC%EC%9D%98%EB%8F%84"
       },
       {
+       "photo": "images/xmas-plaza.jpg",
+       "photoAlt": {
+        "ko": "서울광장 스케이트장과 크리스마스 트리",
+        "en": "The Seoul Plaza ice rink and its Christmas tree",
+        "ja": "ソウル広場のスケートリンクとクリスマスツリー",
+        "zh": "首尔广场滑冰场与圣诞树"
+       },
        "name": {
         "ko": "서울광장 스케이트장",
         "en": "Seoul Plaza Ice Rink",
@@ -6696,6 +6733,22 @@ var CONFIG = {
       "en": "Gwanghwamun, Cheonggyecheon and Seoul Plaza are outdoors. Seoul nights fall below zero in December, so bring gloves and a warm coat.",
       "ja": "光化門・清渓川・ソウル広場は屋外です。12月のソウルの夜は氷点下になるので、手袋と暖かい上着をお持ちください。",
       "zh": "光化门、清溪川、首尔广场都是户外。12月首尔夜间会降到零下，请带手套和保暖外套。"
+     }
+    },
+    {
+     "type": "note",
+     "tone": "soft",
+     "title": {
+      "ko": "사진",
+      "en": "Photos",
+      "ja": "写真",
+      "zh": "照片"
+     },
+     "text": {
+      "ko": "사진은 각 장소의 실제 모습이지만 촬영 시점이 달라 해마다 장식과 주제가 바뀝니다. 사진: 이정우(문화체육관광부) CC BY-SA 4.0 · kallerna CC BY-SA 4.0 · Christian Bolz CC BY-SA 4.0 · 서울특별시 · LWY CC BY 2.0",
+      "en": "The photos show the real places, but they were taken in earlier seasons, so decorations and themes change year to year. Photos: Lee Jeong-woo (Ministry of Culture, Sports and Tourism) CC BY-SA 4.0 · kallerna CC BY-SA 4.0 · Christian Bolz CC BY-SA 4.0 · Seoul Metropolitan Government · LWY CC BY 2.0",
+      "ja": "写真は各スポットの実際の様子ですが撮影時期が異なり、飾りやテーマは年ごとに変わります。写真：イ・ジョンウ（文化体育観光部）CC BY-SA 4.0・kallerna CC BY-SA 4.0・Christian Bolz CC BY-SA 4.0・ソウル特別市・LWY CC BY 2.0",
+      "zh": "照片为各处的真实场景，但拍摄时间不同，装饰与主题每年都会变化。图片来源：Lee Jeong-woo（韩国文化体育观光部）CC BY-SA 4.0 · kallerna CC BY-SA 4.0 · Christian Bolz CC BY-SA 4.0 · 首尔特别市 · LWY CC BY 2.0"
      }
     },
     {
@@ -7340,6 +7393,13 @@ var CONFIG = {
     var w = el("div", "block xmas");
     (b.items || []).forEach(function (it) {
       var c = el("article", "xm");
+      if (!isEmpty(it.photo)) {
+        var pb = el("button", "xm-photo"); pb.type = "button"; pb.setAttribute("aria-label", pick(it.photoAlt || it.name));
+        var pim = document.createElement("img"); pim.loading = "lazy"; pim.decoding = "async"; pim.alt = pick(it.photoAlt || it.name); pim.src = String(it.photo);
+        pim.onerror = function () { if (pb.parentNode) { pb.parentNode.removeChild(pb); } };
+        pb.appendChild(pim); pb.addEventListener("click", function () { lbOpen(0, [[String(it.photo), (it.photoAlt || it.name)]]); });
+        c.appendChild(pb);
+      }
       if (!isEmpty(it.badge)) { c.appendChild(el("p", "xm-badge", it.badge)); }
       var body = el("div", "xm-body");
       add(body, el("h3", "xm-name", it.name), !isEmpty(it.meta) ? el("p", "xm-meta", it.meta) : null);
