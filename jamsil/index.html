@@ -482,6 +482,37 @@
   .wifi-pw-label { font-size: 15px; color: var(--muted); }
   .wifi-pw-value { font-size: 18px; font-weight: 700; background: var(--soft); border-radius: 8px; padding: 2px 8px; }
 
+  /* ===== [SEASONAL 2026 WINTER · CHRISTMAS] 시작 — 봄에 이 블록만 지우면 됩니다 ===== */
+  .season-card {
+    text-decoration: none; display: block; margin: 18px 0 6px; padding: 18px 18px 16px;
+    border-radius: 20px; color: #FFFFFF; position: relative; overflow: hidden;
+    background: linear-gradient(140deg, #0F3B33 0%, #14675A 52%, #2C8A78 100%);
+    box-shadow: 0 10px 24px rgba(20, 103, 90, 0.22);
+  }
+  .season-card::after { content: ""; position: absolute; right: -40px; top: -50px; width: 150px; height: 150px; border-radius: 50%; background: rgba(255,255,255,0.09); }
+  .season-badge { position: relative; z-index: 1; display: inline-block; padding: 4px 11px; border-radius: 999px; background: #FFE9A8; color: #123B33; font-size: 14px; font-weight: 800; letter-spacing: 0.01em; }
+  .season-title { position: relative; z-index: 1; margin: 12px 0 0; font-size: 21px; font-weight: 800; line-height: 1.3; }
+  .season-sub { position: relative; z-index: 1; margin: 6px 0 0; font-size: 15.5px; line-height: 1.5; color: rgba(255,255,255,0.88); }
+  .season-go { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 6px; margin-top: 14px; font-size: 15px; font-weight: 700; }
+  .season-go svg { width: 18px; height: 18px; display: block; }
+  .xm { border: 1px solid var(--line); border-radius: 16px; background: #FFFFFF; box-shadow: var(--shadow); overflow: hidden; }
+  .xm + .xm { margin-top: 14px; }
+  .xm-badge { margin: 0; padding: 9px 18px; background: var(--accent); color: #FFFFFF; font-size: 14px; font-weight: 800; letter-spacing: 0.01em; }
+  .xm-body { padding: 14px 18px 16px; }
+  .xm-name { margin: 0; font-size: 19px; font-weight: 800; line-height: 1.3; }
+  .xm-meta { margin: 4px 0 0; font-size: 15.5px; line-height: 1.45; color: var(--muted); }
+  .xm-desc { margin: 8px 0 0; font-size: 16px; line-height: 1.5; color: #4A4A4A; }
+  .xm .meta { margin: 5px 0 0; font-size: 15.5px; }
+  .xm-stops { list-style: none; margin: 10px 0 0; padding: 8px 0 0; border-top: 1px dashed var(--line); }
+  .xm-stops li { position: relative; padding: 6px 0 6px 16px; font-size: 15.5px; line-height: 1.45; }
+  .xm-stops li::before { content: ""; position: absolute; left: 2px; top: 15px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); opacity: 0.45; }
+  .xm-stop-name { font-weight: 700; }
+  .xm-stop-when { display: block; color: var(--muted); font-size: 14.5px; }
+  .xm-stop-hours { display: block; color: var(--muted); font-size: 14.5px; }
+  .xm-tip { margin: 10px 0 0; font-size: 15.5px; line-height: 1.5; color: #4A4A4A; }
+  .xm-tip b { color: var(--accent); margin-right: 6px; }
+  .xm .row-acts { margin-top: 12px; }
+  /* ===== [SEASONAL 2026 WINTER · CHRISTMAS] 끝 ===== */
 </style>
 </head>
 <body>
@@ -1355,6 +1386,26 @@ var CONFIG = {
   "sections": [
    {
     "title": {
+     "ko": "이 계절, 서울",
+     "en": "This season in Seoul",
+     "ja": "今の季節のソウル",
+     "zh": "这个季节的首尔"
+    },
+    "items": [
+     [
+      "christmas",
+      "snow",
+      {
+       "ko": "2026 서울 겨울 · 크리스마스 5곳",
+       "en": "Seoul Winter & Christmas · 5 spots",
+       "ja": "2026 ソウルの冬・クリスマス 5か所",
+       "zh": "2026 首尔冬季 · 圣诞 5处"
+      }
+     ]
+    ]
+   },
+   {
+    "title": {
      "ko": "동네와 이동",
      "en": "Around & getting around",
      "ja": "周辺と移動",
@@ -1745,7 +1796,8 @@ var CONFIG = {
    "checkout": "체크아웃 퇴실 떠날때 check-out leave 退房 离开",
    "faq": "자주 묻는 질문 faq question 常见问题",
    "contact": "연락 호스트 메시지 전화 문자 contact host message phone 联系 房东 消息",
-   "emergency": "비상 응급 경찰 소방 119 112 emergency police fire 紧急 警察 火警"
+   "emergency": "비상 응급 경찰 소방 119 112 emergency police fire 紧急 警察 火警",
+   "christmas": "크리스마스 겨울 연말 연휴 축제 마켓 트리 빛초롱 빛축제 스케이트 스케이트장 롯데월드타워 잠실 코엑스 별마당 광화문 청계천 명동 신세계 더현대 여의도 서울광장 christmas xmas winter festival market tree lights lantern skate rink lotte world tower jamsil coex starfield library gwanghwamun cheonggyecheon myeongdong shinsegae the hyundai yeouido seoul plaza クリスマス 冬 年末 マーケット ツリー ライト スケート 蚕室 明洞 光化門 清渓川 汝矣島 圣诞节 冬季 年末 市集 圣诞树 灯光 滑冰 蚕室 明洞 光化门 清溪川 汝矣岛"
   }
  },
  "pages": {
@@ -6239,6 +6291,448 @@ var CONFIG = {
      ]
     }
    ]
+  },
+  "christmas": {
+   "title": {
+    "ko": "서울 겨울 · 크리스마스",
+    "en": "Seoul Winter & Christmas",
+    "ja": "ソウルの冬・クリスマス",
+    "zh": "首尔冬季 · 圣诞"
+   },
+   "sub": {
+    "ko": "12월~1월, 바라스 잠실에서 가까운 순서로 다섯 곳",
+    "en": "Five spots for December–January, closest to Baras Jamsil first",
+    "ja": "12月〜1月、バラス・チャムシルから近い順に5か所",
+    "zh": "12月~1月，离巴拉斯蚕室由近到远五处"
+   },
+   "back": "home",
+   "tab": "around",
+   "blocks": [
+    {
+     "type": "note",
+     "tone": "accent",
+     "title": {
+      "ko": "2026년 12월 ~ 2027년 1월",
+      "en": "December 2026 – January 2027",
+      "ja": "2026年12月〜2027年1月",
+      "zh": "2026年12月 ~ 2027年1月"
+     },
+     "text": {
+      "ko": "서울의 겨울 축제 다섯 곳을 숙소에서 가까운 순서로 정리했습니다. 기간과 시간은 2026년 12월 10일 확인 기준이고, 현장 사정으로 바뀔 수 있습니다.",
+      "en": "Five Seoul winter spots, ordered from the closest to your stay. Dates and times were checked on 10 December 2026 and can change on site.",
+      "ja": "ソウルの冬のイベント5か所を、宿から近い順にまとめました。期間と時間は2026年12月10日時点の確認で、現地の事情で変わる場合があります。",
+      "zh": "首尔冬季五个去处，按离住处的远近排列。期间与时间以2026年12月10日确认的信息为准，现场可能变动。"
+     }
+    },
+    {
+     "type": "heading",
+     "text": {
+      "ko": "숙소에서 가까운 순서",
+      "en": "Closest to your stay first",
+      "ja": "宿から近い順",
+      "zh": "由近到远"
+     },
+     "sub": {
+      "ko": "바라스 잠실(삼전) 기준",
+      "en": "From Baras Jamsil in Samjeon",
+      "ja": "バラス・チャムシル（三田）基準",
+      "zh": "以巴拉斯蚕室（三田）为准"
+     }
+    },
+    {
+     "type": "xmas",
+     "labels": {
+      "when": {
+       "ko": "기간",
+       "en": "Dates",
+       "ja": "期間",
+       "zh": "期间"
+      },
+      "hours": {
+       "ko": "시간",
+       "en": "Hours",
+       "ja": "時間",
+       "zh": "时间"
+      },
+      "fee": {
+       "ko": "입장",
+       "en": "Admission",
+       "ja": "入場",
+       "zh": "入场"
+      },
+      "move": {
+       "ko": "가는 길",
+       "en": "Getting there",
+       "ja": "行き方",
+       "zh": "交通"
+      },
+      "tip": {
+       "ko": "팁",
+       "en": "Tip",
+       "ja": "ヒント",
+       "zh": "提示"
+      },
+      "naver": {
+       "ko": "네이버 지도",
+       "en": "Naver Map",
+       "ja": "Naverマップ",
+       "zh": "Naver地图"
+      },
+      "google": {
+       "ko": "Google 지도",
+       "en": "Google Maps",
+       "ja": "Googleマップ",
+       "zh": "谷歌地图"
+      }
+     },
+     "items": [
+      {
+       "name": {
+        "ko": "잠실 롯데타운 크리스마스 마켓",
+        "en": "Jamsil Lotte Town Christmas Market",
+        "ja": "蚕室ロッテタウン クリスマスマーケット",
+        "zh": "蚕室乐天城 圣诞市集"
+       },
+       "meta": {
+        "ko": "롯데월드타워 월드파크 잔디광장 · 2·8호선 잠실역",
+        "en": "World Park lawn, Lotte World Tower · Jamsil Stn. (Line 2, 8)",
+        "ja": "ロッテワールドタワー ワールドパーク芝生広場・2・8号線 蚕室駅",
+        "zh": "乐天世界大厦 World Park 草坪广场 · 2·8号线 蚕室站"
+       },
+       "desc": {
+        "ko": "잔디광장에 크리스마스 마켓과 대형 트리가 들어섭니다. 18시부터 21시까지 매 정각에 크리스마스 타임 쇼가 열립니다.",
+        "en": "The lawn fills with a Christmas market and a big tree, with a Christmas time show on the hour from 6 to 9 PM.",
+        "ja": "芝生広場にクリスマスマーケットと大きなツリーが並び、18時から21時まで毎正時にクリスマス・タイムショーが行われます。",
+        "zh": "草坪广场上布置圣诞市集和大圣诞树，18点至21点每逢整点上演圣诞时光秀。"
+       },
+       "when": "2026-11-19 ~ 2027-01-03",
+       "hours": {
+        "ko": "매일 11:30 ~ 22:00 · 입장 마감 21:30",
+        "en": "Daily 11:30–22:00 · last entry 21:30",
+        "ja": "毎日 11:30〜22:00・入場締切 21:30",
+        "zh": "每天 11:30~22:00 · 21:30 停止入场"
+       },
+       "fee": {
+        "ko": "입장 무료 (네이버 예약·롯데백화점몰 사전예약 또는 현장 대기) · 패스트패스 15,000원 (우선 입장 + 마켓 5,000원 쿠폰 2매)",
+        "en": "Free entry (book on Naver or the Lotte Department Store Mall, or wait on site) · fast pass ₩15,000 (priority entry + two ₩5,000 market coupons)",
+        "ja": "入場無料（Naver予約・ロッテ百貨店モールでの事前予約、または当日待機）・ファストパス 15,000ウォン（優先入場＋マーケット5,000ウォンクーポン2枚）",
+        "zh": "免费入场（Naver 预约、乐天百货商城预约或现场排队） · 快速通行 15,000韩元（优先入场＋市集5,000韩元代金券2张）"
+       },
+       "move": {
+        "ko": "잠실역에서 롯데월드타워 방향",
+        "en": "From Jamsil Stn. toward Lotte World Tower",
+        "ja": "蚕室駅からロッテワールドタワー方面",
+        "zh": "从蚕室站往乐天世界大厦方向"
+       },
+       "naver": "https://map.naver.com/p/search/%EC%9E%A0%EC%8B%A4%20%EB%A1%AF%EB%8D%B0%ED%83%80%EC%9A%B4%20%ED%81%AC%EB%A6%AC%EC%8A%A4%EB%A7%88%EC%8A%A4%20%EB%A7%88%EC%BC%93",
+       "google": "https://maps.google.com/?q=%EB%A1%AF%EB%8D%B0%EC%9B%94%EB%93%9C%ED%83%80%EC%9B%8C%20%EC%9B%94%EB%93%9C%ED%8C%8C%ED%81%AC%20%EC%9E%94%EB%94%94%EA%B4%91%EC%9E%A5",
+       "tip": {
+        "ko": "숙소에서 가장 가까운 곳입니다. 주말 저녁(18:00~21:00)은 정각 타임 쇼 전후로 가장 붐비니, 한적하게 보려면 평일 낮이 좋습니다.",
+        "en": "The closest spot to Baras Jamsil. Weekend evenings (6–9 PM) are busiest around the hourly shows; weekday daytime is calmer.",
+        "ja": "宿から一番近い場所です。週末の夕方（18:00〜21:00）は毎正時のショー前後が最も混むので、ゆっくり見るなら平日の昼がおすすめです。",
+        "zh": "离巴拉斯蚕室最近的一处。周末傍晚（18:00~21:00）整点秀前后最拥挤，想悠闲一些建议平日白天来。"
+       },
+       "badge": {
+        "ko": "바라스 잠실 바로 근처",
+        "en": "Right by Baras Jamsil",
+        "ja": "バラス・チャムシルすぐ近く",
+        "zh": "巴拉斯蚕室附近"
+       }
+      },
+      {
+       "name": {
+        "ko": "코엑스 별마당도서관 K-크리스마스",
+        "en": "COEX Starfield Library K-Christmas",
+        "ja": "COEX ピョルマダン図書館 K-クリスマス",
+        "zh": "COEX 星空图书馆 K-圣诞"
+       },
+       "meta": {
+        "ko": "스타필드 코엑스몰 B1 별마당도서관 · 현대백화점 무역센터점 정문 · 2호선 삼성역 / 9호선 봉은사역",
+        "en": "Starfield Library, B1 Starfield COEX Mall · Hyundai Dept. Store Trade Center main entrance · Samseong Stn. (Line 2) / Bongeunsa Stn. (Line 9)",
+        "ja": "スターフィールドCOEXモールB1 ピョルマダン図書館・ヒョンデ百貨店貿易センター店 正面・2号線 三成駅／9号線 奉恩寺駅",
+        "zh": "Starfield COEX Mall B1 星空图书馆 · 现代百货贸易中心店正门 · 2号线 三成站 / 9号线 奉恩寺站"
+       },
+       "desc": {
+        "ko": "별마당도서관의 대형 트리와 K-크리스마스 장식, 무역센터점 정문의 겨울 조명을 함께 볼 수 있습니다. 12월 12일에는 코엑스몰에서 서울시향과 10CM의 특별공연이 열립니다.",
+        "en": "A giant tree and K-Christmas decorations in the library, plus winter lights at the department store's main entrance. On 12 December the Seoul Philharmonic Orchestra and 10CM give a special performance at COEX Mall.",
+        "ja": "ピョルマダン図書館の巨大ツリーとK-クリスマスの装飾、百貨店正面の冬のイルミネーションをいっぺんに楽しめます。12月12日にはCOEXモールでソウル市響と10CMの特別公演があります。",
+        "zh": "图书馆的巨型圣诞树与K-圣诞装饰，加上百货店正门的冬季灯光可以一次看完。12月12日COEX商城有首尔市立交响乐团与10CM的特别演出。"
+       },
+       "when": "2026-11-13 ~ 2027-01-31",
+       "hours": {
+        "ko": "10:30 ~ 22:00 · 무역센터점은 백화점 영업시간 기준",
+        "en": "10:30–22:00 · the department store follows its own hours",
+        "ja": "10:30〜22:00・百貨店は営業時間に準じます",
+        "zh": "10:30~22:00 · 百货店按营业时间"
+       },
+       "fee": {
+        "ko": "무료 · 예약 불필요",
+        "en": "Free · no booking needed",
+        "ja": "無料・予約不要",
+        "zh": "免费 · 无需预约"
+       },
+       "move": {
+        "ko": "2호선 삼성역 · 9호선 봉은사역",
+        "en": "Samseong Stn. (Line 2) · Bongeunsa Stn. (Line 9)",
+        "ja": "2号線 三成駅・9号線 奉恩寺駅",
+        "zh": "2号线 三成站 · 9号线 奉恩寺站"
+       },
+       "naver": "https://map.naver.com/p/search/%EB%B3%84%EB%A7%88%EB%8B%B9%EB%8F%84%EC%84%9C%EA%B4%80",
+       "google": "https://maps.google.com/?q=%EB%B3%84%EB%A7%88%EB%8B%B9%EB%8F%84%EC%84%9C%EA%B4%80%20%EC%8A%A4%ED%83%80%ED%95%84%EB%93%9C%20%EC%BD%94%EC%97%91%EC%8A%A4%EB%AA%B0",
+       "tip": {
+        "ko": "잠실에서 2호선으로 바로 갈 수 있는 실내 위주 코스입니다. 비·눈 오는 날에 특히 편합니다.",
+        "en": "Mostly indoors and an easy ride on Line 2 from Jamsil — handy on rainy or snowy days.",
+        "ja": "蚕室から2号線でそのまま行ける屋内中心のコース。雨や雪の日にも便利です。",
+        "zh": "从蚕室坐2号线可直达、以室内为主的去处，下雨下雪天尤其合适。"
+       }
+      },
+      {
+       "name": {
+        "ko": "명동 → 청계천 → 광화문 저녁 코스",
+        "en": "Myeongdong → Cheonggyecheon → Gwanghwamun evening walk",
+        "ja": "明洞→清渓川→光化門 夜コース",
+        "zh": "明洞 → 清溪川 → 光化门 夜游路线"
+       },
+       "meta": {
+        "ko": "4호선 회현역 · 2호선 을지로입구역 · 5호선 광화문역",
+        "en": "Hoehyeon Stn. (Line 4) · Euljiro 1-ga Stn. (Line 2) · Gwanghwamun Stn. (Line 5)",
+        "ja": "4号線 会賢駅・2号線 乙支路入口駅・5号線 光化門駅",
+        "zh": "4号线 会贤站 · 2号线 乙支路入口站 · 5号线 光化门站"
+       },
+       "desc": {
+        "ko": "신세계스퀘어 미디어쇼와 롯데타운 라이트, 청계천 서울빛초롱축제, 광화문 마켓을 걸어서 잇는 약 2km 저녁 코스입니다.",
+        "en": "A 2 km evening route on foot linking the Shinsegae Square media show and Lotte Town lights, the Cheonggyecheon lantern festival and the Gwanghwamun market.",
+        "ja": "新世界スクエアのメディアショーとロッテタウンライト、清渓川ソウル灯籠祭、光化門マーケットを歩いてつなぐ約2kmの夜コースです。",
+        "zh": "把新世界广场媒体秀与乐天城灯光、清溪川首尔灯节、光化门市集串起来的约2公里夜游路线。"
+       },
+       "when": "2026-11-06 ~ 2027-01-31",
+       "hours": {
+        "ko": "명동 17:00~ · 청계천 18:00~ · 광화문 17:30~",
+        "en": "Myeongdong from 17:00 · Cheonggyecheon from 18:00 · Gwanghwamun from 17:30",
+        "ja": "明洞 17:00〜・清渓川 18:00〜・光化門 17:30〜",
+        "zh": "明洞 17:00起 · 清溪川 18:00起 · 光化门 17:30起"
+       },
+       "fee": {
+        "ko": "모두 무료 · 예약 불필요",
+        "en": "All free · no booking needed",
+        "ja": "すべて無料・予約不要",
+        "zh": "全部免费 · 无需预约"
+       },
+       "move": {
+        "ko": "도보 약 2km (명동 → 청계천 → 광화문)",
+        "en": "About 2 km on foot (Myeongdong → Cheonggyecheon → Gwanghwamun)",
+        "ja": "徒歩約2km（明洞→清渓川→光化門）",
+        "zh": "步行约2公里（明洞 → 清溪川 → 光化门）"
+       },
+       "stops": [
+        {
+         "name": {
+          "ko": "신세계스퀘어 미디어쇼 · 롯데백화점 본점",
+          "en": "Shinsegae Square media show · Lotte Dept. Store Main",
+          "ja": "新世界スクエア メディアショー・ロッテ百貨店本店",
+          "zh": "新世界广场媒体秀 · 乐天百货本店"
+         },
+         "when": "2026-11-06 ~ 2027-01-31",
+         "hours": {
+          "ko": "매일 17:00 ~ 24:00 · 감상은 길 건너편 서울중앙우체국 앞",
+          "en": "Daily 17:00–24:00 · best viewed from in front of the Seoul Central Post Office across the road",
+          "ja": "毎日 17:00〜24:00・鑑賞は道向かいのソウル中央郵便局前がおすすめ",
+          "zh": "每天 17:00~24:00 · 推荐在马路对面首尔中央邮局前观看"
+         }
+        },
+        {
+         "name": {
+          "ko": "청계천 서울빛초롱축제",
+          "en": "Cheonggyecheon Seoul Lantern Festival",
+          "ja": "清渓川 ソウル灯籠祭",
+          "zh": "清溪川 首尔灯节"
+         },
+         "when": "2026-12-11 ~ 2027-01-31",
+         "hours": {
+          "ko": "매일 18:00 ~ 23:00 · 청계광장~삼일교 약 1.2km",
+          "en": "Daily 18:00–23:00 · Cheonggye Plaza to Samilgyo, about 1.2 km",
+          "ja": "毎日 18:00〜23:00・清渓広場〜三一橋 約1.2km",
+          "zh": "每天 18:00~23:00 · 清溪广场至三一桥 约1.2公里"
+         }
+        },
+        {
+         "name": {
+          "ko": "광화문 마켓",
+          "en": "Gwanghwamun Market",
+          "ja": "光化門マーケット",
+          "zh": "光化门市集"
+         },
+         "when": "2026-12-11 ~ 2027-01-10",
+         "hours": {
+          "ko": "일~목 17:30 ~ 22:00 · 금·토 17:30 ~ 22:30 · 12/31은 00:30까지",
+          "en": "Sun–Thu 17:30–22:00 · Fri–Sat 17:30–22:30 · until 00:30 on 31 December",
+          "ja": "日〜木 17:30〜22:00・金・土 17:30〜22:30・12/31は0時30分まで",
+          "zh": "周日~周四 17:30~22:00 · 周五·周六 17:30~22:30 · 12/31营业至00:30"
+         }
+        }
+       ],
+       "tip": {
+        "ko": "야외 행사라 따뜻한 옷차림이 필요합니다. 12월 31일 밤에는 광화문 마켓이 00:30까지 이어집니다.",
+        "en": "Outdoor event — dress warm. On New Year's Eve the Gwanghwamun market runs until 00:30.",
+        "ja": "屋外イベントなので暖かい服装で。12月31日の夜は光化門マーケットが0時30分まで続きます。",
+        "zh": "户外活动，记得穿暖。12月31日夜里光化门市集营业至00:30。"
+       },
+       "naver": "https://map.naver.com/p/search/%EB%AA%85%EB%8F%99%20%EC%8B%A0%EC%84%B8%EA%B3%84%EC%8A%A4%ED%80%98%EC%96%B4",
+       "google": "https://maps.google.com/?q=%EC%8B%A0%EC%84%B8%EA%B3%84%EB%B0%B1%ED%99%94%EC%A0%90%20%EB%B3%B8%EC%A0%90"
+      },
+      {
+       "name": {
+        "ko": "더현대 서울 크리스마스 빌리지 'H빌리지'",
+        "en": "The Hyundai Seoul Christmas Village 'H-Village'",
+        "ja": "ザ・ヒョンデ・ソウル クリスマスビレッジ「Hビレッジ」",
+        "zh": "现代首尔 圣诞村「H村」"
+       },
+       "meta": {
+        "ko": "여의도 더현대 서울 5층 사운즈 포레스트 · 5·9호선 여의도역 / 5호선 여의나루역",
+        "en": "Sounds Forest on 5F, The Hyundai Seoul, Yeouido · Yeouido Stn. (Line 5, 9) / Yeouinaru Stn. (Line 5)",
+        "ja": "汝矣島 ザ・ヒョンデ・ソウル5階 サウンズフォレスト・5・9号線 汝矣島駅／5号線 汝矣ナル駅",
+        "zh": "汝矣岛 现代首尔5层 Sounds Forest · 5·9号线 汝矣岛站 / 5号线 汝矣渡口站"
+       },
+       "desc": {
+        "ko": "실내에 차린 크리스마스 빌리지입니다. 눈이나 비가 와도 볼 수 있고, 사전예약이나 현장 웨이팅으로 들어갑니다.",
+        "en": "A Christmas village set up indoors — visit whatever the weather, with advance booking or on-site waiting.",
+        "ja": "館内に設えたクリスマスビレッジ。雨や雪の日でも見られ、事前予約か当日ウェイティングで入場します。",
+        "zh": "室内布置的圣诞村，雨雪天也能看，可提前预约或现场排队入场。"
+       },
+       "when": "2026-11-10 ~ 2026-12-31 · 12/18(금) 휴무",
+       "hours": {
+        "ko": "10:30 ~ 19:30 · 마지막 입장 18:30",
+        "en": "10:30–19:30 · last entry 18:30",
+        "ja": "10:30〜19:30・最終入場 18:30",
+        "zh": "10:30~19:30 · 最后入场 18:30"
+       },
+       "fee": {
+        "ko": "무료 · '더현대Hi' 앱 사전예약 또는 매장 2~4층 QR 현장 웨이팅 (외국인은 Klook 예약·외국인 전용 웨이팅 데스크 이용 가능)",
+        "en": "Free · book on the 'The Hyundai Hi' app, or join the on-site QR queue on floors 2–4 (foreign visitors can book via Klook or use the foreign-guest waiting desk)",
+        "ja": "無料・「ザ・ヒョンデHi」アプリで事前予約、または館内2〜4階のQRで当日ウェイティング（外国人はKlook予約・外国人専用ウェイティングデスクも利用可）",
+        "zh": "免费 · 「The Hyundai Hi」App 预约，或在店内2~4层扫码现场排队（外国人可用 Klook 预约及外国人专用候位台）"
+       },
+       "move": {
+        "ko": "5·9호선 여의도역 · 5호선 여의나루역",
+        "en": "Yeouido Stn. (Line 5, 9) · Yeouinaru Stn. (Line 5)",
+        "ja": "5・9号線 汝矣島駅・5号線 汝矣ナル駅",
+        "zh": "5·9号线 汝矣岛站 · 5号线 汝矣渡口站"
+       },
+       "tip": {
+        "ko": "12월 18일(금)은 운영하지 않습니다. 마지막 입장이 18:30이라 저녁 일정보다는 낮에 들르기 좋습니다.",
+        "en": "Closed on Friday 18 December. Last entry is 18:30, so it suits a daytime visit rather than an evening plan.",
+        "ja": "12月18日（金）は休みです。最終入場が18:30なので、夜の予定より昼の訪問に向いています。",
+        "zh": "12月18日（周五）不开放。最后入场为18:30，更适合白天前往。"
+       },
+       "naver": "https://map.naver.com/p/search/%EB%8D%94%ED%98%84%EB%8C%80%20%EC%84%9C%EC%9A%B8",
+       "google": "https://maps.google.com/?q=%EB%8D%94%ED%98%84%EB%8C%80%20%EC%84%9C%EC%9A%B8%20%EC%97%AC%EC%9D%98%EB%8F%84"
+      },
+      {
+       "name": {
+        "ko": "서울광장 스케이트장",
+        "en": "Seoul Plaza Ice Rink",
+        "ja": "ソウル広場 スケートリンク",
+        "zh": "首尔广场 滑冰场"
+       },
+       "meta": {
+        "ko": "시청역 앞 서울광장 · 1·2호선 시청역",
+        "en": "Seoul Plaza in front of City Hall · City Hall Stn. (Line 1, 2)",
+        "ja": "市庁駅前のソウル広場・1・2号線 市庁駅",
+        "zh": "市厅站前 首尔广场 · 1·2号线 市厅站"
+       },
+       "desc": {
+        "ko": "서울 한복판에 여는 야외 스케이트장입니다. 겨울 방학과 연말에 사람이 많습니다.",
+        "en": "An outdoor ice rink in the middle of Seoul, busy during the winter holidays and the year-end.",
+        "ja": "ソウルの中心に開く屋外スケートリンク。冬休みと年末は人が多いです。",
+        "zh": "首尔市中心的户外滑冰场，寒假和年末人多。"
+       },
+       "when": "2026-12-18 ~ 2027-02-09",
+       "hours": {
+        "ko": "개장 후 서울시 안내로 확인",
+        "en": "Check the City of Seoul notice after opening",
+        "ja": "開場後、ソウル市の案内でご確認ください",
+        "zh": "开放后请以首尔市公告确认"
+       },
+       "fee": {
+        "ko": "입장료·대여료는 개장 후 서울시 안내로 확인",
+        "en": "Entry and skate rental as announced by the City of Seoul after opening",
+        "ja": "入場料・貸靴料は開場後、ソウル市の案内でご確認ください",
+        "zh": "入场费·租鞋费请以开放后首尔市公告确认"
+       },
+       "move": {
+        "ko": "1·2호선 시청역",
+        "en": "City Hall Stn. (Line 1, 2)",
+        "ja": "1・2号線 市庁駅",
+        "zh": "1·2号线 市厅站"
+       },
+       "tip": {
+        "ko": "개장 첫 주말은 줄이 길 수 있습니다. 운영 시간과 요금은 현장 안내를 먼저 확인하세요.",
+        "en": "The opening weekend can be busy; check on-site notices for session times and fees.",
+        "ja": "開場最初の週末は混み合うことがあります。運営時間と料金は現地の案内でご確認ください。",
+        "zh": "开放后的第一个周末可能排长队；运营时间和费用请先看现场公告。"
+       },
+       "naver": "https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%EA%B4%91%EC%9E%A5%20%EC%8A%A4%EC%BC%80%EC%9D%B4%ED%8A%B8%EC%9E%A5",
+       "google": "https://maps.google.com/?q=%EC%84%9C%EC%9A%B8%EA%B4%91%EC%9E%A5%20%EC%8A%A4%EC%BC%80%EC%9D%B4%ED%8A%B8%EC%9E%A5"
+      }
+     ]
+    },
+    {
+     "type": "note",
+     "tone": "soft",
+     "title": {
+      "ko": "야외 행사는 따뜻하게",
+      "en": "Dress warm for the outdoor spots",
+      "ja": "屋外イベントは暖かく",
+      "zh": "户外活动注意保暖"
+     },
+     "text": {
+      "ko": "광화문·청계천·서울광장은 야외입니다. 12월 서울 밤은 영하로 내려가니 장갑과 따뜻한 겉옷을 챙기세요.",
+      "en": "Gwanghwamun, Cheonggyecheon and Seoul Plaza are outdoors. Seoul nights fall below zero in December, so bring gloves and a warm coat.",
+      "ja": "光化門・清渓川・ソウル広場は屋外です。12月のソウルの夜は氷点下になるので、手袋と暖かい上着をお持ちください。",
+      "zh": "光化门、清溪川、首尔广场都是户外。12月首尔夜间会降到零下，请带手套和保暖外套。"
+     }
+    },
+    {
+     "type": "links",
+     "items": [
+      [
+       {
+        "ko": "맛집·체험 더 보기",
+        "en": "More places to eat & do",
+        "ja": "グルメ・体験をもっと見る",
+        "zh": "查看更多美食·体验"
+       },
+       "around"
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "season": {
+  "badge": {
+   "ko": "🎄 2026 겨울 · 크리스마스",
+   "en": "🎄 Winter 2026 · Christmas",
+   "ja": "🎄 2026 冬・クリスマス",
+   "zh": "🎄 2026 冬季 · 圣诞"
+  },
+  "title": {
+   "ko": "서울 겨울 · 크리스마스",
+   "en": "Seoul Winter & Christmas",
+   "ja": "ソウルの冬・クリスマス",
+   "zh": "首尔冬季 · 圣诞"
+  },
+  "sub": {
+   "ko": "바로 옆 잠실 롯데타운 크리스마스 마켓부터 코엑스, 명동·청계천·광화문 빛축제까지 다섯 곳",
+   "en": "From the Jamsil Lotte Town Christmas Market right next door to COEX and the Myeongdong–Cheonggyecheon–Gwanghwamun lights: five spots",
+   "ja": "すぐ隣の蚕室ロッテタウン クリスマスマーケットから、COEX、明洞・清渓川・光化門のライトアップまで5か所",
+   "zh": "从就在旁边的蚕室乐天城圣诞市集，到COEX、明洞·清溪川·光化门灯光，共五处"
+  },
+  "cta": {
+   "ko": "5곳 보기",
+   "en": "See the 5 spots",
+   "ja": "5か所を見る",
+   "zh": "查看5处"
   }
  }
 };
@@ -6811,6 +7305,68 @@ var CONFIG = {
     }
   };
 
+
+  /* =====================================================================
+     [SEASONAL 2026 WINTER · CHRISTMAS] 시작
+     봄에 지울 때: ① 이 블록 전체  ② <style> 안의 [SEASONAL] CSS
+                   ③ viewHome 의 seasonCard() 호출 한 줄
+                   ④ CONFIG 의 "season" 키와 pages.christmas
+                   ⑤ around 첫 섹션, search.words.christmas
+     ===================================================================== */
+  function seasonCard() {
+    var S = C.season || {};
+    var a = goLink("season-card", "christmas");
+    add(a, el("span", "season-badge", S.badge),
+      (function () {
+        var tx = el("div", "");
+        add(tx, el("p", "season-title", S.title), !isEmpty(S.sub) ? el("p", "season-sub", S.sub) : null);
+        return tx;
+      })(),
+      (function () {
+        var go = el("span", "season-go");
+        add(go, el("span", "", S.cta), icon("go"));
+        return go;
+      })());
+    return a;
+  }
+  R.xmas = function (b) {
+    var LB = b.labels || {};
+    var w = el("div", "block xmas");
+    (b.items || []).forEach(function (it) {
+      var c = el("article", "xm");
+      if (!isEmpty(it.badge)) { c.appendChild(el("p", "xm-badge", it.badge)); }
+      var body = el("div", "xm-body");
+      add(body, el("h3", "xm-name", it.name), !isEmpty(it.meta) ? el("p", "xm-meta", it.meta) : null);
+      if (!isEmpty(it.desc)) { body.appendChild(el("p", "xm-desc", it.desc)); }
+      [[LB.when, it.when], [LB.hours, it.hours], [LB.fee, it.fee], [LB.move, it.move]].forEach(function (m) {
+        if (isEmpty(m[1])) { return; }
+        body.appendChild(metaLine(m[0], m[1]));
+      });
+      if (it.stops && it.stops.length) {
+        var ol = el("ol", "xm-stops");
+        it.stops.forEach(function (st) {
+          var li = el("li");
+          add(li, el("b", "xm-stop-name", st.name),
+            !isEmpty(st.when) ? el("span", "xm-stop-when", st.when) : null,
+            !isEmpty(st.hours) ? el("span", "xm-stop-hours", st.hours) : null);
+          ol.appendChild(li);
+        });
+        body.appendChild(ol);
+      }
+      if (!isEmpty(it.tip)) {
+        var tp = el("p", "xm-tip"); add(tp, el("b", "", LB.tip), T(it.tip)); body.appendChild(tp);
+      }
+      var acts = el("div", "row-acts");
+      if (!isEmpty(it.naver)) { acts.appendChild(mapAct("pin", LB.naver, String(it.naver))); }
+      if (!isEmpty(it.google)) { acts.appendChild(mapAct("map", LB.google, String(it.google))); }
+      body.appendChild(acts);
+      c.appendChild(body);
+      w.appendChild(c);
+    });
+    return w;
+  };
+  /* ===== [SEASONAL 2026 WINTER · CHRISTMAS] 끝 ===== */
+
   /* ---------- 그림 (선 그림, 외부 파일 없음) ---------- */
   var ICONS = {
     doc: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h4"/>',
@@ -7025,6 +7581,7 @@ var CONFIG = {
     add(head, !isEmpty(S.tagline) ? el("p", "tagline", S.tagline) : null, el("h1", "stay-name", S.name), !isEmpty(S.intro) ? el("p", "slogan", S.intro) : null, row, wbox);
     app.appendChild(head);
     loadWeather(wbox);
+    if (C.season && (C.pages || {}).christmas) { app.appendChild(seasonCard()); } /* [SEASONAL 2026 WINTER] */
     app.appendChild(el("h2", "section-title", H.question));
     (H.stages || []).forEach(function (st) {
       var a = goLink("stage", st.go);
