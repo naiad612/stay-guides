@@ -10,7 +10,7 @@ var l = p.get("lang") || "fr", h = p.get("hash") || "home", w = p.get("w") || "3
 var f = document.getElementById("f");
 f.style.width = w + "px"; f.style.height = "844px"; f.style.transform = "scale(" + z + ")"; f.style.transformOrigin = "0 0";
 try { localStorage.setItem("sa-lang2", l); } catch (e) { }
-fetch("./arn/").then(function (r) { return r.text(); }).then(function (html) {
+fetch("./arn/?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (html) {
   var hook = '<base href="' + location.origin + '/stay-guides/arn/"><script>window.__errs=[];window.addEventListener("error",function(e){window.__errs.push(String(e.message||e))});window.addEventListener("unhandledrejection",function(e){window.__errs.push("rejection: "+e.reason)});(function(){var ce=console.error;console.error=function(){window.__errs.push("console.error: "+Array.prototype.join.call(arguments," "));ce.apply(console,arguments)};})();<\/script>';
   var doc = html.replace(/<head([^>]*)>/i, "<head$1>" + hook);
   f.addEventListener("load", function () {
