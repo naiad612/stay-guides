@@ -212,6 +212,17 @@
   .hc-num { margin: 14px 0 2px; font-size: 26px; font-weight: 800; letter-spacing: 0.01em; font-variant-numeric: tabular-nums; }
   .hostcard .btn { margin-top: 12px; }
   .btn.hc-call { background: transparent; border-color: rgba(255,255,255,0.4); color: #FFFFFF; }
+  /* AI 컨시어지 음성 통화 카드 */
+  .aicard { padding: 18px; border-color: var(--accent); background: linear-gradient(180deg, var(--tint) 0%, #FFFFFF 82%); }
+  .ai-head { display: flex; align-items: center; gap: 12px; }
+  .ai-ic { flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 14px; background: var(--accent); color: #FFFFFF; }
+  .ai-ic svg { width: 24px; height: 24px; }
+  .ai-txt { flex: 1; min-width: 0; }
+  .ai-label { margin: 0; font-size: 16px; font-weight: 700; color: var(--accent); line-height: 1.35; }
+  .ai-title { margin: 2px 0 0; font-size: 19px; font-weight: 800; line-height: 1.35; }
+  .ai-text { margin: 8px 0 0; font-size: 16px; color: #4A4A4A; line-height: 1.55; }
+  .aicard .btn { margin-top: 14px; }
+  .aicard .card-small { margin-top: 8px; }
   .nums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
   .num { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 88px; padding: 10px 6px; border: 1px solid var(--line); border-radius: 14px; background: var(--soft); text-align: center; text-decoration: none; }
   .num-big { font-size: 22px; font-weight: 800; color: var(--accent); line-height: 1.2; }
@@ -2130,7 +2141,7 @@ var CONFIG = {
    "food": "맛집 식당 레스토랑 밥집 국밥 순대 냉면 고기 구이 베이커리 미쉐린 지도 restaurant food eat dinner lunch bakery michelin map 美食 餐厅 地图 米其林",
    "checkout": "체크아웃 퇴실 떠날때 check-out leave 退房 离开",
    "faq": "자주 묻는 질문 faq question 常见问题",
-   "contact": "연락 호스트 메시지 전화 문자 contact host message phone 联系 房东 消息",
+   "contact": "연락 호스트 메시지 전화 문자 ai 컨시어지 음성 통화 voice call concierge 안내 contact host message phone 联系 房东 消息 语音 通话",
    "emergency": "비상 응급 경찰 소방 119 112 emergency police fire 紧急 警察 火警",
    "walks": "산책 선정릉 선릉 정릉 봉은사 왕릉 유네스코 사찰 walk walks seolleung jeongneung bongeunsa temple unesco 산책 散步 宣陵 奉恩寺 寺",
    "hospitals": "병원 응급 응급실 강남세브란스 세브란스 삼성서울 삼성서울병원 의원 약국 119 hospital emergency severance samsung medical clinic pharmacy 병원 医院 急诊 药局",
@@ -7280,6 +7291,40 @@ var CONFIG = {
    "tab": "home",
    "blocks": [
     {
+     "type": "aicall",
+     "label": {
+      "ko": "AI 컨시어지 · 음성 통화",
+      "en": "AI concierge · voice call",
+      "ja": "AIコンシェルジュ・音声通話",
+      "zh": "AI礼宾 · 语音通话"
+     },
+     "title": {
+      "ko": "AI 컨시어지에게 바로 물어보세요",
+      "en": "Ask the AI concierge by voice",
+      "ja": "AIコンシェルジュに声でお尋ねください",
+      "zh": "直接向AI礼宾语音提问"
+     },
+     "text": {
+      "ko": "스테이 아른 이용안내를 바탕으로 24시간 음성으로 답해 드립니다. 한국어 · English · 日本語 · 中文으로 대화할 수 있어요.",
+      "en": "It answers from the Stay ARN guide by voice, 24/7. You can talk in Korean, English, Japanese or Chinese.",
+      "ja": "Stay ARNの利用案内をもとに、24時間音声でご案内します。韓国語・English・日本語・中文で会話できます。",
+      "zh": "它会根据 Stay ARN 入住指南，24小时用语音为您解答。可以用韩语、English、日本語、中文交流。"
+     },
+     "button": {
+      "ko": "AI 컨시어지와 통화하기",
+      "en": "Talk to the AI concierge",
+      "ja": "AIコンシェルジュと通話する",
+      "zh": "与AI礼宾语音通话"
+     },
+     "url": "https://agent.retellai.com/orb/agent_53295f9340ec331c96b643cffb?token=2910b6339dd083ad3e3bf138256448f2",
+     "note": {
+      "ko": "새 창에서 마이크 사용을 허용해 주세요. 예약 변경·환불·결제는 아래 호스트 연락처로 문의해 주세요.",
+      "en": "Allow microphone access in the new window. For booking changes, refunds or payments, contact the host below.",
+      "ja": "新しいウィンドウでマイクの使用を許可してください。予約変更・返金・お支払いについては、下のホスト連絡先へお問い合わせください。",
+      "zh": "请在新窗口中允许使用麦克风。预订变更、退款、付款请通过下方房东联系方式咨询。"
+     }
+    },
+    {
      "type": "msgbtns",
      "text": {
       "ko": "예약하신 앱(에어비앤비·부킹닷컴 등)의 메시지가 가장 빠릅니다.",
@@ -9429,6 +9474,20 @@ var CONFIG = {
       add(c, el("p", "card-label", b.title), !isEmpty(b.text) ? el("p", "card-small", b.text) : null, linkBtn(b.button, String(b.url || ""), "", true));
       return c;
     },
+    aicall: function (b) {
+      var c = el("div", "block card aicard");
+      var hd = el("div", "ai-head");
+      var icw = el("span", "ai-ic"); icw.appendChild(icon("mic"));
+      var tx = el("div", "ai-txt");
+      add(tx, !isEmpty(b.label) ? el("p", "ai-label", b.label) : null, el("p", "ai-title", b.title));
+      add(hd, icw, tx); c.appendChild(hd);
+      if (!isEmpty(b.text)) { c.appendChild(el("p", "ai-text", b.text)); }
+      var a = iconBtn("mic", b.button, String(b.url || ""), "", true);
+      a.setAttribute("rel", "noopener noreferrer");
+      c.appendChild(a);
+      if (!isEmpty(b.note)) { c.appendChild(el("p", "card-small", b.note)); }
+      return c;
+    },
     apps: function (b) {
       var w = el("div", "block apps");
       (b.items || []).forEach(function (it) {
@@ -9782,6 +9841,7 @@ var CONFIG = {
     map: '<path d="M9 3 3 5.5V21l6-2.5 6 2.5 6-2.5V3l-6 2.5z"/><path d="M9 3v15.5M15 5.5V21"/>',
     store: '<path d="M4 9.5h16l-1.1-4.3A1 1 0 0 0 17.9 4.5H6.1a1 1 0 0 0-1 .7z"/><path d="M5 9.5V20h14V9.5"/><path d="M9.5 20v-5.5h5V20"/>',
     phone: '<path d="M5 4h3l1.5 4-2 1.5a11 11 0 0 0 5 5l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
+    mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21"/><path d="M8.5 21h7"/>',
     chev: '<path d="M9 6l6 6-6 6"/>',
     chat: '<path d="M4 5h16v11H9l-5 4z"/>',
     bowl: '<path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M8 20h8"/><path d="M14 8l5-5"/><path d="M11 8l4-5"/>',
