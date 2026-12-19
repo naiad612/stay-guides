@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>mobile check</title>
+<style>html,body{margin:0;padding:0;background:#fff}iframe{border:0;display:block}</style></head>
+<body>
+<iframe id="f" width="390" height="844"></iframe>
+<script>
+var p = new URLSearchParams(location.search);
+var l = p.get("lang") || "fr", h = p.get("hash") || "home", w = p.get("w") || "390";
+var f = document.getElementById("f");
+f.style.width = w + "px"; f.style.height = "844px";
+f.src = "./arn/?lang=" + encodeURIComponent(l) + "#" + encodeURIComponent(h);
+</script>
+</body></html>
