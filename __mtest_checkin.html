@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>checkin mobile test</title>
+<style>html,body{margin:0;padding:0;background:#fff}iframe{border:0;display:block}#out{font:12px monospace;white-space:pre-wrap;padding:6px}</style></head>
+<body>
+<iframe id="f" width="390" height="844"></iframe>
+<pre id="out">loading</pre>
+<script>
+var q = new URLSearchParams(location.search);
+var prop = q.get("p") || "arn";
+var lang = q.get("lang") || "ko";
+var mode = q.get("mode") || "view";
+var langStore = q.get("keep") || "1";
+var f = document.getElementById("f");
+if (langStore !== "0") { try { localStorage.setItem("sa-lang2", lang); } catch (e) { } }
+var PNG_B64 = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==";
+
+function finish(obj) {
+  document.title = "RESULT " + JSON.stringify(obj);
+  document.getElementById("out").textContent = document.title;
+}
+function measure() {
+  var d = f.contentDocument, w = f.contentWindow, de = d.documentElement;
+  var tabs = Array.prototype.map.call(d.querySelectorAll("#tabbar-inner .tab"), function (a) {
+    var r = a.getBoundingClientRect();
+    return { t: a.innerText.trim(), w: Math.round(r.width), h: Math.round(r.height), l: Math.round(r.left), r: Math.round(r.right) };
+  });
+  var tb = d.getElementById("tabbar").getBoundingClientRect();
+  var tt = d.querySelector(".top-tools"); var tr = tt ? tt.getBoundingClientRect() : null;
+  var cur = d.querySelector(".lang-cur");
+  return {
+    lang: de.getAttribute("data-lang"),
+    title: (d.querySelector(".page-title") || {}).innerText || null,
+    sw: de.scrollWidth, cw: de.clientWidth, overflow: de.scrollWidth > de.clientWidth,
+    tabs: tabs,
+    tabbar: { l: Math.round(tb.left), r: Math.round(tb.right), h: Math.round(tb.height) },
+    topToolsRight: tr ? Math.round(tr.right) : null,
+    langBtnLabel: cur ? cur.getAttribute("aria-label") : null,
+    errs: w.__errs
+  };
+}
+function reportView() {
+  var m = measure();
+  var d = f.contentDocument;
+  var gb = d.querySelector(".ck-guardian");
+  m.guardianHiddenInitial = gb ? gb.hidden : null;
+  var mn = d.getElementById("ck-minor_count");
+  if (mn) {
+    mn.value = "1"; mn.dispatchEvent(new Event("input", { bubbles: true }));
+    m.guardianHiddenAfterMinor1 = gb ? gb.hidden : null;
+    mn.value = "0"; mn.dispatchEvent(new Event("input", { bubbles: true }));
+    m.guardianHiddenAfterMinor0 = gb ? gb.hidden : null;
+  }
+  finish(m);
+}
+function loopLangs() {
+  var LANGS = ["ko", "en", "ja", "zh", "fr", "de", "it", "es"];
+  var out = [];
+  var idx = 0;
+  function next() {
+    if (idx >= LANGS.length) { finish({ langs: out }); return; }
+    var d = f.contentDocument;
+    var cur = d.querySelector(".lang-cur");
+    if (!cur) { out.push({ i: idx, err: "no lang-cur" }); idx++; return setTimeout(next, 60); }
+    cur.click();
+    var opts = d.querySelectorAll(".lang-opt");
+    if (opts.length < 8) { out.push({ i: idx, err: "opts " + opts.length }); idx++; return setTimeout(next, 60); }
+    opts[idx].click();
+    idx++;
+    setTimeout(function () { out.push(measure()); next(); }, 260);
+  }
+  next();
+}
+function setVal(d, id, val) {
+  var e = d.getElementById(id); if (!e) { return; }
+  e.value = val;
+  e.dispatchEvent(new Event("input", { bubbles: true }));
+  e.dispatchEvent(new Event("change", { bubbles: true }));
+}
+function doSubmit() {
+  var d = f.contentDocument;
+  setVal(d, "ck-guest_name", "__TEST_BROWSER__");
+  setVal(d, "ck-platform", "Airbnb");
+  setVal(d, "ck-booking_code", "TEST-123");
+  setVal(d, "ck-phone_or_contact", "test@example.com");
+  setVal(d, "ck-checkin_date", "2026-12-22");
+  setVal(d, "ck-checkout_date", "2026-12-23");
+  setVal(d, "ck-adult_count", "2");
+  setVal(d, "ck-minor_count", "1");
+  var bytes = Uint8Array.from(atob(PNG_B64), function (c) { return c.charCodeAt(0); });
+  var file = new File([bytes], "test_id_photo.png", { type: "image/png" });
+  var dt = new DataTransfer(); dt.items.add(file);
+  var fi = d.getElementById("ck-files"); fi.files = dt.files;
+  fi.dispatchEvent(new Event("change", { bubbles: true }));
+  var g = d.getElementById("ck-guardian"); g.checked = true; g.dispatchEvent(new Event("change", { bubbles: true }));
+  var c = d.getElementById("ck-consent"); c.checked = true; c.dispatchEvent(new Event("change", { bubbles: true }));
+  var info = {
+    filesListed: d.querySelectorAll(".ck-file-item").length,
+    fileName: (d.querySelector(".ck-file-name") || {}).innerText || null,
+    guardianHidden: (d.querySelector(".ck-guardian") || {}).hidden,
+    guardianChecked: g.checked
+  };
+  d.getElementById("ck-submit").click();
+  setTimeout(function () {
+    var dd = f.contentDocument, w = f.contentWindow;
+    var m = {
+      pre: info,
+      doneTitle: (dd.querySelector(".ck-done-title") || {}).innerText || null,
+      doneText: (dd.querySelector(".ck-done-text") || {}).innerText || null,
+      sum: Array.prototype.map.call(dd.querySelectorAll(".ck-sum-row"), function (r) { return r.innerText.replace(/\n/g, " = "); }),
+      err: (dd.querySelector(".ck-error") || {}).innerText || null,
+      submitDisabled: (dd.getElementById("ck-submit") || {}).disabled,
+      errs: w.__errs
+    };
+    finish(m);
+  }, 5000);
+}
+function onLoad() {
+  try { f.contentWindow.location.hash = "#checkin"; } catch (e) { }
+  setTimeout(function () {
+    if (mode === "langs") { loopLangs(); return; }
+    if (mode === "submit") { doSubmit(); return; }
+    reportView();
+  }, 800);
+}
+fetch("./" + prop + "/?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (html) {
+  var hook = '<base href="' + location.origin + '/stay-guides/' + prop + '/"><script>window.__errs=[];window.addEventListener("error",function(e){window.__errs.push(String(e.message||e))});window.addEventListener("unhandledrejection",function(e){window.__errs.push("rejection: "+e.reason)});<\/script>';
+  var doc = html.replace(/<head([^>]*)>/i, "<head$1>" + hook);
+  var done = false;
+  f.addEventListener("load", function () { if (done) { return; } done = true; onLoad(); });
+  f.srcdoc = doc;
+});
+</script>
+</body></html>
