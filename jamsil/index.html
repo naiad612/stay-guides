@@ -423,7 +423,7 @@
     padding-bottom: env(safe-area-inset-bottom, 0px);
     background: rgba(255, 255, 255, 0.96); border-top: 1px solid var(--line);
   }
-  .tabbar-inner { display: grid; grid-template-columns: repeat(4, 1fr); max-width: 480px; margin: 0 auto; }
+  .tabbar-inner { display: grid; grid-template-columns: repeat(5, 1fr); max-width: 480px; margin: 0 auto; }
   .tab { display: flex; align-items: center; justify-content: center; min-height: 60px; padding: 4px 2px; text-align: center; line-height: 1.2; font-size: 15px; font-weight: 600; color: var(--muted); text-decoration: none; position: relative; word-break: keep-all; }
   .tab.on { color: var(--accent); }
   .tab.on::before { content: ""; position: absolute; top: 0; left: 30%; right: 30%; height: 3px; border-radius: 0 0 3px 3px; background: var(--accent); }
@@ -531,6 +531,62 @@
   .xm .row-acts { margin-top: 12px; }
   .gcard-grid > .gcard:only-child { grid-column: 1 / -1; }
   /* ===== [SEASONAL 2026 WINTER · CHRISTMAS] 끝 ===== */
+
+  /* ===== 사전 체크인 (#checkin) ===== */
+  .tabbar-inner .tab { font-size: 13.5px; letter-spacing: -0.01em; padding: 4px 2px; }
+  .ck-form { margin-top: 20px; }
+  .ck-sec { margin-top: 26px; }
+  .ck-sec-title { margin: 0 0 10px; font-size: 20px; font-weight: 800; line-height: 1.3; }
+  .ck-card { position: relative; padding: 16px; border-radius: 14px; border: 1px solid var(--line); background: #FFFFFF; box-shadow: var(--shadow); }
+  .ck-field { display: block; margin-top: 14px; }
+  .ck-field:first-child { margin-top: 0; }
+  .ck-two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; margin-top: 14px; }
+  .ck-two > .ck-field { margin-top: 0; }
+  .ck-label { display: block; margin: 0 0 6px; font-size: 15.5px; font-weight: 700; line-height: 1.35; color: var(--ink); }
+  .ck-req { margin-left: 3px; color: #C0392B; font-weight: 800; }
+  .ck-input, .ck-select { display: block; width: 100%; min-height: 48px; padding: 10px 12px; border-radius: 10px; border: 1.5px solid var(--line); background: #FFFFFF; font: inherit; font-size: 17px; color: var(--ink); }
+  .ck-input::placeholder { color: #A9A29A; }
+  .ck-input:focus, .ck-select:focus { border-color: var(--accent); outline: none; }
+  .ck-select { -webkit-appearance: none; appearance: none; padding-right: 34px; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%236B6B6B' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M1 1.5l5 5 5-5'/></svg>"); background-repeat: no-repeat; background-position: right 12px center; background-size: 12px 8px; }
+  .ck-hint { display: block; margin: 8px 0 0; font-size: 14.5px; line-height: 1.5; color: var(--muted); }
+  .ck-card > .ck-hint:first-child { margin-top: 0; }
+  .ck-check { display: flex; align-items: flex-start; gap: 10px; margin-top: 10px; padding: 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--soft); font-size: 15.5px; line-height: 1.45; cursor: pointer; }
+  .ck-check input[type="checkbox"] { flex: 0 0 auto; width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--accent); }
+  .ck-check > span { flex: 1; min-width: 0; }
+  .ck-guardian { margin-top: 8px; }
+  .ck-guardian[hidden] { display: none; }
+  .ck-warn { margin: 0; padding: 12px 14px; border-radius: 12px; background: #FDF2EE; border: 1px solid #F1C4B8; color: #8A2A18; font-size: 15px; line-height: 1.5; font-weight: 600; }
+  .ck-guardian .ck-check { background: #FFFFFF; }
+  .ck-add { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; margin-top: 12px; padding: 10px 16px; border-radius: 10px; border: 1.5px dashed var(--accent); background: #FFFFFF; color: var(--accent); font-size: 16px; font-weight: 700; cursor: pointer; text-align: center; }
+  .ck-add:focus-within { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .ck-add svg { flex-shrink: 0; width: 20px; height: 20px; }
+  .ck-file-input { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; opacity: 0; }
+  .ck-file-list { list-style: none; margin: 12px 0 0; padding: 0; }
+  .ck-file-item { display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 12px; border: 1px solid var(--line); background: #FFFFFF; }
+  .ck-file-item + .ck-file-item { margin-top: 8px; }
+  .ck-thumb { flex: 0 0 48px; display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 8px; background: var(--soft); color: var(--muted); overflow: hidden; }
+  .ck-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .ck-thumb svg { width: 22px; height: 22px; }
+  .ck-file-meta { flex: 1; min-width: 0; }
+  .ck-file-name { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.35; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ck-file-size { margin: 2px 0 0; font-size: 13.5px; color: var(--muted); }
+  .ck-file-rm { flex-shrink: 0; min-height: 40px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--line); background: #FFFFFF; color: #9B2C1F; font-size: 14px; font-weight: 700; }
+  .ck-empty { margin: 10px 0 0; font-size: 14.5px; color: var(--muted); }
+  .ck-error { margin: 16px 0 0; padding: 12px 14px; border-radius: 12px; background: #FDF2EE; border: 1px solid #F1C4B8; color: #8A2A18; font-size: 15.5px; line-height: 1.45; font-weight: 700; }
+  .ck-error:empty { display: none; }
+  .ck-submit { margin-top: 18px; }
+  .ck-submit[disabled] { opacity: 0.65; }
+  .ck-privacy { display: flex; align-items: flex-start; gap: 8px; margin: 14px 0 0; font-size: 14px; line-height: 1.5; color: var(--muted); }
+  .ck-privacy svg { flex: 0 0 18px; width: 18px; height: 18px; margin-top: 2px; color: var(--accent); }
+  .ck-done { margin-top: 8px; padding: 22px 18px 18px; border-radius: 16px; border: 1px solid var(--line); background: var(--soft); }
+  .ck-done-ic { display: flex; align-items: center; justify-content: center; width: 60px; height: 60px; margin: 0 auto 14px; border-radius: 50%; background: var(--accent); color: #FFFFFF; }
+  .ck-done-ic svg { width: 30px; height: 30px; }
+  .ck-done-title { margin: 0; font-size: 22px; font-weight: 800; line-height: 1.3; text-align: center; }
+  .ck-done-text { margin: 10px 0 0; font-size: 16px; line-height: 1.5; color: #4A4A4A; text-align: center; }
+  .ck-sum { margin: 18px 0 0; border-top: 1px solid var(--line); }
+  .ck-sum-row { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 15.5px; line-height: 1.45; }
+  .ck-sum-k { flex: 0 0 auto; color: var(--muted); }
+  .ck-sum-v { min-width: 0; font-weight: 600; text-align: right; overflow-wrap: anywhere; }
 </style>
 </head>
 <body>
@@ -549,7 +605,8 @@
      숙소 이름·숫자·시간·주소·와이파이처럼 네 언어가 똑같은 것은 "글자" 하나만 씁니다.
    - 화면 하나 = pages 안의 { title, sub, back, tab, blocks } 입니다.
    ===================================================================== */
-var CONFIG = {
+var CONFIG = 
+{
  "version": "v2.0",
  "accentColor": "#A8663A",
  "defaultLang": "ko",
@@ -1005,6 +1062,19 @@ var CONFIG = {
     "de": "Unterkunft",
     "it": "Soggiorno",
     "es": "Estancia"
+   }
+  ],
+  [
+   "checkin",
+   {
+    "ko": "사전 체크인",
+    "en": "Pre check-in",
+    "ja": "事前チェックイン",
+    "zh": "提前登记",
+    "fr": "Pré check-in",
+    "de": "Vorab-Check-in",
+    "it": "Pre check-in",
+    "es": "Pre-registro"
    }
   ],
   [
@@ -9964,6 +10034,581 @@ var CONFIG = {
    "it": "Vedi i 6 luoghi",
    "es": "Ver los 6 lugares"
   }
+ },
+ "checkin": {
+  "property": "jamsil",
+  "url": "https://csvauladhtobzmbsghrp.supabase.co",
+  "key": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNzdmF1bGFkaHRvYnptYnNnaHJwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQxMzUxMzEsImV4cCI6MjEwOTcxMTEzMX0.IDXzhi0raSB4uoO3_nTOcrdGg5OcZ9fBB-9oMIfhNco",
+  "title": {
+   "ko": "사전 체크인",
+   "en": "Pre check-in",
+   "ja": "事前チェックイン",
+   "zh": "提前登记",
+   "fr": "Pré check-in",
+   "de": "Vorab-Check-in",
+   "it": "Pre check-in",
+   "es": "Pre-registro"
+  },
+  "sub": {
+   "ko": "체크인 전에 실투숙 인원과 신분증·여권 사진을 미리 등록해 주세요.",
+   "en": "Before you arrive, please register the actual number of guests and upload photos of your ID or passport.",
+   "ja": "チェックイン前に、実際にご宿泊される人数と身分証・パスポートの写真をご登録ください。",
+   "zh": "入住前请登记实际入住人数，并上传身份证或护照照片。",
+   "fr": "Avant votre arrivée, veuillez déclarer le nombre réel de personnes hébergées et téléverser les photos de vos pièces d'identité ou passeports.",
+   "de": "Bitte melden Sie vor dem Check-in die tatsächliche Gästezahl und laden Sie Fotos Ihres Ausweises oder Reisepasses hoch.",
+   "it": "Prima del check-in, registra il numero effettivo di ospiti e carica le foto dei documenti d'identità o del passaporto.",
+   "es": "Antes de la llegada, registra el número real de huéspedes y sube fotos de los documentos de identidad o pasaportes."
+  },
+  "introTitle": {
+   "ko": "실투숙 인원 확인 · 보호자 없는 미성년자 투숙 방지",
+   "en": "Verifying actual guests · No stays by unaccompanied minors",
+   "ja": "実際の宿泊人数の確認・保護者なしの未成年者宿泊の防止",
+   "zh": "确认实际入住人数 · 防止无监护人陪同的未成年人入住",
+   "fr": "Vérification des personnes réellement hébergées · Séjour des mineurs non accompagnés interdit",
+   "de": "Prüfung der tatsächlichen Gäste · Kein Aufenthalt Minderjähriger ohne Begleitperson",
+   "it": "Verifica degli ospiti effettivi · Soggiorno dei minorenni non accompagnati vietato",
+   "es": "Verificación de huéspedes reales · Prohibido el alojamiento de menores sin tutor"
+  },
+  "introText": {
+   "ko": "체크인 시 실제로 투숙하실 분 모두의 정보를 정확히 입력해 주세요. 보호자(법정대리인) 없이 미성년자만 투숙하는 것은 불가합니다.",
+   "en": "Please enter accurate details for every person who will actually stay. Minors may not stay without a parent or legal guardian.",
+   "ja": "チェックイン時に実際にご宿泊されるすべての方を正確にご入力ください。保護者（法定代理人）なしでの未成年者のみの宿泊はできません。",
+   "zh": "请准确填写实际入住的每一位客人的信息。未成年人不得在没有监护人（法定代理人）陪同的情况下独自入住。",
+   "fr": "Veuillez indiquer avec exactitude chaque personne qui séjournera réellement. Les mineurs ne peuvent pas séjourner sans parent ni tuteur légal.",
+   "de": "Bitte geben Sie alle Personen an, die tatsächlich übernachten. Minderjährige dürfen nicht ohne Erziehungsberechtigte übernachten.",
+   "it": "Inserisci i dati accurati di tutte le persone che soggiorneranno realmente. I minorenni non possono soggiornare senza un genitore o tutore legale.",
+   "es": "Introduce con exactitud los datos de todas las personas que se alojarán realmente. Los menores no pueden alojarse sin su padre, madre o tutor legal."
+  },
+  "secBooking": {
+   "ko": "예약 정보",
+   "en": "Booking details",
+   "ja": "予約情報",
+   "zh": "预订信息",
+   "fr": "Détails de la réservation",
+   "de": "Buchungsdaten",
+   "it": "Dettagli della prenotazione",
+   "es": "Datos de la reserva"
+  },
+  "guestName": {
+   "ko": "예약자 성함",
+   "en": "Name on the booking",
+   "ja": "予約者名",
+   "zh": "预订人姓名",
+   "fr": "Nom sur la réservation",
+   "de": "Name der Buchung",
+   "it": "Nome della prenotazione",
+   "es": "Nombre de la reserva"
+  },
+  "guestNamePh": {
+   "ko": "홍길동",
+   "en": "Full name",
+   "ja": "お名前",
+   "zh": "姓名",
+   "fr": "Nom complet",
+   "de": "Vollständiger Name",
+   "it": "Nome e cognome",
+   "es": "Nombre completo"
+  },
+  "platform": {
+   "ko": "예약 플랫폼",
+   "en": "Booking platform",
+   "ja": "予約サイト",
+   "zh": "预订平台",
+   "fr": "Plateforme de réservation",
+   "de": "Buchungsplattform",
+   "it": "Piattaforma di prenotazione",
+   "es": "Plataforma de reserva"
+  },
+  "platformNone": {
+   "ko": "선택 안 함",
+   "en": "Not selected",
+   "ja": "未選択",
+   "zh": "未选择",
+   "fr": "Non sélectionné",
+   "de": "Nicht ausgewählt",
+   "it": "Non selezionato",
+   "es": "No seleccionado"
+  },
+  "platformDirect": {
+   "ko": "직접 예약",
+   "en": "Direct",
+   "ja": "直接予約",
+   "zh": "直接预订",
+   "fr": "Direct",
+   "de": "Direkt",
+   "it": "Diretto",
+   "es": "Directo"
+  },
+  "bookingCode": {
+   "ko": "예약번호 (선택)",
+   "en": "Booking number (optional)",
+   "ja": "予約番号（任意）",
+   "zh": "预订编号（选填）",
+   "fr": "Numéro de réservation (facultatif)",
+   "de": "Buchungsnummer (optional)",
+   "it": "Numero di prenotazione (facoltativo)",
+   "es": "Número de reserva (opcional)"
+  },
+  "bookingCodePh": {
+   "ko": "예약번호",
+   "en": "Booking number",
+   "ja": "予約番号",
+   "zh": "预订编号",
+   "fr": "N° de réservation",
+   "de": "Buchungsnummer",
+   "it": "N. prenotazione",
+   "es": "N.º de reserva"
+  },
+  "contact": {
+   "ko": "연락처 (선택)",
+   "en": "Contact (optional)",
+   "ja": "連絡先（任意）",
+   "zh": "联系方式（选填）",
+   "fr": "Contact (facultatif)",
+   "de": "Kontakt (optional)",
+   "it": "Contatto (facoltativo)",
+   "es": "Contacto (opcional)"
+  },
+  "contactPh": {
+   "ko": "전화번호 또는 이메일",
+   "en": "Phone or email",
+   "ja": "電話番号またはメール",
+   "zh": "电话或邮箱",
+   "fr": "Téléphone ou e-mail",
+   "de": "Telefon oder E-Mail",
+   "it": "Telefono o email",
+   "es": "Teléfono o correo"
+  },
+  "checkinDate": {
+   "ko": "체크인 날짜",
+   "en": "Check-in date",
+   "ja": "チェックイン日",
+   "zh": "入住日期",
+   "fr": "Date d'arrivée",
+   "de": "Anreisedatum",
+   "it": "Data di check-in",
+   "es": "Fecha de llegada"
+  },
+  "checkoutDate": {
+   "ko": "체크아웃 날짜 (선택)",
+   "en": "Check-out date (optional)",
+   "ja": "チェックアウト日（任意）",
+   "zh": "退房日期（选填）",
+   "fr": "Date de départ (facultatif)",
+   "de": "Abreisedatum (optional)",
+   "it": "Data di check-out (facoltativo)",
+   "es": "Fecha de salida (opcional)"
+  },
+  "secGuests": {
+   "ko": "실투숙 인원",
+   "en": "Actual guests",
+   "ja": "実際の宿泊人数",
+   "zh": "实际入住人数",
+   "fr": "Personnes réellement hébergées",
+   "de": "Tatsächliche Gäste",
+   "it": "Ospiti effettivi",
+   "es": "Huéspedes reales"
+  },
+  "adults": {
+   "ko": "성인 인원 수",
+   "en": "Adults",
+   "ja": "成人の人数",
+   "zh": "成人数",
+   "fr": "Adultes",
+   "de": "Erwachsene",
+   "it": "Adulti",
+   "es": "Adultos"
+  },
+  "minors": {
+   "ko": "미성년자 인원 수 (만 19세 미만)",
+   "en": "Minors (under 19)",
+   "ja": "未成年の人数（19歳未満）",
+   "zh": "未成年人数（19岁以下）",
+   "fr": "Mineurs (moins de 19 ans)",
+   "de": "Minderjährige (unter 19)",
+   "it": "Minorenni (sotto i 19 anni)",
+   "es": "Menores (menos de 19 años)"
+  },
+  "minorsNote": {
+   "ko": "미성년자가 1명 이상이면 아래 보호자 동반 확인에 체크해 주세요.",
+   "en": "If there is at least one minor, please tick the guardian confirmation below.",
+   "ja": "未成年の方が1名以上いる場合は、下の保護者同伴の確認にチェックしてください。",
+   "zh": "如有1名及以上未成年人，请勾选下方的监护人陪同确认。",
+   "fr": "S'il y a au moins un mineur, veuillez cocher la confirmation d'accompagnement ci-dessous.",
+   "de": "Bei mindestens einer minderjährigen Person bitte unten die Bestätigung der Begleitung ankreuzen.",
+   "it": "Se c'è almeno un minorenne, spunta la conferma di accompagnamento qui sotto.",
+   "es": "Si hay al menos un menor, marca abajo la confirmación de acompañamiento."
+  },
+  "guardianNotice": {
+   "ko": "보호자 없는 미성년자 단독 투숙은 불가합니다. 미성년자는 반드시 보호자(법정대리인)와 함께 투숙해 주세요.",
+   "en": "Unaccompanied minors cannot stay. Minors must stay with a parent or legal guardian.",
+   "ja": "保護者なしでの未成年者のみの宿泊はできません。未成年者は必ず保護者（法定代理人）とご一緒にご宿泊ください。",
+   "zh": "未成年人不得在没有监护人的情况下独自入住，必须与监护人（法定代理人）同住。",
+   "fr": "Les mineurs non accompagnés ne peuvent pas séjourner. Les mineurs doivent être accompagnés d'un parent ou d'un tuteur légal.",
+   "de": "Minderjährige dürfen nicht ohne Erziehungsberechtigte übernachten. Sie müssen von einer erziehungsberechtigten Person begleitet werden.",
+   "it": "I minorenni non accompagnati non possono soggiornare. I minorenni devono soggiornare con un genitore o tutore legale.",
+   "es": "Los menores no acompañados no pueden alojarse. Deben alojarse con su padre, madre o tutor legal."
+  },
+  "guardianCheck": {
+   "ko": "보호자(법정대리인) 동반 투숙을 확인합니다.",
+   "en": "I confirm that a parent or legal guardian is staying with the minor(s).",
+   "ja": "保護者（法定代理人）が同伴して宿泊することを確認します。",
+   "zh": "我确认有监护人（法定代理人）陪同入住。",
+   "fr": "Je confirme qu'un parent ou tuteur légal séjourne avec le(s) mineur(s).",
+   "de": "Ich bestätige, dass eine erziehungsberechtigte Person mit den Minderjährigen übernachtet.",
+   "it": "Confermo che un genitore o tutore legale soggiorna con i minorenni.",
+   "es": "Confirmo que un padre, madre o tutor legal se aloja con el/los menor(es)."
+  },
+  "secIds": {
+   "ko": "신분증 · 여권 사진",
+   "en": "ID / passport photos",
+   "ja": "身分証・パスポートの写真",
+   "zh": "身份证 · 护照照片",
+   "fr": "Photos de pièce d'identité / passeport",
+   "de": "Fotos von Ausweis / Reisepass",
+   "it": "Foto di documento / passaporto",
+   "es": "Fotos de documento / pasaporte"
+  },
+  "idNote": {
+   "ko": "실투숙 인원 모두의 신분증 또는 여권 사진을 올려 주세요. 내국인(주민등록증·운전면허증)은 주민등록번호 뒷자리 7자리를 가리고 촬영해 주세요.",
+   "en": "Upload a photo of the ID or passport of every person staying. Korean residents (resident registration card or driver's licence): please cover the last 7 digits of the resident registration number before photographing.",
+   "ja": "実際に宿泊される全員の身分証またはパスポートの写真をアップロードしてください。韓国国民（住民登録証・運転免許証）は住民登録番号の後ろ7桁を隠して撮影してください。",
+   "zh": "请上传所有实际入住人员的身份证或护照照片。韩国居民（居民登录证·驾驶证）请遮住居民登录号码的后7位再拍摄。",
+   "fr": "Téléversez une photo de la pièce d'identité ou du passeport de chaque personne hébergée. Résidents coréens (carte d'immatriculation ou permis de conduire) : masquez les 7 derniers chiffres du numéro d'enregistrement avant de photographier.",
+   "de": "Laden Sie ein Foto des Ausweises oder Reisepasses jeder übernachtenden Person hoch. Koreanische Staatsangehörige (Meldekarte oder Führerschein): Bitte die letzten 7 Ziffern der Meldenummer abdecken, bevor Sie fotografieren.",
+   "it": "Carica la foto del documento o del passaporto di ogni persona che soggiorna. Cittadini sudcoreani (carta di registrazione o patente): copri le ultime 7 cifre del numero di registrazione prima di fotografare.",
+   "es": "Sube una foto del documento de identidad o pasaporte de cada persona que se aloja. Residentes coreanos (tarjeta de registro o permiso de conducir): tapa los últimos 7 dígitos del número de registro antes de fotografiar."
+  },
+  "chooseFiles": {
+   "ko": "사진 선택 · 촬영",
+   "en": "Choose or take photos",
+   "ja": "写真を選択・撮影",
+   "zh": "选择或拍摄照片",
+   "fr": "Choisir ou prendre des photos",
+   "de": "Fotos auswählen oder aufnehmen",
+   "it": "Scegli o scatta foto",
+   "es": "Elegir o hacer fotos"
+  },
+  "fileHint": {
+   "ko": "여러 장 선택 가능 · 한 장당 10MB 이하 · JPG · PNG · HEIC · PDF",
+   "en": "Multiple files allowed · up to 10 MB each · JPG · PNG · HEIC · PDF",
+   "ja": "複数選択可・1枚10MB以下・JPG・PNG・HEIC・PDF",
+   "zh": "可多选 · 每张 10MB 以下 · JPG · PNG · HEIC · PDF",
+   "fr": "Plusieurs fichiers possibles · 10 Mo max. chacun · JPG · PNG · HEIC · PDF",
+   "de": "Mehrere Dateien möglich · je max. 10 MB · JPG · PNG · HEIC · PDF",
+   "it": "Più file consentiti · max 10 MB ciascuno · JPG · PNG · HEIC · PDF",
+   "es": "Varios archivos permitidos · máx. 10 MB cada uno · JPG · PNG · HEIC · PDF"
+  },
+  "noFiles": {
+   "ko": "아직 선택한 사진이 없습니다.",
+   "en": "No photos selected yet.",
+   "ja": "まだ写真が選択されていません。",
+   "zh": "尚未选择照片。",
+   "fr": "Aucune photo sélectionnée pour l'instant.",
+   "de": "Noch keine Fotos ausgewählt.",
+   "it": "Nessuna foto selezionata.",
+   "es": "Aún no has seleccionado fotos."
+  },
+  "remove": {
+   "ko": "삭제",
+   "en": "Remove",
+   "ja": "削除",
+   "zh": "删除",
+   "fr": "Supprimer",
+   "de": "Entfernen",
+   "it": "Rimuovi",
+   "es": "Quitar"
+  },
+  "secConsent": {
+   "ko": "개인정보 수집·이용 및 파기 동의",
+   "en": "Consent to collection, use and deletion of personal data",
+   "ja": "個人情報の収集・利用・破棄への同意",
+   "zh": "个人信息收集·使用及销毁同意",
+   "fr": "Consentement à la collecte, à l'utilisation et à la suppression des données personnelles",
+   "de": "Einwilligung in Erhebung, Nutzung und Löschung personenbezogener Daten",
+   "it": "Consenso alla raccolta, all'uso e alla cancellazione dei dati personali",
+   "es": "Consentimiento para la recogida, uso y eliminación de datos personales"
+  },
+  "consentText": {
+   "ko": "실투숙 인원 확인 및 관련 법령 준수 목적 외에 사용하지 않으며, 체크아웃 후 지체 없이 안전하게 파기합니다.",
+   "en": "This information will be used only to verify the actual guests and comply with applicable laws, and will be securely deleted promptly after check-out.",
+   "ja": "実際の宿泊人数の確認および関連法令の遵守の目的以外には使用せず、チェックアウト後に遅滞なく安全に破棄します。",
+   "zh": "仅用于确认实际入住人数及遵守相关法规，退房后将立即安全销毁，不作他用。",
+   "fr": "Ces informations ne seront utilisées que pour vérifier les personnes réellement hébergées et respecter la réglementation applicable, puis supprimées en sécurité rapidement après le départ.",
+   "de": "Diese Angaben werden nur zur Prüfung der tatsächlichen Gäste und zur Einhaltung der geltenden Gesetze verwendet und nach dem Check-out unverzüglich sicher gelöscht.",
+   "it": "Queste informazioni saranno usate solo per verificare gli ospiti effettivi e rispettare le leggi applicabili, e saranno eliminate in modo sicuro subito dopo il check-out.",
+   "es": "Estos datos se usarán solo para verificar los huéspedes reales y cumplir la normativa aplicable, y se eliminarán de forma segura y sin demora tras la salida."
+  },
+  "privacyMini": {
+   "ko": "제출하신 사진과 정보는 호스트만 확인할 수 있으며 다른 게스트는 볼 수 없습니다.",
+   "en": "Only the host can view the photos and details you submit; other guests cannot see them.",
+   "ja": "ご提出いただいた写真と情報はホストのみが確認でき、他のゲストは閲覧できません。",
+   "zh": "您提交的照片和信息只有房东可以查看，其他客人无法看到。",
+   "fr": "Seul l'hôte peut voir les photos et informations envoyées ; les autres voyageurs n'y ont pas accès.",
+   "de": "Nur der Gastgeber kann die hochgeladenen Fotos und Angaben einsehen; andere Gäste können sie nicht sehen.",
+   "it": "Solo l'host può vedere foto e dati inviati; gli altri ospiti non possono vederli.",
+   "es": "Solo el anfitrión puede ver las fotos y datos enviados; otros huéspedes no pueden verlos."
+  },
+  "submit": {
+   "ko": "사전 체크인 제출하기",
+   "en": "Submit pre check-in",
+   "ja": "事前チェックインを送信",
+   "zh": "提交提前登记",
+   "fr": "Envoyer le pré check-in",
+   "de": "Vorab-Check-in absenden",
+   "it": "Invia il pre check-in",
+   "es": "Enviar el pre-registro"
+  },
+  "submitting": {
+   "ko": "제출 중입니다…",
+   "en": "Submitting…",
+   "ja": "送信中…",
+   "zh": "提交中…",
+   "fr": "Envoi en cours…",
+   "de": "Wird gesendet…",
+   "it": "Invio in corso…",
+   "es": "Enviando…"
+  },
+  "errName": {
+   "ko": "예약자 성함을 입력해 주세요.",
+   "en": "Please enter the name on the booking.",
+   "ja": "予約者名をご入力ください。",
+   "zh": "请输入预订人姓名。",
+   "fr": "Veuillez saisir le nom sur la réservation.",
+   "de": "Bitte geben Sie den Namen der Buchung ein.",
+   "it": "Inserisci il nome della prenotazione.",
+   "es": "Introduce el nombre de la reserva."
+  },
+  "errDate": {
+   "ko": "체크인 날짜를 선택해 주세요.",
+   "en": "Please select the check-in date.",
+   "ja": "チェックイン日を選択してください。",
+   "zh": "请选择入住日期。",
+   "fr": "Veuillez choisir la date d'arrivée.",
+   "de": "Bitte wählen Sie das Anreisedatum.",
+   "it": "Seleziona la data di check-in.",
+   "es": "Selecciona la fecha de llegada."
+  },
+  "errDateOrder": {
+   "ko": "체크아웃 날짜는 체크인 날짜보다 뒤여야 합니다.",
+   "en": "The check-out date must be after the check-in date.",
+   "ja": "チェックアウト日はチェックイン日より後にしてください。",
+   "zh": "退房日期必须晚于入住日期。",
+   "fr": "La date de départ doit être postérieure à la date d'arrivée.",
+   "de": "Das Abreisedatum muss nach dem Anreisedatum liegen.",
+   "it": "La data di check-out deve essere successiva a quella di check-in.",
+   "es": "La fecha de salida debe ser posterior a la de llegada."
+  },
+  "errAdults": {
+   "ko": "성인 인원 수를 1명 이상 입력해 주세요.",
+   "en": "Please enter at least 1 adult.",
+   "ja": "成人の人数を1名以上ご入力ください。",
+   "zh": "请填写至少 1 名成人。",
+   "fr": "Veuillez indiquer au moins 1 adulte.",
+   "de": "Bitte mindestens 1 Erwachsenen angeben.",
+   "it": "Inserisci almeno 1 adulto.",
+   "es": "Introduce al menos 1 adulto."
+  },
+  "errMinors": {
+   "ko": "미성년자 인원 수를 0명 이상 정확히 입력해 주세요.",
+   "en": "Please enter a valid number of minors (0 or more).",
+   "ja": "未成年の人数を0名以上の正しい数字でご入力ください。",
+   "zh": "请准确填写未成年人数（0 或以上）。",
+   "fr": "Veuillez saisir un nombre de mineurs valide (0 ou plus).",
+   "de": "Bitte eine gültige Zahl Minderjähriger angeben (0 oder mehr).",
+   "it": "Inserisci un numero valido di minorenni (0 o più).",
+   "es": "Introduce un número válido de menores (0 o más)."
+  },
+  "errGuardian": {
+   "ko": "보호자(법정대리인) 동반 투숙 확인에 체크해 주세요. 보호자 없는 미성년자 단독 투숙은 불가합니다.",
+   "en": "Please confirm that a parent or legal guardian is accompanying the minor(s). Unaccompanied minors cannot stay.",
+   "ja": "保護者（法定代理人）の同伴をご確認ください。保護者なしでの未成年者のみの宿泊はできません。",
+   "zh": "请勾选监护人（法定代理人）陪同入住确认。未成年人不得在没有监护人的情况下独自入住。",
+   "fr": "Veuillez confirmer la présence d'un parent ou tuteur légal. Les mineurs non accompagnés ne peuvent pas séjourner.",
+   "de": "Bitte bestätigen Sie die Begleitung durch eine erziehungsberechtigte Person. Minderjährige dürfen nicht allein übernachten.",
+   "it": "Conferma la presenza di un genitore o tutore legale. I minorenni non accompagnati non possono soggiornare.",
+   "es": "Confirma que un padre, madre o tutor legal acompaña al menor. Los menores no pueden alojarse sin acompañante."
+  },
+  "errFiles": {
+   "ko": "신분증 또는 여권 사진을 1장 이상 올려 주세요.",
+   "en": "Please upload at least one ID or passport photo.",
+   "ja": "身分証またはパスポートの写真を1枚以上アップロードしてください。",
+   "zh": "请上传至少 1 张身份证或护照照片。",
+   "fr": "Veuillez téléverser au moins une photo de pièce d'identité ou de passeport.",
+   "de": "Bitte mindestens ein Foto von Ausweis oder Reisepass hochladen.",
+   "it": "Carica almeno una foto del documento o del passaporto.",
+   "es": "Sube al menos una foto del documento o pasaporte."
+  },
+  "errFileType": {
+   "ko": "JPG · PNG · HEIC · PDF 파일만 올릴 수 있습니다: ",
+   "en": "Only JPG · PNG · HEIC · PDF files can be uploaded: ",
+   "ja": "JPG・PNG・HEIC・PDFのみアップロードできます：",
+   "zh": "只能上传 JPG · PNG · HEIC · PDF 文件：",
+   "fr": "Seuls les fichiers JPG · PNG · HEIC · PDF sont acceptés : ",
+   "de": "Nur JPG · PNG · HEIC · PDF können hochgeladen werden: ",
+   "it": "Si possono caricare solo file JPG · PNG · HEIC · PDF: ",
+   "es": "Solo se pueden subir archivos JPG · PNG · HEIC · PDF: "
+  },
+  "errFileSize": {
+   "ko": "파일은 한 장당 10MB 이하여야 합니다: ",
+   "en": "Each file must be 10 MB or smaller: ",
+   "ja": "ファイルは1枚10MB以下にしてください：",
+   "zh": "每个文件不能超过 10MB：",
+   "fr": "Chaque fichier doit faire 10 Mo maximum : ",
+   "de": "Jede Datei darf höchstens 10 MB groß sein: ",
+   "it": "Ogni file deve essere di max 10 MB: ",
+   "es": "Cada archivo debe ser de 10 MB o menos: "
+  },
+  "errConsent": {
+   "ko": "개인정보 수집·이용 및 파기 동의에 체크해 주세요.",
+   "en": "Please tick the consent to the collection, use and deletion of your personal data.",
+   "ja": "個人情報の収集・利用・破棄への同意にチェックしてください。",
+   "zh": "请勾选个人信息收集·使用及销毁同意。",
+   "fr": "Veuillez cocher le consentement à la collecte, à l'utilisation et à la suppression de vos données.",
+   "de": "Bitte stimmen Sie der Erhebung, Nutzung und Löschung Ihrer Daten zu.",
+   "it": "Spunta il consenso alla raccolta, all'uso e alla cancellazione dei tuoi dati.",
+   "es": "Marca el consentimiento para la recogida, uso y eliminación de tus datos."
+  },
+  "errNetwork": {
+   "ko": "네트워크 연결을 확인한 뒤 다시 시도해 주세요.",
+   "en": "Please check your connection and try again.",
+   "ja": "ネットワーク接続をご確認のうえ、もう一度お試しください。",
+   "zh": "请检查网络连接后重试。",
+   "fr": "Veuillez vérifier votre connexion et réessayer.",
+   "de": "Bitte prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+   "it": "Controlla la connessione e riprova.",
+   "es": "Comprueba tu conexión e inténtalo de nuevo."
+  },
+  "errUpload": {
+   "ko": "사진 업로드 중 문제가 생겼습니다. 잠시 후 다시 시도해 주세요.",
+   "en": "There was a problem uploading the photos. Please try again in a moment.",
+   "ja": "写真のアップロード中に問題が発生しました。しばらくしてからもう一度お試しください。",
+   "zh": "上传照片时出现问题，请稍后重试。",
+   "fr": "Un problème est survenu lors de l'envoi des photos. Veuillez réessayer dans un instant.",
+   "de": "Beim Hochladen der Fotos ist ein Problem aufgetreten. Bitte versuchen Sie es gleich noch einmal.",
+   "it": "Si è verificato un problema durante il caricamento delle foto. Riprova tra un momento.",
+   "es": "Hubo un problema al subir las fotos. Inténtalo de nuevo en un momento."
+  },
+  "errSave": {
+   "ko": "접수 저장 중 문제가 생겼습니다. 잠시 후 다시 시도해 주세요.",
+   "en": "There was a problem saving your submission. Please try again in a moment.",
+   "ja": "受付の保存中に問題が発生しました。しばらくしてからもう一度お試しください。",
+   "zh": "保存提交时出现问题，请稍后重试。",
+   "fr": "Un problème est survenu lors de l'enregistrement. Veuillez réessayer dans un instant.",
+   "de": "Beim Speichern ist ein Problem aufgetreten. Bitte versuchen Sie es gleich noch einmal.",
+   "it": "Si è verificato un problema nel salvataggio. Riprova tra un momento.",
+   "es": "Hubo un problema al guardar el envío. Inténtalo de nuevo en un momento."
+  },
+  "doneTitle": {
+   "ko": "사전 체크인 접수 완료",
+   "en": "Pre check-in received",
+   "ja": "事前チェックインを受け付けました",
+   "zh": "提前登记已提交",
+   "fr": "Pré check-in bien reçu",
+   "de": "Vorab-Check-in erhalten",
+   "it": "Pre check-in ricevuto",
+   "es": "Pre-registro recibido"
+  },
+  "doneText": {
+   "ko": "안전하게 접수되었습니다. 호스트 확인 후 필요 시 연락드리겠습니다.",
+   "en": "Your details have been received securely. The host will review them and contact you if needed.",
+   "ja": "安全に受け付けました。ホストが確認し、必要に応じてご連絡します。",
+   "zh": "已安全提交。房东确认后如有需要会与您联系。",
+   "fr": "Vos informations ont été reçues en toute sécurité. L'hôte les vérifiera et vous contactera si nécessaire.",
+   "de": "Ihre Angaben wurden sicher empfangen. Der Gastgeber prüft sie und meldet sich bei Bedarf.",
+   "it": "I dati sono stati ricevuti in modo sicuro. L'host li controllerà e ti contatterà se necessario.",
+   "es": "Tus datos se han recibido de forma segura. El anfitrión los revisará y te contactará si es necesario."
+  },
+  "doneGuest": {
+   "ko": "예약자",
+   "en": "Guest",
+   "ja": "予約者",
+   "zh": "预订人",
+   "fr": "Voyageur",
+   "de": "Gast",
+   "it": "Ospite",
+   "es": "Huésped"
+  },
+  "doneStay": {
+   "ko": "숙소",
+   "en": "Stay",
+   "ja": "宿泊先",
+   "zh": "住宿",
+   "fr": "Logement",
+   "de": "Unterkunft",
+   "it": "Alloggio",
+   "es": "Alojamiento"
+  },
+  "doneCheckin": {
+   "ko": "체크인 날짜",
+   "en": "Check-in",
+   "ja": "チェックイン日",
+   "zh": "入住日期",
+   "fr": "Arrivée",
+   "de": "Anreise",
+   "it": "Check-in",
+   "es": "Llegada"
+  },
+  "doneGuests": {
+   "ko": "실투숙 인원",
+   "en": "Actual guests",
+   "ja": "実際の宿泊人数",
+   "zh": "实际入住人数",
+   "fr": "Personnes hébergées",
+   "de": "Tatsächliche Gäste",
+   "it": "Ospiti effettivi",
+   "es": "Huéspedes reales"
+  },
+  "donePhotos": {
+   "ko": "제출한 사진",
+   "en": "Photos submitted",
+   "ja": "提出した写真",
+   "zh": "提交的照片",
+   "fr": "Photos envoyées",
+   "de": "Hochgeladene Fotos",
+   "it": "Foto inviate",
+   "es": "Fotos enviadas"
+  },
+  "peopleFmt": {
+   "ko": "성인 {a}명 · 미성년자 {m}명",
+   "en": "Adults {a} · Minors {m}",
+   "ja": "成人 {a}名・未成年 {m}名",
+   "zh": "成人 {a} 人 · 未成年人 {m} 人",
+   "fr": "Adultes {a} · Mineurs {m}",
+   "de": "Erwachsene {a} · Minderjährige {m}",
+   "it": "Adulti {a} · Minorenni {m}",
+   "es": "Adultos {a} · Menores {m}"
+  },
+  "photoFmt": {
+   "ko": "{n}장",
+   "en": "{n} photo(s)",
+   "ja": "{n}枚",
+   "zh": "{n}张",
+   "fr": "{n} photo(s)",
+   "de": "{n} Foto(s)",
+   "it": "{n} foto",
+   "es": "{n} foto(s)"
+  },
+  "doneHome": {
+   "ko": "홈으로 돌아가기",
+   "en": "Back to home",
+   "ja": "ホームに戻る",
+   "zh": "返回首页",
+   "fr": "Retour à l'accueil",
+   "de": "Zur Startseite",
+   "it": "Torna alla home",
+   "es": "Volver al inicio"
+  },
+  "doneAgain": {
+   "ko": "새로 작성하기",
+   "en": "Fill in again",
+   "ja": "新しく記入する",
+   "zh": "重新填写",
+   "fr": "Remplir à nouveau",
+   "de": "Erneut ausfüllen",
+   "it": "Compila di nuovo",
+   "es": "Rellenar de nuevo"
+  }
  }
 };
 </script>
@@ -10962,6 +11607,345 @@ var CONFIG = {
     });
   }
 
+  /* ---------- 사전 체크인 (#checkin) ---------- */
+  var CK = C.checkin || {};
+  var ck = { files: [], values: {}, guardian: false, consent: false, busy: false, done: null };
+  var CK_MAX = 10 * 1024 * 1024;
+  var CK_MIMES = ["image/jpeg", "image/png", "image/webp", "image/heic", "image/heif", "application/pdf"];
+  var CK_EXT_MIME = { jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png", webp: "image/webp", heic: "image/heic", heif: "image/heif", pdf: "application/pdf" };
+
+  function ckExt(name) { var m = /\.([A-Za-z0-9]+)$/.exec(String(name || "")); return m ? m[1].toLowerCase() : ""; }
+  function ckMime(f) {
+    var t = String((f && f.type) || "").toLowerCase();
+    if (CK_MIMES.indexOf(t) > -1) { return t; }
+    if (t === "image/jpg" || t === "image/pjpeg") { return "image/jpeg"; }
+    return CK_EXT_MIME[ckExt(f && f.name)] || "";
+  }
+  function ckSize(n) {
+    if (n >= 1024 * 1024) { return (Math.round(n / 1024 / 1024 * 10) / 10) + " MB"; }
+    return Math.max(1, Math.round(n / 1024)) + " KB";
+  }
+  function ckSafeName(name) {
+    var base = String(name || "file").split(/[\\/]/).pop().replace(/[^A-Za-z0-9._-]/g, "_").replace(/^\.+/, "");
+    if (base.length > 60) {
+      var e = ckExt(base), ext = e ? "." + e : "";
+      if (ext.length > 10) { ext = ""; }
+      base = base.slice(0, 60 - ext.length) + ext;
+    }
+    return base || "file";
+  }
+  function ckRand() {
+    var out = "", i;
+    try {
+      if (window.crypto && window.crypto.getRandomValues) {
+        var a = new Uint8Array(8); window.crypto.getRandomValues(a);
+        for (i = 0; i < a.length; i++) { out += ("0" + a[i].toString(16)).slice(-2); }
+        return out;
+      }
+    } catch (e) { }
+    for (i = 0; i < 16; i++) { out += Math.floor(Math.random() * 16).toString(16); }
+    return out;
+  }
+  function ckFill(str, a, m) {
+    return String(pick(str)).replace("{a}", String(a)).replace("{m}", String(m));
+  }
+  function ckReleaseFiles() {
+    ck.files.forEach(function (x) { try { if (x.url) { URL.revokeObjectURL(x.url); } } catch (e) { } });
+    ck.files = [];
+  }
+  function ckUpload(path, file, mime) {
+    var base = String(CK.url || "").replace(/\/+$/, "");
+    var enc = path.split("/").map(encodeURIComponent).join("/");
+    return fetch(base + "/storage/v1/object/id-uploads/" + enc, {
+      method: "POST",
+      headers: { "apikey": CK.key, "Authorization": "Bearer " + CK.key, "Content-Type": mime, "x-upsert": "false", "cache-control": "no-cache" },
+      body: file
+    }).then(function (r) {
+      if (!r.ok) { return r.text().then(function (t) { throw new Error("upload " + r.status + " " + t); }); }
+      return true;
+    });
+  }
+  function ckInsert(row) {
+    var base = String(CK.url || "").replace(/\/+$/, "");
+    return fetch(base + "/rest/v1/pre_checkins", {
+      method: "POST",
+      headers: { "apikey": CK.key, "Authorization": "Bearer " + CK.key, "Content-Type": "application/json", "Prefer": "return=minimal" },
+      body: JSON.stringify(row)
+    }).then(function (r) {
+      if (!r.ok) { return r.text().then(function (t) { throw new Error("insert " + r.status + " " + t); }); }
+      return true;
+    });
+  }
+  function ckValidate() {
+    var K = CK;
+    if (!String(ck.values.guest_name || "").trim()) { return K.errName; }
+    var ci = String(ck.values.checkin_date || "").trim();
+    if (!ci) { return K.errDate; }
+    var co = String(ck.values.checkout_date || "").trim();
+    if (co && co < ci) { return K.errDateOrder; }
+    var ad = parseInt(ck.values.adult_count, 10);
+    if (isNaN(ad) || ad < 1) { return K.errAdults; }
+    var mn = parseInt(ck.values.minor_count, 10);
+    if (isNaN(mn) || mn < 0) { return K.errMinors; }
+    if (mn >= 1 && !ck.guardian) { return K.errGuardian; }
+    if (!ck.files.length) { return K.errFiles; }
+    if (!ck.consent) { return K.errConsent; }
+    return null;
+  }
+  function ckSubmit(ui) {
+    if (ck.busy) { return; }
+    var K = CK;
+    var bad = ckValidate();
+    if (bad) { ui.err(bad); return; }
+    if (!K.url || !K.key) { ui.err(K.errSave); return; }
+    var name = String(ck.values.guest_name || "").trim();
+    var platform = String(ck.values.platform || "");
+    var code = String(ck.values.booking_code || "").trim();
+    var contact = String(ck.values.phone_or_contact || "").trim();
+    var ci = String(ck.values.checkin_date || "").trim();
+    var co = String(ck.values.checkout_date || "").trim();
+    var ad = parseInt(ck.values.adult_count, 10);
+    var mn = parseInt(ck.values.minor_count, 10);
+    var files = ck.files.slice();
+    var folder = String(K.property || "arn") + "/" + ci + "_" + ckRand();
+    var paths = [];
+    ck.busy = true; ui.busy(true); ui.err(null);
+    var chain = Promise.resolve();
+    files.forEach(function (x, i) {
+      var p = folder + "/" + i + "_" + ckSafeName(x.file.name);
+      paths.push(p);
+      chain = chain.then(function () { return ckUpload(p, x.file, x.mime); });
+    });
+    chain.then(function () {
+      var row = {
+        property: String(K.property || "arn"),
+        guest_name: name,
+        booking_platform: platform || null,
+        booking_code: code || null,
+        phone_or_contact: contact || null,
+        checkin_date: ci,
+        checkout_date: co || null,
+        adult_count: ad,
+        minor_count: mn,
+        guardian_accompanied: true,
+        id_file_paths: paths,
+        consent_agreed: true
+      };
+      return ckInsert(row).then(function () { return row; });
+    }).then(function (row) {
+      ck.busy = false; ui.busy(false);
+      ck.done = { guest_name: row.guest_name, checkin_date: row.checkin_date, checkout_date: row.checkout_date, adult_count: row.adult_count, minor_count: row.minor_count, photos: files.length };
+      ck.values = {}; ck.guardian = false; ck.consent = false;
+      ckReleaseFiles();
+      render(false);
+    }).catch(function (e) {
+      ck.busy = false; ui.busy(false);
+      var msg = String((e && e.message) || "");
+      ui.err(msg.indexOf("insert ") === 0 ? K.errSave : (msg.indexOf("upload ") === 0 ? K.errUpload : K.errNetwork));
+    });
+  }
+  function viewCheckinDone() {
+    var K = CK, d = ck.done;
+    var card = el("div", "ck-done");
+    var ic = el("div", "ck-done-ic");
+    ic.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5 10-10.5"/></svg>';
+    card.appendChild(ic);
+    add(card, el("h2", "ck-done-title", K.doneTitle), el("p", "ck-done-text", K.doneText));
+    var sum = el("div", "ck-sum");
+    function row(k, v) {
+      var r = el("div", "ck-sum-row");
+      add(r, el("span", "ck-sum-k", k), el("span", "ck-sum-v", v));
+      sum.appendChild(r);
+    }
+    row(K.doneGuest, d.guest_name);
+    row(K.doneStay, C.stay && C.stay.name);
+    row(K.doneCheckin, d.checkout_date ? (d.checkin_date + " \u2192 " + d.checkout_date) : d.checkin_date);
+    row(K.doneGuests, ckFill(K.peopleFmt, d.adult_count, d.minor_count));
+    row(K.donePhotos, String(pick(K.photoFmt)).replace("{n}", String(d.photos)));
+    card.appendChild(sum);
+    app.appendChild(card);
+    app.appendChild(btn(K.doneHome, function () { ck.done = null; location.hash = "#home"; }));
+    app.appendChild(btn(K.doneAgain, function () { ck.done = null; render(false); }, "outline"));
+  }
+  function viewCheckin() {
+    var K = CK;
+    app.appendChild(topbar("home"));
+    add(app, el("h1", "page-title", K.title), el("p", "page-sub", K.sub));
+    if (ck.done) { viewCheckinDone(); return; }
+
+    var intro = el("div", "block note accent");
+    add(intro, el("p", "note-title", K.introTitle), el("p", "note-text", K.introText));
+    app.appendChild(intro);
+
+    var form = el("form", "ck-form");
+    form.noValidate = true;
+    var errEl = el("p", "ck-error"); errEl.setAttribute("role", "alert");
+    function setErr(msg) {
+      errEl.innerHTML = "";
+      if (msg) { errEl.appendChild(T(msg)); try { errEl.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) { } }
+    }
+    function field(labelText, required, node) {
+      var w = el("label", "ck-field");
+      var lb = el("span", "ck-label", labelText);
+      if (required) { lb.appendChild(el("span", "ck-req", "*")); }
+      add(w, lb, node);
+      return w;
+    }
+    function textInput(key, type, opts) {
+      opts = opts || {};
+      var i = document.createElement("input");
+      i.type = type || "text"; i.className = "ck-input"; i.id = "ck-" + key;
+      if (ck.values[key] == null) { ck.values[key] = opts.def == null ? "" : String(opts.def); }
+      i.value = ck.values[key];
+      if (opts.ph) { i.placeholder = pick(opts.ph); }
+      if (opts.ac) { i.autocomplete = opts.ac; }
+      if (opts.min != null) { i.min = String(opts.min); i.inputMode = "numeric"; i.step = "1"; }
+      if (opts.maxlength) { i.maxLength = opts.maxlength; }
+      if (opts.required) { i.setAttribute("required", ""); }
+      i.addEventListener("input", function () { ck.values[key] = i.value; if (opts.onInput) { opts.onInput(); } });
+      return i;
+    }
+
+    /* 1. 예약 정보 */
+    var s1 = el("section", "ck-sec");
+    s1.appendChild(el("h2", "ck-sec-title", K.secBooking));
+    var c1 = el("div", "ck-card");
+    c1.appendChild(field(K.guestName, true, textInput("guest_name", "text", { ph: K.guestNamePh, ac: "name", maxlength: 80, required: true })));
+    var sel = document.createElement("select"); sel.className = "ck-select"; sel.id = "ck-platform";
+    var o0 = document.createElement("option"); o0.value = ""; o0.textContent = pick(K.platformNone); sel.appendChild(o0);
+    [["Airbnb", "Airbnb"], ["Booking.com", "Booking.com"], ["Trip.com", "Trip.com"], ["Agoda", "Agoda"], ["Direct", pick(K.platformDirect)]].forEach(function (o) {
+      var op = document.createElement("option"); op.value = o[0]; op.textContent = o[1]; sel.appendChild(op);
+    });
+    sel.value = ck.values.platform || "";
+    sel.addEventListener("change", function () { ck.values.platform = sel.value; });
+    c1.appendChild(field(K.platform, false, sel));
+    var two1 = el("div", "ck-two");
+    two1.appendChild(field(K.bookingCode, false, textInput("booking_code", "text", { ph: K.bookingCodePh, maxlength: 60 })));
+    two1.appendChild(field(K.contact, false, textInput("phone_or_contact", "text", { ph: K.contactPh, ac: "tel", maxlength: 80 })));
+    c1.appendChild(two1);
+    var two2 = el("div", "ck-two");
+    two2.appendChild(field(K.checkinDate, true, textInput("checkin_date", "date", { required: true })));
+    two2.appendChild(field(K.checkoutDate, false, textInput("checkout_date", "date", {})));
+    c1.appendChild(two2);
+    s1.appendChild(c1);
+    form.appendChild(s1);
+
+    /* 2. 실투숙 인원 */
+    var s2 = el("section", "ck-sec");
+    s2.appendChild(el("h2", "ck-sec-title", K.secGuests));
+    var c2 = el("div", "ck-card");
+    var gBox = el("div", "ck-guardian");
+    var gChk = document.createElement("input"); gChk.type = "checkbox"; gChk.id = "ck-guardian"; gChk.checked = !!ck.guardian;
+    gChk.addEventListener("change", function () { ck.guardian = gChk.checked; });
+    function syncGuardian() {
+      var n = parseInt(ck.values.minor_count, 10);
+      var on = !(isNaN(n) || n < 1);
+      gBox.hidden = !on;
+      if (!on) { ck.guardian = false; gChk.checked = false; }
+    }
+    var two3 = el("div", "ck-two");
+    two3.appendChild(field(K.adults, true, textInput("adult_count", "number", { def: 1, min: 1, required: true })));
+    two3.appendChild(field(K.minors, false, textInput("minor_count", "number", { def: 0, min: 0, onInput: syncGuardian })));
+    c2.appendChild(two3);
+    c2.appendChild(el("p", "ck-hint", K.minorsNote));
+    gBox.appendChild(el("p", "ck-warn", K.guardianNotice));
+    var gLab = el("label", "ck-check");
+    add(gLab, gChk, el("span", "", K.guardianCheck));
+    gBox.appendChild(gLab);
+    c2.appendChild(gBox);
+    syncGuardian();
+    s2.appendChild(c2);
+    form.appendChild(s2);
+
+    /* 3. 신분증 · 여권 사진 */
+    var s3 = el("section", "ck-sec");
+    s3.appendChild(el("h2", "ck-sec-title", K.secIds));
+    var c3 = el("div", "ck-card");
+    c3.appendChild(el("p", "ck-hint", K.idNote));
+    var addLbl = document.createElement("label"); addLbl.className = "ck-add"; addLbl.htmlFor = "ck-files";
+    addLbl.appendChild(icon("photo")); addLbl.appendChild(el("span", "", K.chooseFiles));
+    var fi = document.createElement("input");
+    fi.type = "file"; fi.id = "ck-files"; fi.className = "ck-file-input"; fi.multiple = true;
+    fi.accept = "image/*,application/pdf";
+    var emptyEl = el("p", "ck-empty", K.noFiles);
+    var listEl = el("ul", "ck-file-list");
+    c3.appendChild(addLbl); c3.appendChild(fi);
+    c3.appendChild(el("p", "ck-hint", K.fileHint));
+    c3.appendChild(emptyEl); c3.appendChild(listEl);
+    function drawFiles() {
+      listEl.innerHTML = "";
+      emptyEl.style.display = ck.files.length ? "none" : "";
+      ck.files.forEach(function (x, i) {
+        var li = el("li", "ck-file-item");
+        var th = el("span", "ck-thumb");
+        if (x.url) {
+          var im = document.createElement("img"); im.alt = ""; im.src = x.url;
+          im.onerror = function () { th.innerHTML = ""; th.appendChild(icon("doc")); };
+          th.appendChild(im);
+        } else { th.appendChild(icon("doc")); }
+        var meta = el("span", "ck-file-meta");
+        add(meta, el("p", "ck-file-name", x.file.name), el("p", "ck-file-size", ckSize(x.file.size)));
+        var rm = document.createElement("button"); rm.type = "button"; rm.className = "ck-file-rm";
+        rm.appendChild(T(K.remove));
+        rm.setAttribute("aria-label", pick(K.remove) + " " + x.file.name);
+        rm.addEventListener("click", function () {
+          try { if (x.url) { URL.revokeObjectURL(x.url); } } catch (e) { }
+          ck.files.splice(i, 1); drawFiles();
+        });
+        add(li, th, meta, rm);
+        listEl.appendChild(li);
+      });
+    }
+    fi.addEventListener("change", function () {
+      var picked = fi.files ? Array.prototype.slice.call(fi.files) : [];
+      var badMsg = null;
+      picked.forEach(function (f) {
+        var mime = ckMime(f);
+        if (!mime) { if (!badMsg) { badMsg = pick(K.errFileType) + f.name; } return; }
+        if (f.size > CK_MAX) { if (!badMsg) { badMsg = pick(K.errFileSize) + f.name; } return; }
+        if (ck.files.length >= 20) { return; }
+        var dup = ck.files.some(function (x) { return x.file.name === f.name && x.file.size === f.size && x.file.lastModified === f.lastModified; });
+        if (dup) { return; }
+        var item = { file: f, mime: mime, url: null };
+        if (mime.indexOf("image/") === 0) { try { item.url = URL.createObjectURL(f); } catch (e) { } }
+        ck.files.push(item);
+      });
+      fi.value = "";
+      drawFiles();
+      setErr(badMsg);
+    });
+    drawFiles();
+    s3.appendChild(c3);
+    form.appendChild(s3);
+
+    /* 4. 동의 */
+    var s4 = el("section", "ck-sec");
+    s4.appendChild(el("h2", "ck-sec-title", K.secConsent));
+    var c4 = el("div", "ck-card");
+    var cChk = document.createElement("input"); cChk.type = "checkbox"; cChk.id = "ck-consent"; cChk.checked = !!ck.consent;
+    cChk.addEventListener("change", function () { ck.consent = cChk.checked; });
+    var cLab = el("label", "ck-check");
+    add(cLab, cChk, el("span", "", K.consentText));
+    c4.appendChild(cLab);
+    var pv = el("p", "ck-privacy");
+    add(pv, icon("shield"), el("span", "", K.privacyMini));
+    c4.appendChild(pv);
+    s4.appendChild(c4);
+    form.appendChild(s4);
+
+    form.appendChild(errEl);
+    var sub = document.createElement("button"); sub.type = "submit"; sub.className = "btn ck-submit"; sub.id = "ck-submit";
+    sub.appendChild(T(K.submit));
+    form.appendChild(sub);
+
+    var ui = {
+      err: setErr,
+      busy: function (on) { sub.disabled = !!on; sub.innerHTML = ""; sub.appendChild(T(on ? K.submitting : K.submit)); }
+    };
+    form.addEventListener("submit", function (e) { e.preventDefault(); ckSubmit(ui); });
+    app.appendChild(form);
+  }
+
   /* ---------- 검색 ---------- */
   var SQ = "", SIDX = null;
   var SKIP = { photo: 1, photos: 1, go: 1, back: 1, tab: 1, icon: 1, map: 1, url: 1, href: 1, airbnb: 1, langs: 1, type: 1, tone: 1, src: 1, naver: 1, google: 1, phone: 1 };
@@ -11058,6 +12042,7 @@ var CONFIG = {
     if (route === "home" || route === "hub") { return "home"; }
     if (route === "guide") { return "guide"; }
     if (route === "around") { return "around"; }
+    if (route === "checkin") { return "checkin"; }
     var p = (C.pages || {})[route];
     return p && p.tab ? p.tab : "home";
   }
@@ -11120,13 +12105,14 @@ var CONFIG = {
     var id = "home";
     try { id = decodeURIComponent((location.hash || "").replace("#", "")) || "home"; } catch (e) { }
     var pages = C.pages || {};
-    if (id !== "home" && id !== "hub" && id !== "guide" && id !== "around" && id !== "gallery" && id !== "search" && !pages[id]) { id = "home"; }
+    if (id !== "home" && id !== "hub" && id !== "guide" && id !== "around" && id !== "gallery" && id !== "search" && id !== "checkin" && !pages[id]) { id = "home"; }
     return id;
   }
 
   function render(keepScroll) {
     zoomHintShown = false;
     var id = currentRoute();
+    if (id !== "checkin") { ck.done = null; }
     var y = window.scrollY;
     app.innerHTML = "";
     if (topTools) { app.appendChild(topTools); } // 돋보기, 국기 버튼은 사진 안 오른쪽 위에 둡니다
@@ -11137,6 +12123,7 @@ var CONFIG = {
       else if (id === "around") { viewGuide(C.around); }
       else if (id === "gallery") { viewGallery(); }
       else if (id === "search") { viewSearch(); }
+      else if (id === "checkin") { viewCheckin(); }
       else { viewPage(id); }
     } catch (e) { app.appendChild(el("p", "page-sub", C.stay && C.stay.name)); }
     drawTabs(id);
