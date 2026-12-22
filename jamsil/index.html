@@ -410,6 +410,39 @@
   .xsvc-pay.off { background: var(--soft); color: var(--muted); border: 1px solid var(--line); }
   .xsvc-note { margin: 12px 0 0; padding: 12px 14px; border-radius: 14px; background: var(--soft); border: 1px solid var(--line); font-size: 15px; line-height: 1.5; color: var(--muted); }
 
+  /* 추가 서비스 옵션 선택 바텀시트 */
+  .xsheet { position: fixed; inset: 0; z-index: 18; visibility: hidden; pointer-events: none; }
+  .xsheet.open { visibility: visible; pointer-events: auto; }
+  .xsheet-dim { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.4); opacity: 0; transition: opacity 0.22s ease; }
+  .xsheet.open .xsheet-dim { opacity: 1; }
+  .xsheet-panel { position: absolute; left: 50%; bottom: 0; width: 100%; max-width: 480px; max-height: 86vh; overflow-y: auto; -webkit-overflow-scrolling: touch;
+    transform: translate(-50%, 100%); transition: transform 0.26s cubic-bezier(0.22, 0.8, 0.3, 1);
+    background: #FFFFFF; border-radius: 20px 20px 0 0; padding: 8px 20px calc(18px + env(safe-area-inset-bottom, 0px));
+    box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.16); }
+  .xsheet.open .xsheet-panel { transform: translate(-50%, 0); }
+  @media (prefers-reduced-motion: reduce) { .xsheet-dim, .xsheet-panel { transition: none; } }
+  .xsheet-grab { width: 40px; height: 4px; margin: 0 auto 6px; border-radius: 99px; background: var(--line); }
+  .xsheet-head { display: flex; align-items: flex-start; gap: 12px; padding: 4px 0 14px; }
+  .xsheet-headtext { flex: 1; min-width: 0; }
+  .xsheet-title { margin: 0; font-size: 20px; font-weight: 800; line-height: 1.3; color: var(--ink); }
+  .xsheet-sub { margin: 4px 0 0; font-size: 15px; line-height: 1.45; color: var(--muted); }
+  .xsheet-close { flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin: -8px -10px 0 0; border-radius: 50%; color: var(--muted); }
+  .xsheet-close svg { display: block; width: 22px; height: 22px; }
+  .xsheet-close:active { background: var(--soft); }
+  .xsheet-opts { display: grid; gap: 8px; }
+  .xsheet-opt { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 60px; padding: 12px 14px 12px 16px; border: 1px solid var(--line); border-radius: 14px; background: #FFFFFF; color: var(--ink); text-decoration: none; }
+  .xsheet-opt:active { background: var(--soft); }
+  .xsheet-opt-label { flex: 1; min-width: 0; font-size: 17px; font-weight: 800; line-height: 1.35; overflow-wrap: anywhere; }
+  .xsheet-opt-right { flex-shrink: 0; display: inline-flex; align-items: center; gap: 10px; }
+  .xsheet-opt-price { font-size: 17px; font-weight: 800; line-height: 1.3; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .xsheet-opt-pay { display: inline-flex; align-items: center; gap: 1px; min-height: 36px; padding: 0 8px 0 12px; border-radius: 8px; background: var(--accent); color: #FFFFFF; font-size: 14.5px; font-weight: 700; line-height: 1.2; white-space: nowrap; }
+  .xsheet-opt-arrow { display: inline-flex; width: 15px; height: 15px; }
+  .xsheet-opt-arrow svg { display: block; width: 15px; height: 15px; }
+  .xsheet-opt.off { background: var(--soft); }
+  .xsheet-opt.off .xsheet-opt-label, .xsheet-opt.off .xsheet-opt-price { color: var(--muted); }
+  .xsheet-opt.off .xsheet-opt-pay { background: #FFFFFF; color: var(--muted); border: 1px solid var(--line); }
+  .xsheet-hint { margin: 14px 0 0; padding: 12px 14px; border-radius: 14px; background: var(--soft); border: 1px solid var(--line); font-size: 15px; line-height: 1.5; color: var(--muted); }
+
   /* 공간 둘러보기 */
   .gal-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 36px 0 12px; }
   .gal-head .section-title { margin: 0; }
@@ -611,6 +644,21 @@
 <nav class="tabbar" id="tabbar"><div class="tabbar-inner" id="tabbar-inner"></div></nav>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <div id="lightbox" class="lightbox" role="dialog" aria-modal="true"><div class="lb-top"><span class="lb-count" id="lb-count"></span><button type="button" class="lb-btn" id="lb-close"></button></div><div class="lb-stage" id="lb-stage"><img id="lb-img" alt=""></div><p class="lb-cap" id="lb-cap"></p><div class="lb-nav"><button type="button" class="lb-btn" id="lb-prev"></button><button type="button" class="lb-btn" id="lb-next"></button></div></div>
+<div id="xsheet" class="xsheet" role="dialog" aria-modal="true" aria-labelledby="xsheet-title" aria-hidden="true">
+  <div class="xsheet-dim" id="xsheet-dim"></div>
+  <div class="xsheet-panel" role="document">
+    <div class="xsheet-grab" aria-hidden="true"></div>
+    <div class="xsheet-head">
+      <div class="xsheet-headtext">
+        <h2 class="xsheet-title" id="xsheet-title"></h2>
+        <p class="xsheet-sub" id="xsheet-sub"></p>
+      </div>
+      <button type="button" class="xsheet-close" id="xsheet-close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="xsheet-opts" id="xsheet-opts"></div>
+    <p class="xsheet-hint" id="xsheet-hint"></p>
+  </div>
+</div>
 
 <script>
 /* =====================================================================
@@ -10851,6 +10899,46 @@ var CONFIG =
    "it": "Paga",
    "es": "Pagar"
   },
+  "close": {
+   "ko": "닫기",
+   "en": "Close",
+   "ja": "閉じる",
+   "zh": "关闭",
+   "fr": "Fermer",
+   "de": "Schließen",
+   "it": "Chiudi",
+   "es": "Cerrar"
+  },
+  "sheetSub": {
+   "ko": "원하시는 시간을 선택해 주세요",
+   "en": "Select the time you'd like",
+   "ja": "ご希望の時間をお選びください",
+   "zh": "请选择您需要的时间",
+   "fr": "Choisissez la durée souhaitée",
+   "de": "Wählen Sie die gewünschte Dauer",
+   "it": "Scegli la durata desiderata",
+   "es": "Elige la duración que desees"
+  },
+  "sheetHint": {
+   "ko": "호스트와 시간·가능 여부 확인 후 결제해 주세요.",
+   "en": "Please confirm the time and availability with the host before paying.",
+   "ja": "ホストに時間・ご利用可否を確認のうえお支払いください。",
+   "zh": "请与房东确认时间及是否可用后再付款。",
+   "fr": "Veuillez confirmer l'horaire et la disponibilité avec l'hôte avant de payer.",
+   "de": "Bitte bestätigen Sie Zeit und Verfügbarkeit mit dem Gastgeber, bevor Sie bezahlen.",
+   "it": "Conferma orario e disponibilità con l'host prima di pagare.",
+   "es": "Confirma la hora y la disponibilidad con el anfitrión antes de pagar."
+  },
+  "comingSoon": {
+   "ko": "결제 링크 준비 중이에요",
+   "en": "Payment link coming soon",
+   "ja": "お支払いリンクは準備中です",
+   "zh": "支付链接正在准备中",
+   "fr": "Lien de paiement bientôt disponible",
+   "de": "Zahlungslink folgt in Kürze",
+   "it": "Link di pagamento in arrivo",
+   "es": "Enlace de pago próximamente"
+  },
   "items": [
    {
     "id": "earlyCheckin",
@@ -10875,6 +10963,50 @@ var CONFIG =
      "it": "₩20,000 all'ora · se disponibile, previa conferma",
      "es": "₩20,000 por hora · si es posible, previa confirmación"
     },
+    "options": [
+     {
+      "label": {
+       "ko": "1시간",
+       "en": "1 hour",
+       "ja": "1時間",
+       "zh": "1小时",
+       "fr": "1 heure",
+       "de": "1 Stunde",
+       "it": "1 ora",
+       "es": "1 hora"
+      },
+      "price": "₩20,000",
+      "url": ""
+     },
+     {
+      "label": {
+       "ko": "2시간",
+       "en": "2 hours",
+       "ja": "2時間",
+       "zh": "2小时",
+       "fr": "2 heures",
+       "de": "2 Stunden",
+       "it": "2 ore",
+       "es": "2 horas"
+      },
+      "price": "₩40,000",
+      "url": ""
+     },
+     {
+      "label": {
+       "ko": "3시간",
+       "en": "3 hours",
+       "ja": "3時間",
+       "zh": "3小时",
+       "fr": "3 heures",
+       "de": "3 Stunden",
+       "it": "3 ore",
+       "es": "3 horas"
+      },
+      "price": "₩60,000",
+      "url": ""
+     }
+    ],
     "url": ""
    },
    {
@@ -10900,6 +11032,50 @@ var CONFIG =
      "it": "₩20,000 all'ora · se disponibile, previa conferma",
      "es": "₩20,000 por hora · si es posible, previa confirmación"
     },
+    "options": [
+     {
+      "label": {
+       "ko": "1시간",
+       "en": "1 hour",
+       "ja": "1時間",
+       "zh": "1小时",
+       "fr": "1 heure",
+       "de": "1 Stunde",
+       "it": "1 ora",
+       "es": "1 hora"
+      },
+      "price": "₩20,000",
+      "url": ""
+     },
+     {
+      "label": {
+       "ko": "2시간",
+       "en": "2 hours",
+       "ja": "2時間",
+       "zh": "2小时",
+       "fr": "2 heures",
+       "de": "2 Stunden",
+       "it": "2 ore",
+       "es": "2 horas"
+      },
+      "price": "₩40,000",
+      "url": ""
+     },
+     {
+      "label": {
+       "ko": "3시간",
+       "en": "3 hours",
+       "ja": "3時間",
+       "zh": "3小时",
+       "fr": "3 heures",
+       "de": "3 Stunden",
+       "it": "3 ore",
+       "es": "3 horas"
+      },
+      "price": "₩60,000",
+      "url": ""
+     }
+    ],
     "url": ""
    },
    {
@@ -11785,6 +11961,8 @@ var CONFIG =
   document.getElementById("lb-prev").addEventListener("click", function () { lbShow(lb.i - 1); });
   document.getElementById("lb-next").addEventListener("click", function () { lbShow(lb.i + 1); });
   document.addEventListener("keydown", function (e) {
+    var xs = document.getElementById("xsheet");
+    if (xs && xs.classList.contains("open")) { if (e.key === "Escape") { xsheetClose(); } return; }
     if (!lb.el.classList.contains("open")) { return; }
     if (e.key === "Escape") { lbClose(); } else if (e.key === "ArrowLeft") { lbShow(lb.i - 1); } else if (e.key === "ArrowRight") { lbShow(lb.i + 1); }
   });
@@ -11829,13 +12007,84 @@ var CONFIG =
 
   /* ---------- 추가 서비스 신청·결제 (미리보기: ?preview=extra) ---------- */
   function extraPreview() { return String(params.preview || "").toLowerCase() === "extra"; }
+  function extraOptionsFor(it, live) {
+    var opts = (it && it.options) || [];
+    return opts.filter(function (o) {
+      if (!o || isEmpty(o.label)) { return false; }
+      return live ? !!String(o.url || "").trim() : true;
+    });
+  }
+  var xsheetTrigger = null;
+  function xsheetOpen(it, X) {
+    var sheet = document.getElementById("xsheet");
+    if (!sheet) { return; }
+    var opts = extraOptionsFor(it, !extraPreview());
+    if (!opts.length) { return; }
+    var titleEl = document.getElementById("xsheet-title");
+    var subEl = document.getElementById("xsheet-sub");
+    var hintEl = document.getElementById("xsheet-hint");
+    var closeEl = document.getElementById("xsheet-close");
+    var listEl = document.getElementById("xsheet-opts");
+    titleEl.innerHTML = ""; titleEl.appendChild(T(it.title));
+    subEl.innerHTML = ""; subEl.appendChild(T(X.sheetSub));
+    hintEl.innerHTML = ""; hintEl.appendChild(T(X.sheetHint));
+    if (closeEl) { closeEl.setAttribute("aria-label", pick(X.close)); }
+    listEl.innerHTML = "";
+    opts.forEach(function (o) {
+      var url = String(o.url || "").trim();
+      var row = el(url ? "a" : "button", "xsheet-opt" + (url ? "" : " off"));
+      if (url) {
+        row.href = url; row.target = "_blank"; row.rel = "noopener";
+        row.addEventListener("click", function () { xsheetClose(); });
+      } else {
+        row.type = "button";
+        row.setAttribute("aria-disabled", "true");
+        row.addEventListener("click", function () { showToast(X.comingSoon); });
+      }
+      row.appendChild(el("span", "xsheet-opt-label", o.label));
+      var right = el("span", "xsheet-opt-right");
+      right.appendChild(el("span", "xsheet-opt-price", o.price));
+      var pay = el("span", "xsheet-opt-pay");
+      pay.appendChild(T(X.pay));
+      var arrow = el("span", "xsheet-opt-arrow");
+      arrow.appendChild(icon("chev"));
+      pay.appendChild(arrow);
+      right.appendChild(pay);
+      row.appendChild(right);
+      listEl.appendChild(row);
+    });
+    xsheetTrigger = document.activeElement;
+    sheet.classList.add("open");
+    sheet.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    if (closeEl) { try { closeEl.focus({ preventScroll: true }); } catch (e) { } }
+  }
+  function xsheetClose() {
+    var sheet = document.getElementById("xsheet");
+    if (!sheet || !sheet.classList.contains("open")) { return; }
+    sheet.classList.remove("open");
+    sheet.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    if (xsheetTrigger && xsheetTrigger.focus) { try { xsheetTrigger.focus({ preventScroll: true }); } catch (e) { } }
+    xsheetTrigger = null;
+  }
+  (function () {
+    var dim = document.getElementById("xsheet-dim");
+    var closeEl = document.getElementById("xsheet-close");
+    if (dim) { dim.addEventListener("click", xsheetClose); }
+    if (closeEl) { closeEl.addEventListener("click", xsheetClose); }
+  })();
   function extraServicesSection() {
     var X = C.extraServices || {};
     var items = (X.items || []).filter(function (it) { return it && !isEmpty(it.title); });
     var pv = extraPreview();
     if (!pv) {
       if (X.enabled !== true) { return null; }
-      items = items.filter(function (it) { return String(it.url || "").trim(); });
+      items = items.filter(function (it) {
+        var opts = (it.options || []);
+        if (opts.length) { return extraOptionsFor(it, true).length > 0; }
+        return !!String(it.url || "").trim();
+      });
     }
     if (!items.length) { return null; }
     var sec = el("section", "xsvc");
@@ -11852,13 +12101,22 @@ var CONFIG =
       info.appendChild(name);
       if (!isEmpty(it.desc)) { info.appendChild(el("p", "xsvc-desc", it.desc)); }
       card.appendChild(info);
-      var url = String(it.url || "").trim();
-      if (url) {
-        var a = el("a", "xsvc-pay", X.pay); a.href = url; a.target = "_blank"; a.rel = "noopener";
-        card.appendChild(a);
-      } else {
-        var off = el("span", "xsvc-pay off", X.pay); off.setAttribute("aria-disabled", "true");
-        card.appendChild(off);
+      var hasOpts = (it.options || []).length > 0;
+      var opts = hasOpts ? extraOptionsFor(it, !pv) : [];
+      if (opts.length) {
+        var btn = el("button", "xsvc-pay", X.pay); btn.type = "button";
+        btn.setAttribute("aria-haspopup", "dialog");
+        btn.addEventListener("click", function () { xsheetOpen(it, X); });
+        card.appendChild(btn);
+      } else if (!hasOpts) {
+        var url = String(it.url || "").trim();
+        if (url) {
+          var a = el("a", "xsvc-pay", X.pay); a.href = url; a.target = "_blank"; a.rel = "noopener";
+          card.appendChild(a);
+        } else {
+          var off = el("span", "xsvc-pay off", X.pay); off.setAttribute("aria-disabled", "true");
+          card.appendChild(off);
+        }
       }
       list.appendChild(card);
     });
@@ -12550,7 +12808,7 @@ var CONFIG =
 
 
   applyLang(detectLang());
-  window.addEventListener("hashchange", function () { lbClose(); render(false); });
+  window.addEventListener("hashchange", function () { xsheetClose(); lbClose(); render(false); });
   render(false);
 })();
 
