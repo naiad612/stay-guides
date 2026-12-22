@@ -10502,6 +10502,26 @@ var CONFIG =
    "it": "Solo l'host può vedere foto e dati inviati; gli altri ospiti non possono vederli.",
    "es": "Solo el anfitrión puede ver las fotos y datos enviados; otros huéspedes no pueden verlos."
   },
+  "secRules": {
+   "ko": "금연·파손 배상 규정 동의",
+   "en": "No-smoking & damage compensation agreement",
+   "ja": "禁煙・破損補償規定への同意",
+   "zh": "禁烟·损坏赔偿规定同意",
+   "fr": "Acceptation des règles de non-fumée et d'indemnisation des dommages",
+   "de": "Zustimmung zu Rauchverbot und Schadensersatzregelung",
+   "it": "Accettazione delle regole su divieto di fumo e risarcimento danni",
+   "es": "Aceptación de las normas de no fumar y compensación por daños"
+  },
+  "rulesText": {
+   "ko": "실내 절대 금연(전자담배 포함) 및 시설·비품 파손·분실 시 특수 청소비 및 원상복구 실비가 청구될 수 있음을 확인하고 동의합니다.",
+   "en": "I confirm and agree that smoking is strictly prohibited indoors (including e-cigarettes), and that special cleaning fees and actual restoration costs may be charged for damage to or loss of facilities or items.",
+   "ja": "室内は完全禁煙（電子タバコを含む）であり、施設・備品の破損・紛失時には特別清掃費および原状回復の実費が請求される場合があることを確認し、同意します。",
+   "zh": "本人确认并同意：室内绝对禁烟（含电子烟）；如设施、物品损坏或丢失，可能会被收取特殊清洁费及恢复原状的实际费用。",
+   "fr": "Je confirme et accepte qu'il est strictement interdit de fumer à l'intérieur (cigarettes électroniques comprises) et que des frais de nettoyage spéciaux ainsi que les frais réels de remise en état peuvent être facturés en cas de dommage ou de perte touchant les installations ou les équipements.",
+   "de": "Ich bestätige und stimme zu, dass im Innenbereich absolutes Rauchverbot gilt (einschließlich E-Zigaretten) und dass bei Schäden an oder Verlust von Einrichtungen und Ausstattung spezielle Reinigungskosten sowie die tatsächlichen Kosten der Wiederherstellung in Rechnung gestellt werden können.",
+   "it": "Confermo e accetto che è severamente vietato fumare all'interno (sigarette elettroniche comprese) e che, in caso di danni o smarrimento di strutture o oggetti, potrebbero essere addebitati costi di pulizia speciale e le spese effettive per il ripristino.",
+   "es": "Confirmo y acepto que está terminantemente prohibido fumar en el interior (incluidos los cigarrillos electrónicos) y que, en caso de daños o pérdida de instalaciones o artículos, podrán cobrarse gastos de limpieza especial y el coste real de la restauración."
+  },
   "submit": {
    "ko": "사전 체크인 제출하기",
    "en": "Submit pre check-in",
@@ -10621,6 +10641,16 @@ var CONFIG =
    "de": "Bitte stimmen Sie der Erhebung, Nutzung und Löschung Ihrer Daten zu.",
    "it": "Spunta il consenso alla raccolta, all'uso e alla cancellazione dei tuoi dati.",
    "es": "Marca el consentimiento para la recogida, uso y eliminación de tus datos."
+  },
+  "errRules": {
+   "ko": "금연·파손 배상 규정 동의에 체크해 주세요.",
+   "en": "Please tick the agreement to the no-smoking and damage compensation rules.",
+   "ja": "禁煙・破損補償規定への同意にチェックしてください。",
+   "zh": "请勾选禁烟·损坏赔偿规定同意。",
+   "fr": "Veuillez cocher l'acceptation des règles de non-fumée et d'indemnisation des dommages.",
+   "de": "Bitte stimmen Sie dem Rauchverbot und der Schadensersatzregelung zu.",
+   "it": "Spunta l'accettazione delle regole su divieto di fumo e risarcimento danni.",
+   "es": "Marca la aceptación de las normas de no fumar y compensación por daños."
   },
   "errNetwork": {
    "ko": "네트워크 연결을 확인한 뒤 다시 시도해 주세요.",
@@ -11762,7 +11792,7 @@ var CONFIG =
 
   /* ---------- 사전 체크인 (#checkin) ---------- */
   var CK = C.checkin || {};
-  var ck = { files: [], values: {}, guardian: false, consent: false, busy: false, done: null };
+  var ck = { files: [], values: {}, guardian: false, consent: false, rules: false, busy: false, done: null };
   var CK_MAX = 10 * 1024 * 1024;
   var CK_MIMES = ["image/jpeg", "image/png", "image/webp", "image/heic", "image/heif", "application/pdf"];
   var CK_EXT_MIME = { jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png", webp: "image/webp", heic: "image/heic", heif: "image/heif", pdf: "application/pdf" };
@@ -11843,6 +11873,7 @@ var CONFIG =
     if (mn >= 1 && !ck.guardian) { return K.errGuardian; }
     if (!ck.files.length) { return K.errFiles; }
     if (!ck.consent) { return K.errConsent; }
+    if (!ck.rules) { return K.errRules; }
     return null;
   }
   function ckSubmit(ui) {
@@ -11888,7 +11919,7 @@ var CONFIG =
     }).then(function (row) {
       ck.busy = false; ui.busy(false);
       ck.done = { guest_name: row.guest_name, checkin_date: row.checkin_date, checkout_date: row.checkout_date, adult_count: row.adult_count, minor_count: row.minor_count, photos: files.length };
-      ck.values = {}; ck.guardian = false; ck.consent = false;
+      ck.values = {}; ck.guardian = false; ck.consent = false; ck.rules = false;
       ckReleaseFiles();
       render(false);
     }).catch(function (e) {
@@ -12085,6 +12116,20 @@ var CONFIG =
     c4.appendChild(pv);
     s4.appendChild(c4);
     form.appendChild(s4);
+
+    /* 5. 금연·파손 배상 규정 동의 */
+    var s5 = el("section", "ck-sec");
+    var h5 = el("h2", "ck-sec-title", K.secRules);
+    h5.appendChild(el("span", "ck-req", "*"));
+    s5.appendChild(h5);
+    var c5 = el("div", "ck-card");
+    var rChk = document.createElement("input"); rChk.type = "checkbox"; rChk.id = "ck-rules"; rChk.required = true; rChk.setAttribute("aria-required", "true"); rChk.checked = !!ck.rules;
+    rChk.addEventListener("change", function () { ck.rules = rChk.checked; });
+    var rLab = el("label", "ck-check");
+    add(rLab, rChk, el("span", "", K.rulesText));
+    c5.appendChild(rLab);
+    s5.appendChild(c5);
+    form.appendChild(s5);
 
     form.appendChild(errEl);
     var sub = document.createElement("button"); sub.type = "submit"; sub.className = "btn ck-submit"; sub.id = "ck-submit";
