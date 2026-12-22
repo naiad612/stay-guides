@@ -15321,7 +15321,6 @@ var CONFIG =
         row.addEventListener("click", function () { xsheetClose(); });
       } else {
         row.type = "button";
-        row.setAttribute("aria-disabled", "true");
         row.addEventListener("click", function () { showToast(X.comingSoon); });
       }
       row.appendChild(el("span", "xsheet-opt-label", o.label));
