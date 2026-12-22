@@ -11913,7 +11913,8 @@ var CONFIG =
         minor_count: mn,
         guardian_accompanied: true,
         id_file_paths: paths,
-        consent_agreed: true
+        consent_agreed: true,
+        rules_agreed: Boolean(ck.rules)
       };
       return ckInsert(row).then(function () { return row; });
     }).then(function (row) {
