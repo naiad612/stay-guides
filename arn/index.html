@@ -403,6 +403,22 @@
   .gcard-sub { margin-top: 4px; font-size: 16px; line-height: 1.4; color: var(--muted); }
   .toc-sub { font-size: 16px; color: var(--muted); line-height: 1.4; }
 
+  /* 추가 서비스 신청·결제 */
+  .xsvc { margin: 0 0 4px; }
+  .xsvc .section-title { margin: 36px 0 4px; }
+  .xsvc-sub { margin: 0 0 14px; font-size: 16px; color: var(--muted); line-height: 1.45; }
+  .xsvc-list { display: grid; gap: 10px; }
+  .xsvc-card { display: flex; align-items: center; gap: 12px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: #FFFFFF; box-shadow: var(--shadow); }
+  .xsvc-info { flex: 1; min-width: 0; }
+  .xsvc-name { display: flex; align-items: center; flex-wrap: wrap; gap: 2px 6px; font-size: 17px; font-weight: 800; line-height: 1.35; color: var(--ink); }
+  .xsvc-ic { display: inline-flex; flex-shrink: 0; width: 18px; height: 18px; color: var(--muted); }
+  .xsvc-ic svg { display: block; width: 18px; height: 18px; }
+  .xsvc-desc { margin: 4px 0 0; font-size: 15px; line-height: 1.45; color: var(--muted); overflow-wrap: anywhere; }
+  .xsvc-pay { flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; min-width: 60px; min-height: 44px; padding: 8px 16px; border-radius: 8px; background: var(--accent); color: #FFFFFF; font-size: 16px; font-weight: 700; line-height: 1.2; text-decoration: none; }
+  .xsvc-pay:active { opacity: 0.82; }
+  .xsvc-pay.off { background: var(--soft); color: var(--muted); border: 1px solid var(--line); }
+  .xsvc-note { margin: 12px 0 0; padding: 12px 14px; border-radius: 14px; background: var(--soft); border: 1px solid var(--line); font-size: 15px; line-height: 1.5; color: var(--muted); }
+
   /* 공간 둘러보기 */
   .gal-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 36px 0 12px; }
   .gal-head .section-title { margin: 0; }
@@ -14011,6 +14027,176 @@ var CONFIG =
    "it": "Compila di nuovo",
    "es": "Rellenar de nuevo"
   }
+ },
+ "extraServices": {
+  "enabled": false,
+  "title": {
+   "ko": "추가 서비스 신청·결제",
+   "en": "Add-on services · apply & pay",
+   "ja": "追加サービスのお申し込み・お支払い",
+   "zh": "附加服务申请·支付",
+   "fr": "Services supplémentaires · demande et paiement",
+   "de": "Zusatzleistungen · buchen & bezahlen",
+   "it": "Servizi extra · richiesta e pagamento",
+   "es": "Servicios adicionales · solicitud y pago"
+  },
+  "sub": {
+   "ko": "필요한 서비스만 간편하게 결제하세요",
+   "en": "Simply pay for the services you need",
+   "ja": "必要なサービスだけ、かんたんにお支払い",
+   "zh": "只需为需要的服务轻松支付",
+   "fr": "Payez simplement les services dont vous avez besoin",
+   "de": "Bezahlen Sie einfach nur die gewünschten Leistungen",
+   "it": "Paga semplicemente i servizi che ti servono",
+   "es": "Paga fácilmente solo los servicios que necesites"
+  },
+  "note": {
+   "ko": "예약과 별도로, 원하실 때 자유롭게 신청하는 추가 서비스예요.",
+   "en": "Optional extras, separate from your booking — apply whenever you like.",
+   "ja": "ご予約とは別に、ご希望の際に自由にお申し込みいただける追加サービスです。",
+   "zh": "与预订分开的可选附加服务，需要时可自愿申请使用。",
+   "fr": "Des options facultatives, distinctes de votre réservation — à demander librement si vous le souhaitez.",
+   "de": "Optionale Zusatzleistungen, getrennt von Ihrer Buchung – jederzeit frei anfragbar.",
+   "it": "Servizi facoltativi, separati dalla prenotazione: richiedili liberamente quando vuoi.",
+   "es": "Servicios opcionales, aparte de tu reserva: solicítalos cuando quieras."
+  },
+  "pay": {
+   "ko": "결제",
+   "en": "Pay",
+   "ja": "お支払い",
+   "zh": "支付",
+   "fr": "Payer",
+   "de": "Bezahlen",
+   "it": "Paga",
+   "es": "Pagar"
+  },
+  "items": [
+   {
+    "id": "earlyCheckin",
+    "icon": "clock",
+    "title": {
+     "ko": "얼리 체크인",
+     "en": "Early check-in",
+     "ja": "アーリーチェックイン",
+     "zh": "提前入住",
+     "fr": "Arrivée anticipée",
+     "de": "Früher Check-in",
+     "it": "Check-in anticipato",
+     "es": "Check-in anticipado"
+    },
+    "desc": {
+     "ko": "1~2시간 ₩100,000 · 3시간 이상 ₩200,000",
+     "en": "1–2 hours ₩100,000 · 3 hours or more ₩200,000",
+     "ja": "1〜2時間 ₩100,000・3時間以上 ₩200,000",
+     "zh": "1~2小时 ₩100,000 · 3小时以上 ₩200,000",
+     "fr": "1–2 heures ₩100,000 · 3 heures ou plus ₩200,000",
+     "de": "1–2 Stunden ₩100,000 · 3 Stunden oder mehr ₩200,000",
+     "it": "1–2 ore ₩100,000 · 3 ore o più ₩200,000",
+     "es": "1–2 horas ₩100,000 · 3 horas o más ₩200,000"
+    },
+    "url": ""
+   },
+   {
+    "id": "lateCheckout",
+    "icon": "clock",
+    "title": {
+     "ko": "레이트 체크아웃",
+     "en": "Late check-out",
+     "ja": "レイトチェックアウト",
+     "zh": "延迟退房",
+     "fr": "Départ tardif",
+     "de": "Später Check-out",
+     "it": "Check-out tardivo",
+     "es": "Check-out tardío"
+    },
+    "desc": {
+     "ko": "1~2시간 ₩100,000 · 3시간 이상 ₩200,000",
+     "en": "1–2 hours ₩100,000 · 3 hours or more ₩200,000",
+     "ja": "1〜2時間 ₩100,000・3時間以上 ₩200,000",
+     "zh": "1~2小时 ₩100,000 · 3小时以上 ₩200,000",
+     "fr": "1–2 heures ₩100,000 · 3 heures ou plus ₩200,000",
+     "de": "1–2 Stunden ₩100,000 · 3 Stunden oder mehr ₩200,000",
+     "it": "1–2 ore ₩100,000 · 3 ore o più ₩200,000",
+     "es": "1–2 horas ₩100,000 · 3 horas o más ₩200,000"
+    },
+    "url": ""
+   },
+   {
+    "id": "extraBedding",
+    "icon": "bed",
+    "title": {
+     "ko": "추가 침구 세트",
+     "en": "Extra bedding set",
+     "ja": "追加寝具セット",
+     "zh": "额外寝具套装",
+     "fr": "Ensemble de literie supplémentaire",
+     "de": "Zusätzliches Bettwäsche-Set",
+     "it": "Set biancheria extra",
+     "es": "Juego de ropa de cama extra"
+    },
+    "desc": {
+     "ko": "퀸 토퍼·이불·베개 · ₩150,000",
+     "en": "Queen topper, duvet & pillows · ₩150,000",
+     "ja": "クイーントッパー・掛け布団・枕・₩150,000",
+     "zh": "大号床垫垫层·被褥·枕头 · ₩150,000",
+     "fr": "Surmatelas queen, couette et oreillers · ₩150,000",
+     "de": "Queen-Topper, Bettdecke und Kissen · ₩150,000",
+     "it": "Topper queen, piumone e cuscini · ₩150,000",
+     "es": "Sobrecama queen, edredón y almohadas · ₩150,000"
+    },
+    "url": ""
+   },
+   {
+    "id": "meetingRoom",
+    "icon": "room",
+    "title": {
+     "ko": "다목적실(세미나실) 이용",
+     "en": "Multipurpose room (seminar room)",
+     "ja": "多目的室（セミナー室）のご利用",
+     "zh": "多功能室（研讨室）使用",
+     "fr": "Salle polyvalente (séminaire)",
+     "de": "Mehrzweckraum (Seminarraum)",
+     "it": "Sala polivalente (seminario)",
+     "es": "Sala polivalente (seminario)"
+    },
+    "desc": {
+     "ko": "4시간 ₩300,000 · 6시간 ₩400,000 · 1시간 추가 ₩70,000",
+     "en": "4 hours ₩300,000 · 6 hours ₩400,000 · each extra hour ₩70,000",
+     "ja": "4時間 ₩300,000・6時間 ₩400,000・1時間追加 ₩70,000",
+     "zh": "4小时 ₩300,000 · 6小时 ₩400,000 · 每加1小时 ₩70,000",
+     "fr": "4 heures ₩300,000 · 6 heures ₩400,000 · heure supplémentaire ₩70,000",
+     "de": "4 Stunden ₩300,000 · 6 Stunden ₩400,000 · jede weitere Stunde ₩70,000",
+     "it": "4 ore ₩300,000 · 6 ore ₩400,000 · ogni ora aggiuntiva ₩70,000",
+     "es": "4 horas ₩300,000 · 6 horas ₩400,000 · cada hora extra ₩70,000"
+    },
+    "url": ""
+   },
+   {
+    "id": "other",
+    "icon": "",
+    "title": {
+     "ko": "기타",
+     "en": "Other",
+     "ja": "その他",
+     "zh": "其他",
+     "fr": "Autre",
+     "de": "Sonstiges",
+     "it": "Altro",
+     "es": "Otros"
+    },
+    "desc": {
+     "ko": "호스트와 사전 협의된 금액 결제",
+     "en": "Pay the amount agreed with the host in advance",
+     "ja": "ホストと事前に相談した金額をお支払いください",
+     "zh": "支付与房东事先协商好的金额",
+     "fr": "Payez le montant convenu au préalable avec l'hôte",
+     "de": "Den vorab mit dem Gastgeber abgestimmten Betrag bezahlen",
+     "it": "Paga l'importo concordato in anticipo con l'host",
+     "es": "Paga el importe acordado de antemano con el anfitrión"
+    },
+    "url": ""
+   }
+  ]
  }
 }
 </script>
@@ -14030,7 +14216,11 @@ var CONFIG =
 
   /* 링크에 붙은 값 (?name=지은&in=2026-10-05&out=2026-10-08&lang=en 또는 lang=cn) */
   var params = {};
-  try { new URLSearchParams(location.search).forEach(function (v, k) { params[k] = v; }); } catch (e) { }
+  try {
+    new URLSearchParams(location.search).forEach(function (v, k) { params[k] = v; });
+    var hq = (location.hash || "").split("?");
+    if (hq.length > 1) { new URLSearchParams(hq.slice(1).join("?")).forEach(function (v, k) { if (!(k in params)) { params[k] = v; } }); }
+  } catch (e) { }
 
   /* ---------- 언어 ---------- */
   function isBi(v) { return v && typeof v === "object" && !Array.isArray(v) && ("ko" in v || "en" in v || "ja" in v || "zh" in v || "fr" in v || "de" in v || "it" in v || "es" in v); }
@@ -14747,7 +14937,11 @@ var CONFIG =
     card: '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/><path d="M7 15h4"/>',
     plane: '<path d="M10.5 4.5a1.5 1.5 0 0 1 3 0V9.5l7 4v2l-7-2.2v4.2l2 1.5v1.5l-3.5-1-3.5 1V19l2-1.5v-4.2l-7 2.2v-2l7-4z"/>',
     taxi: '<path d="M10 3.5h4v2.5h-4z"/><path d="M5.5 10.5l1.8-4.5h9.4l1.8 4.5"/><rect x="3.5" y="10.5" width="17" height="6" rx="2"/><path d="M6 16.5v2.2a.8.8 0 0 0 .8.8h1.4a.8.8 0 0 0 .8-.8v-2.2M15 16.5v2.2a.8.8 0 0 0 .8.8h1.4a.8.8 0 0 0 .8-.8v-2.2"/><circle cx="7.3" cy="13.5" r="1"/><circle cx="16.7" cy="13.5" r="1"/>',
-    scooter: '<circle cx="6.5" cy="16.5" r="2.5"/><circle cx="17.5" cy="16.5" r="2.5"/><rect x="3" y="5" width="7" height="5.5" rx="1"/><path d="M3.5 13.5h7.5l1.8 3h2.2"/><path d="M17.5 16.5l-2.2-9.5"/><path d="M13.8 7h3.4"/>'
+    scooter: '<circle cx="6.5" cy="16.5" r="2.5"/><circle cx="17.5" cy="16.5" r="2.5"/><rect x="3" y="5" width="7" height="5.5" rx="1"/><path d="M3.5 13.5h7.5l1.8 3h2.2"/><path d="M17.5 16.5l-2.2-9.5"/><path d="M13.8 7h3.4"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    bed: '<path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/>',
+    room: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4"/><path d="M8 20h8"/><path d="M7 9h6"/><path d="M7 12h10"/>',
+    more: '<path d="M5 12h.01M12 12h.01M19 12h.01"/>',
   };
   function icon(name) {
     var sp = document.createElement("span");
@@ -14899,6 +15093,47 @@ var CONFIG =
     app.appendChild(grid);
   }
 
+
+  /* ---------- 추가 서비스 신청·결제 (미리보기: ?preview=extra) ---------- */
+  function extraPreview() { return String(params.preview || "").toLowerCase() === "extra"; }
+  function extraServicesSection() {
+    var X = C.extraServices || {};
+    var items = (X.items || []).filter(function (it) { return it && !isEmpty(it.title); });
+    var pv = extraPreview();
+    if (!pv) {
+      if (X.enabled !== true) { return null; }
+      items = items.filter(function (it) { return String(it.url || "").trim(); });
+    }
+    if (!items.length) { return null; }
+    var sec = el("section", "xsvc");
+    sec.id = "extra-services";
+    sec.appendChild(el("h2", "section-title xsvc-title", X.title));
+    if (!isEmpty(X.sub)) { sec.appendChild(el("p", "xsvc-sub", X.sub)); }
+    var list = el("div", "xsvc-list");
+    items.forEach(function (it) {
+      var card = el("div", "xsvc-card");
+      var info = el("div", "xsvc-info");
+      var name = el("div", "xsvc-name");
+      name.appendChild(T(it.title));
+      if (it.icon && ICONS[it.icon]) { var ic = el("span", "xsvc-ic"); ic.appendChild(icon(it.icon)); name.appendChild(ic); }
+      info.appendChild(name);
+      if (!isEmpty(it.desc)) { info.appendChild(el("p", "xsvc-desc", it.desc)); }
+      card.appendChild(info);
+      var url = String(it.url || "").trim();
+      if (url) {
+        var a = el("a", "xsvc-pay", X.pay); a.href = url; a.target = "_blank"; a.rel = "noopener";
+        card.appendChild(a);
+      } else {
+        var off = el("span", "xsvc-pay off", X.pay); off.setAttribute("aria-disabled", "true");
+        card.appendChild(off);
+      }
+      list.appendChild(card);
+    });
+    sec.appendChild(list);
+    if (!isEmpty(X.note)) { sec.appendChild(el("p", "xsvc-note", X.note)); }
+    return sec;
+  }
+
   /* ---------- 화면 ---------- */
   function viewHome() {
     var S = C.stay || {}; var H = C.home || {};
@@ -14941,6 +15176,7 @@ var CONFIG =
       });
       app.appendChild(grid);
     }
+    var xs = extraServicesSection(); if (xs) { app.appendChild(xs); }
     var gs = galleryStrip(); if (gs) { app.appendChild(gs); }
     app.appendChild(el("p", "foot", "\u00A9 " + new Date().getFullYear() + " " + pick(S.copyright) + "  " + pick(C.version)));
   }
@@ -15543,7 +15779,12 @@ var CONFIG =
 
   function currentRoute() {
     var id = "home";
-    try { id = decodeURIComponent((location.hash || "").replace("#", "")) || "home"; } catch (e) { }
+    try {
+      var raw = (location.hash || "").replace("#", "");
+      var qi = raw.indexOf("?");
+      if (qi > -1) { raw = raw.slice(0, qi); }
+      id = decodeURIComponent(raw) || "home";
+    } catch (e) { }
     var pages = C.pages || {};
     if (id !== "home" && id !== "hub" && id !== "guide" && id !== "around" && id !== "gallery" && id !== "search" && id !== "checkin" && !pages[id]) { id = "home"; }
     return id;
