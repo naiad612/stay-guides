@@ -326,6 +326,7 @@
   .row-ic svg { display: block; width: 17px; height: 17px; }
   .row-txt { flex: 1; min-width: 0; }
   .row-hours { font-weight: 600; }
+  .row-seg { white-space: nowrap; }
   .row-addr { color: #4A4A4A; }
   .row-note { position: relative; padding-left: 24px; font-size: 15px; color: var(--muted); }
   .row-note::before { content: ""; position: absolute; left: 6px; top: 8px; width: 5px; height: 5px; border-radius: 50%; background: var(--gold); }
@@ -7458,14 +7459,14 @@ var CONFIG =
        "images/places/coinwash-seolleung.jpg",
        {
         "hours": {
-         "ko": "월~금 09:30~20:00 · 토·일 10:00~18:00",
-         "en": "Mon–Fri 09:30–20:00 · Sat–Sun 10:00–18:00",
-         "ja": "月〜金 09:30〜20:00・土日 10:00〜18:00",
-         "zh": "周一~周五 09:30~20:00 · 周六日 10:00~18:00",
-         "fr": "Lun–ven 09h30–20h00 · sam–dim 10h00–18h00",
-         "de": "Mo–Fr 09:30–20:00 · Sa–So 10:00–18:00",
-         "it": "Lun–ven 09:30–20:00 · sab–dom 10:00–18:00",
-         "es": "Lun–vie 09:30–20:00 · sáb–dom 10:00–18:00"
+         "ko": "월~금 09:30~20:00\n토·일 10:00~18:00",
+         "en": "Mon–Fri 09:30–20:00\nSat–Sun 10:00–18:00",
+         "ja": "月〜金 09:30〜20:00\n土日 10:00〜18:00",
+         "zh": "周一~周五 09:30~20:00\n周六日 10:00~18:00",
+         "fr": "Lun–ven 09h30–20h00\nsam–dim 10h00–18h00",
+         "de": "Mo–Fr 09:30–20:00\nSa–So 10:00–18:00",
+         "it": "Lun–ven 09:30–20:00\nsab–dom 10:00–18:00",
+         "es": "Lun–vie 09:30–20:00\nsáb–dom 10:00–18:00"
         }
        }
       ],
@@ -7527,14 +7528,14 @@ var CONFIG =
        "images/places/seolleung-pharmacy.jpg",
        {
         "hours": {
-         "ko": "월~금 07:30~22:30 · 토 10:00~18:00 · 일 휴무",
-         "en": "Mon–Fri 07:30–22:30 · Sat 10:00–18:00 · Sun closed",
-         "ja": "月〜金 07:30〜22:30・土 10:00〜18:00・日 休業",
-         "zh": "周一~周五 07:30~22:30 · 周六 10:00~18:00 · 周日 休息",
-         "fr": "Lun–ven 07h30–22h30 · sam 10h00–18h00 · dim fermé",
-         "de": "Mo–Fr 07:30–22:30 · Sa 10:00–18:00 · So geschlossen",
-         "it": "Lun–ven 07:30–22:30 · sab 10:00–18:00 · dom chiuso",
-         "es": "Lun–vie 07:30–22:30 · sáb 10:00–18:00 · dom cerrado"
+         "ko": "월~금 07:30~22:30\n토 10:00~18:00 · 일 휴무",
+         "en": "Mon–Fri 07:30–22:30\nSat 10:00–18:00 · Sun closed",
+         "ja": "月〜金 07:30〜22:30\n土 10:00〜18:00・日 休業",
+         "zh": "周一~周五 07:30~22:30\n周六 10:00~18:00 · 周日 休息",
+         "fr": "Lun–ven 07h30–22h30\nsam 10h00–18h00 · dim fermé",
+         "de": "Mo–Fr 07:30–22:30\nSa 10:00–18:00 · So geschlossen",
+         "it": "Lun–ven 07:30–22:30\nsab 10:00–18:00 · dom chiuso",
+         "es": "Lun–vie 07:30–22:30\nsáb 10:00–18:00 · dom cerrado"
         },
         "addr": {
          "ko": "서울 강남구 테헤란로 지하 340",
@@ -7607,14 +7608,14 @@ var CONFIG =
        "images/places/olive-young-seolleung.jpg",
        {
         "hours": {
-         "ko": "월~금 10:00~23:00 · 토 11:00~23:00 · 일 11:00~22:30",
-         "en": "Mon–Fri 10:00–23:00 · Sat 11:00–23:00 · Sun 11:00–22:30",
-         "ja": "月〜金 10:00〜23:00・土 11:00〜23:00・日 11:00〜22:30",
-         "zh": "周一~周五 10:00~23:00 · 周六 11:00~23:00 · 周日 11:00~22:30",
-         "fr": "Lun–ven 10h00–23h00 · sam 11h00–23h00 · dim 11h00–22h30",
-         "de": "Mo–Fr 10:00–23:00 · Sa 11:00–23:00 · So 11:00–22:30",
-         "it": "Lun–ven 10:00–23:00 · sab 11:00–23:00 · dom 11:00–22:30",
-         "es": "Lun–vie 10:00–23:00 · sáb 11:00–23:00 · dom 11:00–22:30"
+         "ko": "월~금 10:00~23:00\n토 11:00~23:00 · 일 11:00~22:30",
+         "en": "Mon–Fri 10:00–23:00\nSat 11:00–23:00 · Sun 11:00–22:30",
+         "ja": "月〜金 10:00〜23:00\n土 11:00〜23:00・日 11:00〜22:30",
+         "zh": "周一~周五 10:00~23:00\n周六 11:00~23:00 · 周日 11:00~22:30",
+         "fr": "Lun–ven 10h00–23h00\nsam 11h00–23h00 · dim 11h00–22h30",
+         "de": "Mo–Fr 10:00–23:00\nSa 11:00–23:00 · So 11:00–22:30",
+         "it": "Lun–ven 10:00–23:00\nsab 11:00–23:00 · dom 11:00–22:30",
+         "es": "Lun–vie 10:00–23:00\nsáb 11:00–23:00 · dom 11:00–22:30"
         },
         "addr": {
          "ko": "서울 강남구 테헤란로64길 20",
@@ -7705,14 +7706,14 @@ var CONFIG =
        "images/places/hyundai-dept-trade-center.jpg",
        {
         "hours": {
-         "ko": "월~목 10:30~20:00 · 금~일 10:30~20:30",
-         "en": "Mon–Thu 10:30–20:00 · Fri–Sun 10:30–20:30",
-         "ja": "月〜木 10:30〜20:00・金〜日 10:30〜20:30",
-         "zh": "周一~周四 10:30~20:00 · 周五~周日 10:30~20:30",
-         "fr": "Lun–jeu 10h30–20h00 · ven–dim 10h30–20h30",
-         "de": "Mo–Do 10:30–20:00 · Fr–So 10:30–20:30",
-         "it": "Lun–gio 10:30–20:00 · ven–dom 10:30–20:30",
-         "es": "Lun–jue 10:30–20:00 · vie–dom 10:30–20:30"
+         "ko": "월~목 10:30~20:00\n금~일 10:30~20:30",
+         "en": "Mon–Thu 10:30–20:00\nFri–Sun 10:30–20:30",
+         "ja": "月〜木 10:30〜20:00\n金〜日 10:30〜20:30",
+         "zh": "周一~周四 10:30~20:00\n周五~周日 10:30~20:30",
+         "fr": "Lun–jeu 10h30–20h00\nven–dim 10h30–20h30",
+         "de": "Mo–Do 10:30–20:00\nFr–So 10:30–20:30",
+         "it": "Lun–gio 10:30–20:00\nven–dom 10:30–20:30",
+         "es": "Lun–jue 10:30–20:00\nvie–dom 10:30–20:30"
         },
         "addr": {
          "ko": "서울 강남구 테헤란로 517",
@@ -7754,14 +7755,14 @@ var CONFIG =
        "images/places/shinsegae-dept-gangnam.jpg",
        {
         "hours": {
-         "ko": "월~목 10:30~20:00 · 금~일 10:30~20:30",
-         "en": "Mon–Thu 10:30–20:00 · Fri–Sun 10:30–20:30",
-         "ja": "月〜木 10:30〜20:00・金〜日 10:30〜20:30",
-         "zh": "周一~周四 10:30~20:00 · 周五~周日 10:30~20:30",
-         "fr": "Lun–jeu 10h30–20h00 · ven–dim 10h30–20h30",
-         "de": "Mo–Do 10:30–20:00 · Fr–So 10:30–20:30",
-         "it": "Lun–gio 10:30–20:00 · ven–dom 10:30–20:30",
-         "es": "Lun–jue 10:30–20:00 · vie–dom 10:30–20:30"
+         "ko": "월~목 10:30~20:00\n금~일 10:30~20:30",
+         "en": "Mon–Thu 10:30–20:00\nFri–Sun 10:30–20:30",
+         "ja": "月〜木 10:30〜20:00\n金〜日 10:30〜20:30",
+         "zh": "周一~周四 10:30~20:00\n周五~周日 10:30~20:30",
+         "fr": "Lun–jeu 10h30–20h00\nven–dim 10h30–20h30",
+         "de": "Mo–Do 10:30–20:00\nFr–So 10:30–20:30",
+         "it": "Lun–gio 10:30–20:00\nven–dom 10:30–20:30",
+         "es": "Lun–jue 10:30–20:00\nvie–dom 10:30–20:30"
         },
         "addr": {
          "ko": "서울 서초구 신반포로 176",
@@ -7813,14 +7814,14 @@ var CONFIG =
        "images/places/spoany-seolleung.jpg",
        {
         "hours": {
-         "ko": "24시간 (일요일 10:00~18:00)",
-         "en": "24 h (Sun 10:00–18:00)",
-         "ja": "24時間（日曜 10:00〜18:00）",
-         "zh": "24小时 (周日 10:00~18:00)",
-         "fr": "24h/24 (Dim 10h00–18h00)",
-         "de": "24 h (So 10:00–18:00)",
-         "it": "24 ore (Dom 10:00–18:00)",
-         "es": "24 h (Dom 10:00–18:00)"
+         "ko": "24시간\n(일요일 10:00~18:00)",
+         "en": "24 h\n(Sun 10:00–18:00)",
+         "ja": "24時間\n（日曜 10:00〜18:00）",
+         "zh": "24小时\n(周日 10:00~18:00)",
+         "fr": "24h/24\n(Dim 10h00–18h00)",
+         "de": "24 h\n(So 10:00–18:00)",
+         "it": "24 ore\n(Dom 10:00–18:00)",
+         "es": "24 h\n(Dom 10:00–18:00)"
         },
         "addr": {
          "ko": "서울 강남구 선릉로 513 지하 1층",
@@ -7853,14 +7854,14 @@ var CONFIG =
        "images/places/fitness-m-seolleung.jpg",
        {
         "hours": {
-         "ko": "평일 06:00~24:00 · 주말 10:00~20:00",
-         "en": "Mon–Fri 06:00–24:00 · Sat–Sun 10:00–20:00",
-         "ja": "平日 06:00〜24:00・週末 10:00〜20:00",
-         "zh": "平日 06:00~24:00 · 周末 10:00~20:00",
-         "fr": "Lun–ven 06h00–24h00 · week-end 10h00–20h00",
-         "de": "Mo–Fr 06:00–24:00 · Sa–So 10:00–20:00",
-         "it": "Lun–ven 06:00–24:00 · sab–dom 10:00–20:00",
-         "es": "Lun–vie 06:00–24:00 · sáb–dom 10:00–20:00"
+         "ko": "평일 06:00~24:00\n주말 10:00~20:00",
+         "en": "Mon–Fri 06:00–24:00\nSat–Sun 10:00–20:00",
+         "ja": "平日 06:00〜24:00\n週末 10:00〜20:00",
+         "zh": "平日 06:00~24:00\n周末 10:00~20:00",
+         "fr": "Lun–ven 06h00–24h00\nweek-end 10h00–20h00",
+         "de": "Mo–Fr 06:00–24:00\nSa–So 10:00–20:00",
+         "it": "Lun–ven 06:00–24:00\nsab–dom 10:00–20:00",
+         "es": "Lun–vie 06:00–24:00\nsáb–dom 10:00–20:00"
         },
         "addr": {
          "ko": "서울 강남구 테헤란로52길 15 금천빌딩 B2",
@@ -12726,6 +12727,7 @@ var CONFIG =
          "es": "Sitio web"
         }
        },
+       "images/places/gangnam-severance.jpg",
        {
         "hours": {
          "ko": "24시간 응급실 운영",
@@ -12796,6 +12798,7 @@ var CONFIG =
          "es": "Sitio web"
         }
        },
+       "images/places/samsung-seoul-hospital.jpg",
        {
         "hours": {
          "ko": "24시간 응급실 운영",
@@ -15113,6 +15116,41 @@ var CONFIG =
     var t = el("span", "row-txt"); t.appendChild(T(value)); p.appendChild(t);
     return p;
   }
+  /* 이용시간 — \n 줄바꿈과 ' · '·'・' 구간을 지켜, 요일 이름이 시간·휴무와 떨어지지 않게 합니다 */
+  function hoursT(v) {
+    function fill(host, text) {
+      var raw = String(text == null ? "" : text);
+      var lines = raw.split("\n");
+      var multi = lines.length > 1 || raw.indexOf(" · ") > -1 || raw.indexOf("・") > -1;
+      lines.forEach(function (line, li) {
+        if (li) { host.appendChild(document.createElement("br")); }
+        if (!multi) { host.appendChild(document.createTextNode(line)); return; }
+        line.split(/( · |・)/).forEach(function (part) {
+          if (!part) { return; }
+          if (part === " · " || part === "・") {
+            host.appendChild(document.createTextNode(part));
+            if (part === "・") { host.appendChild(document.createElement("wbr")); }
+            return;
+          }
+          var sp = document.createElement("span"); sp.className = "row-seg"; sp.textContent = part;
+          host.appendChild(sp);
+        });
+      });
+    }
+    var f = document.createDocumentFragment();
+    if (isBi(v)) {
+      LANGS.forEach(function (l) { var sp = document.createElement("span"); sp.className = l; fill(sp, v[l]); f.appendChild(sp); });
+    } else {
+      fill(f, v);
+    }
+    return f;
+  }
+  function rowHoursLine(value) {
+    var p = el("p", "row-line row-hours");
+    var s = el("span", "row-ic"); s.appendChild(icon("clock")); p.appendChild(s);
+    var t = el("span", "row-txt"); t.appendChild(hoursT(value)); p.appendChild(t);
+    return p;
+  }
   var zoomHintShown = false;
   var R = {
     text: function (b) {
@@ -15376,7 +15414,7 @@ var CONFIG =
           add(top, el("span", "row-name", it[0]), !isEmpty(it[2]) ? el("span", "row-badge", it[2]) : null);
           body.appendChild(top);
           var lines = el("div", "row-meta");
-          if (!isEmpty(meta.hours)) { lines.appendChild(rowLine("clock", "row-hours", meta.hours)); }
+          if (!isEmpty(meta.hours)) { lines.appendChild(rowHoursLine(meta.hours)); }
           if (!isEmpty(meta.addr)) { lines.appendChild(rowLine("pin", "row-addr", meta.addr)); }
           if (!isEmpty(it[1])) { lines.appendChild(el("p", "row-line row-note", it[1])); }
           body.appendChild(lines);

@@ -317,6 +317,7 @@
   .row-ic svg { display: block; width: 17px; height: 17px; }
   .row-txt { flex: 1; min-width: 0; }
   .row-hours { font-weight: 600; }
+  .row-seg { white-space: nowrap; }
   .row-addr { color: #4A4A4A; }
   .row-note { position: relative; padding-left: 24px; font-size: 15px; color: var(--muted); }
   .row-note::before { content: ""; position: absolute; left: 6px; top: 8px; width: 5px; height: 5px; border-radius: 50%; background: var(--gold); }
@@ -9947,14 +9948,14 @@ var CONFIG =
        "images/places/lotte-dept-jamsil.jpg",
        {
         "hours": {
-         "ko": "월~목 10:30~20:00 · 금~일 10:30~20:30",
-         "en": "Mon–Thu 10:30–20:00 · Fri–Sun 10:30–20:30",
-         "ja": "月〜木 10:30〜20:00・金〜日 10:30〜20:30",
-         "zh": "周一~周四 10:30~20:00 · 周五~周日 10:30~20:30",
-         "fr": "Lun–jeu 10h30–20h00 · ven–dim 10h30–20h30",
-         "de": "Mo–Do 10:30–20:00 · Fr–So 10:30–20:30",
-         "it": "Lun–gio 10:30–20:00 · ven–dom 10:30–20:30",
-         "es": "Lun–jue 10:30–20:00 · vie–dom 10:30–20:30"
+         "ko": "월~목 10:30~20:00\n금~일 10:30~20:30",
+         "en": "Mon–Thu 10:30–20:00\nFri–Sun 10:30–20:30",
+         "ja": "月〜木 10:30〜20:00\n金〜日 10:30〜20:30",
+         "zh": "周一~周四 10:30~20:00\n周五~周日 10:30~20:30",
+         "fr": "Lun–jeu 10h30–20h00\nven–dim 10h30–20h30",
+         "de": "Mo–Do 10:30–20:00\nFr–So 10:30–20:30",
+         "it": "Lun–gio 10:30–20:00\nven–dom 10:30–20:30",
+         "es": "Lun–jue 10:30–20:00\nvie–dom 10:30–20:30"
         },
         "addr": {
          "ko": "서울 송파구 올림픽로 240",
@@ -10006,14 +10007,14 @@ var CONFIG =
        "images/places/westay-fitness-samjeon.jpg",
        {
         "hours": {
-         "ko": "월~금 06:00~24:00 · 토 08:00~20:00 · 일 휴무",
-         "en": "Mon–Fri 06:00–24:00 · Sat 08:00–20:00 · Sun closed",
-         "ja": "月〜金 06:00〜24:00・土 08:00〜20:00・日 休業",
-         "zh": "周一~周五 06:00~24:00 · 周六 08:00~20:00 · 周日 休息",
-         "fr": "Lun–ven 06h00–24h00 · sam 08h00–20h00 · dim fermé",
-         "de": "Mo–Fr 06:00–24:00 · Sa 08:00–20:00 · So geschlossen",
-         "it": "Lun–ven 06:00–24:00 · sab 08:00–20:00 · dom chiuso",
-         "es": "Lun–vie 06:00–24:00 · sáb 08:00–20:00 · dom cerrado"
+         "ko": "월~금 06:00~24:00\n토 08:00~20:00 · 일 휴무",
+         "en": "Mon–Fri 06:00–24:00\nSat 08:00–20:00 · Sun closed",
+         "ja": "月〜金 06:00〜24:00\n土 08:00〜20:00・日 休業",
+         "zh": "周一~周五 06:00~24:00\n周六 08:00~20:00 · 周日 休息",
+         "fr": "Lun–ven 06h00–24h00\nsam 08h00–20h00 · dim fermé",
+         "de": "Mo–Fr 06:00–24:00\nSa 08:00–20:00 · So geschlossen",
+         "it": "Lun–ven 06:00–24:00\nsab 08:00–20:00 · dom chiuso",
+         "es": "Lun–vie 06:00–24:00\nsáb 08:00–20:00 · dom cerrado"
         },
         "addr": {
          "ko": "서울 송파구 백제고분로 176",
@@ -10046,14 +10047,14 @@ var CONFIG =
        "images/places/humake-fitness-jamsil.jpg",
        {
         "hours": {
-         "ko": "월~금 06:00~24:00 · 토 08:00~20:00 · 일 10:00~18:00",
-         "en": "Mon–Fri 06:00–24:00 · Sat 08:00–20:00 · Sun 10:00–18:00",
-         "ja": "月〜金 06:00〜24:00・土 08:00〜20:00・日 10:00〜18:00",
-         "zh": "周一~周五 06:00~24:00 · 周六 08:00~20:00 · 周日 10:00~18:00",
-         "fr": "Lun–ven 06h00–24h00 · sam 08h00–20h00 · dim 10h00–18h00",
-         "de": "Mo–Fr 06:00–24:00 · Sa 08:00–20:00 · So 10:00–18:00",
-         "it": "Lun–ven 06:00–24:00 · sab 08:00–20:00 · dom 10:00–18:00",
-         "es": "Lun–vie 06:00–24:00 · sáb 08:00–20:00 · dom 10:00–18:00"
+         "ko": "월~금 06:00~24:00\n토 08:00~20:00 · 일 10:00~18:00",
+         "en": "Mon–Fri 06:00–24:00\nSat 08:00–20:00 · Sun 10:00–18:00",
+         "ja": "月〜金 06:00〜24:00\n土 08:00〜20:00・日 10:00〜18:00",
+         "zh": "周一~周五 06:00~24:00\n周六 08:00~20:00 · 周日 10:00~18:00",
+         "fr": "Lun–ven 06h00–24h00\nsam 08h00–20h00 · dim 10h00–18h00",
+         "de": "Mo–Fr 06:00–24:00\nSa 08:00–20:00 · So 10:00–18:00",
+         "it": "Lun–ven 06:00–24:00\nsab 08:00–20:00 · dom 10:00–18:00",
+         "es": "Lun–vie 06:00–24:00\nsáb 08:00–20:00 · dom 10:00–18:00"
         },
         "addr": {
          "ko": "서울 송파구 삼전로 85",
@@ -12351,6 +12352,41 @@ var CONFIG =
     var t = el("span", "row-txt"); t.appendChild(T(value)); p.appendChild(t);
     return p;
   }
+  /* 이용시간 — \n 줄바꿈과 ' · '·'・' 구간을 지켜, 요일 이름이 시간·휴무와 떨어지지 않게 합니다 */
+  function hoursT(v) {
+    function fill(host, text) {
+      var raw = String(text == null ? "" : text);
+      var lines = raw.split("\n");
+      var multi = lines.length > 1 || raw.indexOf(" · ") > -1 || raw.indexOf("・") > -1;
+      lines.forEach(function (line, li) {
+        if (li) { host.appendChild(document.createElement("br")); }
+        if (!multi) { host.appendChild(document.createTextNode(line)); return; }
+        line.split(/( · |・)/).forEach(function (part) {
+          if (!part) { return; }
+          if (part === " · " || part === "・") {
+            host.appendChild(document.createTextNode(part));
+            if (part === "・") { host.appendChild(document.createElement("wbr")); }
+            return;
+          }
+          var sp = document.createElement("span"); sp.className = "row-seg"; sp.textContent = part;
+          host.appendChild(sp);
+        });
+      });
+    }
+    var f = document.createDocumentFragment();
+    if (isBi(v)) {
+      LANGS.forEach(function (l) { var sp = document.createElement("span"); sp.className = l; fill(sp, v[l]); f.appendChild(sp); });
+    } else {
+      fill(f, v);
+    }
+    return f;
+  }
+  function rowHoursLine(value) {
+    var p = el("p", "row-line row-hours");
+    var s = el("span", "row-ic"); s.appendChild(icon("clock")); p.appendChild(s);
+    var t = el("span", "row-txt"); t.appendChild(hoursT(value)); p.appendChild(t);
+    return p;
+  }
   var zoomHintShown = false;
   var R = {
     text: function (b) {
@@ -12604,7 +12640,7 @@ var CONFIG =
           add(top, el("span", "row-name", it[0]), !isEmpty(it[2]) ? el("span", "row-badge", it[2]) : null);
           body.appendChild(top);
           var lines = el("div", "row-meta");
-          if (!isEmpty(meta.hours)) { lines.appendChild(rowLine("clock", "row-hours", meta.hours)); }
+          if (!isEmpty(meta.hours)) { lines.appendChild(rowHoursLine(meta.hours)); }
           if (!isEmpty(meta.addr)) { lines.appendChild(rowLine("pin", "row-addr", meta.addr)); }
           if (!isEmpty(it[1])) { lines.appendChild(el("p", "row-line row-note", it[1])); }
           body.appendChild(lines);
