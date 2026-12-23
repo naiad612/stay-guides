@@ -305,10 +305,21 @@
   .row-body { padding: 14px 16px; }
   .row-photo { display: block; width: 100%; margin: 0; padding: 0; border: 0; background: var(--soft); cursor: zoom-in; }
   .row-photo img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
-  .row-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 10px; }
-  .row-name { font-size: 17px; font-weight: 700; line-height: 1.35; }
+  .row-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 10px; }
+  .row-name { flex: 0 1 auto; min-width: 0; font-size: 17px; font-weight: 700; line-height: 1.35; }
   .row-desc { margin: 2px 0 0; font-size: 16px; color: var(--muted); line-height: 1.45; }
   .row-side { flex-shrink: 0; max-width: 100%; font-size: 15px; color: var(--muted); }
+  /* 동네 편의시설 · 병원 카드: 이름 / 이용시간 / 주소를 줄로 나눠 읽습니다 */
+  .row-badge { flex-shrink: 0; display: inline-flex; align-items: center; padding: 2px 10px; border-radius: 999px; background: var(--tint); color: var(--accent); font-size: 14px; font-weight: 700; line-height: 1.55; white-space: nowrap; }
+  .row-meta { display: grid; gap: 3px; margin: 8px 0 0; }
+  .row-line { display: flex; align-items: flex-start; gap: 7px; margin: 0; font-size: 16px; line-height: 1.45; }
+  .row-ic { flex-shrink: 0; display: inline-flex; width: 17px; height: 17px; margin-top: 3px; color: var(--accent); }
+  .row-ic svg { display: block; width: 17px; height: 17px; }
+  .row-txt { flex: 1; min-width: 0; }
+  .row-hours { font-weight: 600; }
+  .row-addr { color: #4A4A4A; }
+  .row-note { position: relative; padding-left: 24px; font-size: 15px; color: var(--muted); }
+  .row-note::before { content: ""; position: absolute; left: 6px; top: 8px; width: 5px; height: 5px; border-radius: 50%; background: var(--gold); }
 
   /* 전화 · 지도 버튼 */
   .row-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
@@ -9296,14 +9307,14 @@ var CONFIG =
         "es": "Gangcheol Hospital"
        },
        {
-        "ko": "삼전사거리 · 365일 24시간 응급실 운영 · 정형외과·외상 전문의 24시간 상주 · 서울 송파구 백제고분로 252 · 대표 02-6287-5500 / 응급 02-6287-0119",
-        "en": "Samjeon intersection · ER open 24 hours, 365 days a year · orthopedic and trauma specialists on duty around the clock · 252 Baekjegobun-ro, Songpa-gu, Seoul · Main 02-6287-5500 / ER 02-6287-0119",
-        "ja": "三田交差点・365日24時間救急室を運営・整形外科・外傷専門医が24時間常駐・ソウル市松坡区ペクチェゴブン路252・代表 02-6287-5500 / 救急 02-6287-0119",
-        "zh": "三田十字路口 · 全年365天24小时急诊室 · 骨科·外伤专科医生24小时值班 · 首尔松坡区百济古坟路252 · 代表 02-6287-5500 / 急诊 02-6287-0119",
-        "fr": "Carrefour de Samjeon · urgences ouvertes 24 h/24, 365 jours par an · spécialistes en orthopédie et traumatologie présents 24 h/24 · 252 Baekjegobun-ro, Songpa-gu, Séoul · standard 02-6287-5500 / urgences 02-6287-0119",
-        "de": "Kreuzung Samjeon · Notaufnahme 24 Stunden, 365 Tage im Jahr · Orthopäden und Unfallchirurgen rund um die Uhr vor Ort · Baekjegobun-ro 252, Songpa-gu, Seoul · Zentrale 02-6287-5500 / Notaufnahme 02-6287-0119",
-        "it": "Incrocio di Samjeon · pronto soccorso attivo 24 ore su 24, 365 giorni l'anno · ortopedici e traumatologi in servizio 24 ore su 24 · 252 Baekjegobun-ro, Songpa-gu, Seoul · centralino 02-6287-5500 / pronto soccorso 02-6287-0119",
-        "es": "Cruce de Samjeon · urgencias 24 horas, 365 días al año · ortopedas y traumatólogos de guardia 24 horas · Baekjegobun-ro 252, Songpa-gu, Seúl · centralita 02-6287-5500 / urgencias 02-6287-0119"
+        "ko": "삼전사거리 · 정형외과·외상 전문의 24시간 상주 · 대표 02-6287-5500 / 응급 02-6287-0119",
+        "en": "Samjeon intersection · orthopedic and trauma specialists on duty around the clock · Main 02-6287-5500 / ER 02-6287-0119",
+        "ja": "三田交差点・整形外科・外傷専門医が24時間常駐・代表 02-6287-5500 / 救急 02-6287-0119",
+        "zh": "三田十字路口 · 骨科·外伤专科医生24小时值班 · 代表 02-6287-5500 / 急诊 02-6287-0119",
+        "fr": "Carrefour de Samjeon · spécialistes en orthopédie et traumatologie présents 24 h/24 · standard 02-6287-5500 / urgences 02-6287-0119",
+        "de": "Kreuzung Samjeon · Orthopäden und Unfallchirurgen rund um die Uhr vor Ort · Zentrale 02-6287-5500 / Notaufnahme 02-6287-0119",
+        "it": "Incrocio di Samjeon · ortopedici e traumatologi in servizio 24 ore su 24 · centralino 02-6287-5500 / pronto soccorso 02-6287-0119",
+        "es": "Cruce de Samjeon · ortopedas y traumatólogos de guardia 24 horas · centralita 02-6287-5500 / urgencias 02-6287-0119"
        },
        {
         "ko": "24시간 응급",
@@ -9331,7 +9342,29 @@ var CONFIG =
          "es": "Sitio web"
         }
        },
-       "images/places/gangcheol.jpg"
+       "images/places/gangcheol.jpg",
+       {
+        "hours": {
+         "ko": "365일 24시간 응급실 운영",
+         "en": "ER open 24 hours, 365 days a year",
+         "ja": "365日24時間救急室を運営",
+         "zh": "全年365天24小时急诊室",
+         "fr": "Urgences ouvertes 24 h/24, 365 jours par an",
+         "de": "Notaufnahme 24 Stunden, 365 Tage im Jahr",
+         "it": "Pronto soccorso attivo 24 ore su 24, 365 giorni l'anno",
+         "es": "Urgencias 24 horas, 365 días al año"
+        },
+        "addr": {
+         "ko": "서울 송파구 백제고분로 252",
+         "en": "252 Baekjegobun-ro, Songpa-gu, Seoul",
+         "ja": "ソウル市松坡区ペクチェゴブン路252",
+         "zh": "首尔松坡区百济古坟路252",
+         "fr": "252 Baekjegobun-ro, Songpa-gu, Séoul",
+         "de": "Baekjegobun-ro 252, Songpa-gu, Seoul",
+         "it": "252 Baekjegobun-ro, Songpa-gu, Seoul",
+         "es": "Baekjegobun-ro 252, Songpa-gu, Seúl"
+        }
+       }
       ],
       [
        {
@@ -9345,14 +9378,14 @@ var CONFIG =
         "es": "Asan Medical Center"
        },
        {
-        "ko": "상급종합병원 · 서울 송파구 올림픽로43길 88 · 대표 1688-7575",
-        "en": "Tertiary hospital · 88 Olympic-ro 43-gil, Songpa-gu, Seoul · Main 1688-7575",
-        "ja": "上位総合病院・ソウル市松坡区オリンピック路43ギル88・代表 1688-7575",
-        "zh": "上级综合医院 · 首尔松坡区奥林匹克路43街88 · 代表 1688-7575",
-        "fr": "CHU de référence · 88 Olympic-ro 43-gil, Songpa-gu, Séoul · standard 1688-7575",
-        "de": "Maximalversorger · Olympic-ro 43-gil 88, Songpa-gu, Seoul · Zentrale 1688-7575",
-        "it": "Ospedale di alta specializzazione · 88 Olympic-ro 43-gil, Songpa-gu, Seoul · centralino 1688-7575",
-        "es": "Hospital de alta complejidad · Olympic-ro 43-gil 88, Songpa-gu, Seúl · centralita 1688-7575"
+        "ko": "상급종합병원 · 대표 1688-7575",
+        "en": "Tertiary hospital · Main 1688-7575",
+        "ja": "上位総合病院・代表 1688-7575",
+        "zh": "上级综合医院 · 代表 1688-7575",
+        "fr": "CHU de référence · standard 1688-7575",
+        "de": "Maximalversorger · Zentrale 1688-7575",
+        "it": "Ospedale di alta specializzazione · centralino 1688-7575",
+        "es": "Hospital de alta complejidad · centralita 1688-7575"
        },
        {
         "ko": "24시간 응급",
@@ -9380,7 +9413,29 @@ var CONFIG =
          "es": "Sitio web"
         }
        },
-       "images/places/asan-hospital.jpg"
+       "images/places/asan-hospital.jpg",
+       {
+        "hours": {
+         "ko": "24시간 응급실 운영",
+         "en": "Emergency room open 24 hours",
+         "ja": "24時間救急室を運営",
+         "zh": "24小时急诊室",
+         "fr": "Urgences ouvertes 24 h/24",
+         "de": "Notaufnahme 24 Stunden geöffnet",
+         "it": "Pronto soccorso aperto 24 ore su 24",
+         "es": "Urgencias abiertas 24 horas"
+        },
+        "addr": {
+         "ko": "서울 송파구 올림픽로43길 88",
+         "en": "88 Olympic-ro 43-gil, Songpa-gu, Seoul",
+         "ja": "ソウル市松坡区オリンピック路43ギル88",
+         "zh": "首尔松坡区奥林匹克路43街88",
+         "fr": "88 Olympic-ro 43-gil, Songpa-gu, Séoul",
+         "de": "Olympic-ro 43-gil 88, Songpa-gu, Seoul",
+         "it": "88 Olympic-ro 43-gil, Songpa-gu, Seoul",
+         "es": "Olympic-ro 43-gil 88, Songpa-gu, Seúl"
+        }
+       }
       ],
       [
        {
@@ -9394,14 +9449,14 @@ var CONFIG =
         "es": "Samsung Medical Center"
        },
        {
-        "ko": "상급종합병원 · 서울 강남구 일원로 81 · 대표 1599-3114",
-        "en": "Tertiary hospital · 81 Irwon-ro, Gangnam-gu, Seoul · Main 1599-3114",
-        "ja": "上位総合病院・ソウル市江南区イルウォン路81・代表 1599-3114",
-        "zh": "上级综合医院 · 首尔江南区逸院路81 · 代表 1599-3114",
-        "fr": "CHU de référence · 81 Irwon-ro, Gangnam-gu, Séoul · standard 1599-3114",
-        "de": "Maximalversorger · Irwon-ro 81, Gangnam-gu, Seoul · Zentrale 1599-3114",
-        "it": "Ospedale di alta specializzazione · 81 Irwon-ro, Gangnam-gu, Seoul · centralino 1599-3114",
-        "es": "Hospital de alta complejidad · Irwon-ro 81, Gangnam-gu, Seúl · centralita 1599-3114"
+        "ko": "상급종합병원 · 대표 1599-3114",
+        "en": "Tertiary hospital · Main 1599-3114",
+        "ja": "上位総合病院・代表 1599-3114",
+        "zh": "上级综合医院 · 代表 1599-3114",
+        "fr": "CHU de référence · standard 1599-3114",
+        "de": "Maximalversorger · Zentrale 1599-3114",
+        "it": "Ospedale di alta specializzazione · centralino 1599-3114",
+        "es": "Hospital de alta complejidad · centralita 1599-3114"
        },
        {
         "ko": "24시간 응급",
@@ -9429,7 +9484,29 @@ var CONFIG =
          "es": "Sitio web"
         }
        },
-       "images/places/samsung-seoul-hospital.jpg"
+       "images/places/samsung-seoul-hospital.jpg",
+       {
+        "hours": {
+         "ko": "24시간 응급실 운영",
+         "en": "Emergency room open 24 hours",
+         "ja": "24時間救急室を運営",
+         "zh": "24小时急诊室",
+         "fr": "Urgences ouvertes 24 h/24",
+         "de": "Notaufnahme 24 Stunden geöffnet",
+         "it": "Pronto soccorso aperto 24 ore su 24",
+         "es": "Urgencias abiertas 24 horas"
+        },
+        "addr": {
+         "ko": "서울 강남구 일원로 81",
+         "en": "81 Irwon-ro, Gangnam-gu, Seoul",
+         "ja": "ソウル市江南区イルウォン路81",
+         "zh": "首尔江南区逸院路81",
+         "fr": "81 Irwon-ro, Gangnam-gu, Séoul",
+         "de": "Irwon-ro 81, Gangnam-gu, Seoul",
+         "it": "81 Irwon-ro, Gangnam-gu, Seoul",
+         "es": "Irwon-ro 81, Gangnam-gu, Seúl"
+        }
+       }
       ]
      ]
     },
@@ -9547,29 +9624,42 @@ var CONFIG =
         "es": "CU Jamsil Mujigae"
        },
        {
-        "ko": "바로 옆건물 · 서울 송파구 백제고분로19길 7",
-        "en": "Right next door · 7 Baekjegobun-ro 19-gil, Songpa-gu, Seoul",
-        "ja": "すぐ隣の建物・ソウル市松坡区ペクチェゴブン路19ギル7",
-        "zh": "紧邻的楼 · 首尔松坡区百济古坟路19街7",
-        "fr": "Juste à côté · 7 Baekjegobun-ro 19-gil, Songpa-gu, Séoul",
-        "de": "Direkt nebenan · Baekjegobun-ro 19-gil 7, Songpa-gu, Seoul",
-        "it": "Proprio accanto · 7 Baekjegobun-ro 19-gil, Songpa-gu, Seoul",
-        "es": "Justo al lado · 7 Baekjegobun-ro 19-gil, Songpa-gu, Seúl"
+        "ko": "바로 옆건물",
+        "en": "Right next door",
+        "ja": "すぐ隣の建物",
+        "zh": "紧邻的楼",
+        "fr": "Juste à côté",
+        "de": "Direkt nebenan",
+        "it": "Proprio accanto",
+        "es": "Justo al lado"
        },
-       {
-        "ko": "24시간",
-        "en": "Open 24 hours",
-        "ja": "24時間",
-        "zh": "24小时营业",
-        "fr": "Ouvert 24h/24",
-        "de": "Rund um die Uhr geöffnet",
-        "it": "Aperto 24 ore",
-        "es": "Abierto 24 horas"
-       },
+       "",
        "02-412-5245",
        "http://place.map.kakao.com/16417528",
        "https://maps.google.com/?cid=15677439591621580962",
-       "images/places/cu-jamsil-mujigae.jpg"
+       "images/places/cu-jamsil-mujigae.jpg",
+       {
+        "hours": {
+         "ko": "24시간",
+         "en": "Open 24 hours",
+         "ja": "24時間",
+         "zh": "24小时营业",
+         "fr": "Ouvert 24h/24",
+         "de": "Rund um die Uhr geöffnet",
+         "it": "Aperto 24 ore",
+         "es": "Abierto 24 horas"
+        },
+        "addr": {
+         "ko": "서울 송파구 백제고분로19길 7",
+         "en": "7 Baekjegobun-ro 19-gil, Songpa-gu, Seoul",
+         "ja": "ソウル市松坡区ペクチェゴブン路19ギル7",
+         "zh": "首尔松坡区百济古坟路19街7",
+         "fr": "7 Baekjegobun-ro 19-gil, Songpa-gu, Séoul",
+         "de": "Baekjegobun-ro 19-gil 7, Songpa-gu, Seoul",
+         "it": "7 Baekjegobun-ro 19-gil, Songpa-gu, Seoul",
+         "es": "7 Baekjegobun-ro 19-gil, Songpa-gu, Seúl"
+        }
+       }
       ],
       [
        {
@@ -9583,29 +9673,42 @@ var CONFIG =
         "es": "GS25 Jamsil Hwayeong"
        },
        {
-        "ko": "숙소 같은 골목 · 서울 송파구 삼전로7길 5",
-        "en": "Same alley as your stay · 5 Samjeon-ro 7-gil, Songpa-gu, Seoul",
-        "ja": "宿と同じ路地・ソウル市松坡区三田路7ギル5",
-        "zh": "与住处同一条巷子 · 首尔松坡区三田路7街5",
-        "fr": "Dans la même ruelle que le logement · 5 Samjeon-ro 7-gil, Songpa-gu, Séoul",
-        "de": "In derselben Gasse wie die Unterkunft · Samjeon-ro 7-gil 5, Songpa-gu, Seoul",
-        "it": "Nello stesso vicolo dell'alloggio · 5 Samjeon-ro 7-gil, Songpa-gu, Seoul",
-        "es": "En el mismo callejón que el alojamiento · Samjeon-ro 7-gil 5, Songpa-gu, Seúl"
+        "ko": "숙소 같은 골목",
+        "en": "Same alley as your stay",
+        "ja": "宿と同じ路地",
+        "zh": "与住处同一条巷子",
+        "fr": "Dans la même ruelle que le logement",
+        "de": "In derselben Gasse wie die Unterkunft",
+        "it": "Nello stesso vicolo dell'alloggio",
+        "es": "En el mismo callejón que el alojamiento"
        },
-       {
-        "ko": "24시간",
-        "en": "Open 24 hours",
-        "ja": "24時間",
-        "zh": "24小时营业",
-        "fr": "Ouvert 24h/24",
-        "de": "Rund um die Uhr geöffnet",
-        "it": "Aperto 24 ore",
-        "es": "Abierto 24 horas"
-       },
+       "",
        "",
        "http://place.map.kakao.com/1352880159",
        "",
-       "images/places/gs25-jamsil-hwayeong.jpg"
+       "images/places/gs25-jamsil-hwayeong.jpg",
+       {
+        "hours": {
+         "ko": "24시간",
+         "en": "Open 24 hours",
+         "ja": "24時間",
+         "zh": "24小时营业",
+         "fr": "Ouvert 24h/24",
+         "de": "Rund um die Uhr geöffnet",
+         "it": "Aperto 24 ore",
+         "es": "Abierto 24 horas"
+        },
+        "addr": {
+         "ko": "서울 송파구 삼전로7길 5",
+         "en": "5 Samjeon-ro 7-gil, Songpa-gu, Seoul",
+         "ja": "ソウル市松坡区三田路7ギル5",
+         "zh": "首尔松坡区三田路7街5",
+         "fr": "5 Samjeon-ro 7-gil, Songpa-gu, Séoul",
+         "de": "Samjeon-ro 7-gil 5, Songpa-gu, Seoul",
+         "it": "5 Samjeon-ro 7-gil, Songpa-gu, Seoul",
+         "es": "Samjeon-ro 7-gil 5, Songpa-gu, Seúl"
+        }
+       }
       ],
       [
        {
@@ -9619,29 +9722,42 @@ var CONFIG =
         "es": "Farmacia Maeil Yeoneun Onnuri"
        },
        {
-        "ko": "심야 약국 · 서울 송파구 백제고분로 187 1층",
-        "en": "Late-night pharmacy · 187 Baekjegobun-ro, 1st floor, Songpa-gu, Seoul",
-        "ja": "深夜薬局・ソウル市松坡区ペクチェゴブン路187 1階",
-        "zh": "深夜药房 · 首尔松坡区百济古坟路187 1层",
-        "fr": "Pharmacie de nuit · 187 Baekjegobun-ro, 1er étage, Songpa-gu, Séoul",
-        "de": "Spätapotheke · Baekjegobun-ro 187, 1. OG, Songpa-gu, Seoul",
-        "it": "Farmacia notturna · 187 Baekjegobun-ro, 1° piano, Songpa-gu, Seoul",
-        "es": "Farmacia nocturna · Baekjegobun-ro 187, 1.ª planta, Songpa-gu, Seúl"
+        "ko": "심야 약국",
+        "en": "Late-night pharmacy",
+        "ja": "深夜薬局",
+        "zh": "深夜药房",
+        "fr": "Pharmacie de nuit",
+        "de": "Spätapotheke",
+        "it": "Farmacia notturna",
+        "es": "Farmacia nocturna"
        },
-       {
-        "ko": "매일 09:00~24:00",
-        "en": "Daily 09:00–24:00",
-        "ja": "毎日 09:00〜24:00",
-        "zh": "每天 09:00~24:00",
-        "fr": "Tlj 09h00–24h00",
-        "de": "Tägl. 09:00–24:00",
-        "it": "Tutti i gg 09:00–24:00",
-        "es": "Diario 09:00–24:00"
-       },
+       "",
        "050-71402-0365",
        "https://map.naver.com/p/search/%EB%A7%A4%EC%9D%BC%EC%97%AC%EB%8A%94%EC%98%A8%EB%88%84%EB%A6%AC%EC%95%BD%EA%B5%AD",
        "https://maps.google.com/?cid=12874587951795069343",
-       "images/places/onnuri-pharmacy.jpg"
+       "images/places/onnuri-pharmacy.jpg",
+       {
+        "hours": {
+         "ko": "매일 09:00~24:00",
+         "en": "Daily 09:00–24:00",
+         "ja": "毎日 09:00〜24:00",
+         "zh": "每天 09:00~24:00",
+         "fr": "Tlj 09h00–24h00",
+         "de": "Tägl. 09:00–24:00",
+         "it": "Tutti i gg 09:00–24:00",
+         "es": "Diario 09:00–24:00"
+        },
+        "addr": {
+         "ko": "서울 송파구 백제고분로 187 1층",
+         "en": "187 Baekjegobun-ro, 1st floor, Songpa-gu, Seoul",
+         "ja": "ソウル市松坡区ペクチェゴブン路187 1階",
+         "zh": "首尔松坡区百济古坟路187 1层",
+         "fr": "187 Baekjegobun-ro, 1er étage, Songpa-gu, Séoul",
+         "de": "Baekjegobun-ro 187, 1. OG, Songpa-gu, Seoul",
+         "it": "187 Baekjegobun-ro, 1° piano, Songpa-gu, Seoul",
+         "es": "Baekjegobun-ro 187, 1.ª planta, Songpa-gu, Seúl"
+        }
+       }
       ],
       [
        {
@@ -9654,30 +9770,34 @@ var CONFIG =
         "it": "Daiso Jamsil",
         "es": "Daiso Jamsil"
        },
-       {
-        "ko": "서울 송파구 석촌호수로 88",
-        "en": "88 Seokchonhosu-ro, Songpa-gu, Seoul",
-        "ja": "ソウル市松坡区石村湖水路88",
-        "zh": "首尔松坡区石村湖水路88",
-        "fr": "88 Seokchonhosu-ro, Songpa-gu, Séoul",
-        "de": "Seokchonhosu-ro 88, Songpa-gu, Seoul",
-        "it": "88 Seokchonhosu-ro, Songpa-gu, Seoul",
-        "es": "Seokchonhosu-ro 88, Songpa-gu, Seúl"
-       },
-       {
-        "ko": "매일 10:00~22:00",
-        "en": "Daily 10:00–22:00",
-        "ja": "毎日 10:00〜22:00",
-        "zh": "每天 10:00~22:00",
-        "fr": "Tlj 10h00–22h00",
-        "de": "Tägl. 10:00–22:00",
-        "it": "Tutti i gg 10:00–22:00",
-        "es": "Diario 10:00–22:00"
-       },
+       "",
+       "",
        "1522-4400",
        "http://place.map.kakao.com/11793176",
        "",
-       "images/places/daiso-jamsil.jpg"
+       "images/places/daiso-jamsil.jpg",
+       {
+        "hours": {
+         "ko": "매일 10:00~22:00",
+         "en": "Daily 10:00–22:00",
+         "ja": "毎日 10:00〜22:00",
+         "zh": "每天 10:00~22:00",
+         "fr": "Tlj 10h00–22h00",
+         "de": "Tägl. 10:00–22:00",
+         "it": "Tutti i gg 10:00–22:00",
+         "es": "Diario 10:00–22:00"
+        },
+        "addr": {
+         "ko": "서울 송파구 석촌호수로 88",
+         "en": "88 Seokchonhosu-ro, Songpa-gu, Seoul",
+         "ja": "ソウル市松坡区石村湖水路88",
+         "zh": "首尔松坡区石村湖水路88",
+         "fr": "88 Seokchonhosu-ro, Songpa-gu, Séoul",
+         "de": "Seokchonhosu-ro 88, Songpa-gu, Seoul",
+         "it": "88 Seokchonhosu-ro, Songpa-gu, Seoul",
+         "es": "Seokchonhosu-ro 88, Songpa-gu, Seúl"
+        }
+       }
       ],
       [
        {
@@ -9690,30 +9810,34 @@ var CONFIG =
         "it": "Daiso Baemyeong",
         "es": "Daiso Baemyeong"
        },
-       {
-        "ko": "서울 송파구 삼학사로 53",
-        "en": "53 Samhaksa-ro, Songpa-gu, Seoul",
-        "ja": "ソウル市松坡区三学士路53",
-        "zh": "首尔松坡区三学士路53",
-        "fr": "53 Samhaksa-ro, Songpa-gu, Séoul",
-        "de": "Samhaksa-ro 53, Songpa-gu, Seoul",
-        "it": "53 Samhaksa-ro, Songpa-gu, Seoul",
-        "es": "Samhaksa-ro 53, Songpa-gu, Seúl"
-       },
-       {
-        "ko": "매일 10:00~22:00",
-        "en": "Daily 10:00–22:00",
-        "ja": "毎日 10:00〜22:00",
-        "zh": "每天 10:00~22:00",
-        "fr": "Tlj 10h00–22h00",
-        "de": "Tägl. 10:00–22:00",
-        "it": "Tutti i gg 10:00–22:00",
-        "es": "Diario 10:00–22:00"
-       },
+       "",
+       "",
        "02-412-8982",
        "http://place.map.kakao.com/1317879205",
        "",
-       "images/places/daiso-baemyeong.jpg"
+       "images/places/daiso-baemyeong.jpg",
+       {
+        "hours": {
+         "ko": "매일 10:00~22:00",
+         "en": "Daily 10:00–22:00",
+         "ja": "毎日 10:00〜22:00",
+         "zh": "每天 10:00~22:00",
+         "fr": "Tlj 10h00–22h00",
+         "de": "Tägl. 10:00–22:00",
+         "it": "Tutti i gg 10:00–22:00",
+         "es": "Diario 10:00–22:00"
+        },
+        "addr": {
+         "ko": "서울 송파구 삼학사로 53",
+         "en": "53 Samhaksa-ro, Songpa-gu, Seoul",
+         "ja": "ソウル市松坡区三学士路53",
+         "zh": "首尔松坡区三学士路53",
+         "fr": "53 Samhaksa-ro, Songpa-gu, Séoul",
+         "de": "Samhaksa-ro 53, Songpa-gu, Seoul",
+         "it": "53 Samhaksa-ro, Songpa-gu, Seoul",
+         "es": "Samhaksa-ro 53, Songpa-gu, Seúl"
+        }
+       }
       ],
       [
        {
@@ -9726,30 +9850,34 @@ var CONFIG =
         "it": "Olive Young Samjeon",
         "es": "Olive Young Samjeon"
        },
-       {
-        "ko": "서울 송파구 백제고분로 196",
-        "en": "196 Baekjegobun-ro, Songpa-gu, Seoul",
-        "ja": "ソウル市松坡区ペクチェゴブン路196",
-        "zh": "首尔松坡区百济古坟路196",
-        "fr": "196 Baekjegobun-ro, Songpa-gu, Séoul",
-        "de": "Baekjegobun-ro 196, Songpa-gu, Seoul",
-        "it": "196 Baekjegobun-ro, Songpa-gu, Seoul",
-        "es": "Baekjegobun-ro 196, Songpa-gu, Seúl"
-       },
-       {
-        "ko": "매일 10:00~22:30",
-        "en": "Daily 10:00–22:30",
-        "ja": "毎日 10:00〜22:30",
-        "zh": "每天 10:00~22:30",
-        "fr": "Tlj 10h00–22h30",
-        "de": "Tägl. 10:00–22:30",
-        "it": "Tutti i gg 10:00–22:30",
-        "es": "Diario 10:00–22:30"
-       },
+       "",
+       "",
        "1577-4887",
        "https://map.naver.com/p/search/%EC%98%AC%EB%A6%AC%EB%B8%8C%EC%98%81%20%EC%82%BC%EC%A0%84%EC%97%AD%EC%A0%90",
        "https://maps.google.com/?cid=220816855229728312",
-       "images/places/olive-young-samjeon.jpg"
+       "images/places/olive-young-samjeon.jpg",
+       {
+        "hours": {
+         "ko": "매일 10:00~22:30",
+         "en": "Daily 10:00–22:30",
+         "ja": "毎日 10:00〜22:30",
+         "zh": "每天 10:00~22:30",
+         "fr": "Tlj 10h00–22h30",
+         "de": "Tägl. 10:00–22:30",
+         "it": "Tutti i gg 10:00–22:30",
+         "es": "Diario 10:00–22:30"
+        },
+        "addr": {
+         "ko": "서울 송파구 백제고분로 196",
+         "en": "196 Baekjegobun-ro, Songpa-gu, Seoul",
+         "ja": "ソウル市松坡区ペクチェゴブン路196",
+         "zh": "首尔松坡区百济古坟路196",
+         "fr": "196 Baekjegobun-ro, Songpa-gu, Séoul",
+         "de": "Baekjegobun-ro 196, Songpa-gu, Seoul",
+         "it": "196 Baekjegobun-ro, Songpa-gu, Seoul",
+         "es": "Baekjegobun-ro 196, Songpa-gu, Seúl"
+        }
+       }
       ],
       [
        {
@@ -9762,30 +9890,34 @@ var CONFIG =
         "it": "Lotte Mart Zettaplex Jamsil",
         "es": "Lotte Mart Zettaplex Jamsil"
        },
-       {
-        "ko": "서울 송파구 올림픽로 240",
-        "en": "240 Olympic-ro, Songpa-gu, Seoul",
-        "ja": "ソウル市松坡区オリンピック路240",
-        "zh": "首尔松坡区奥林匹克路240",
-        "fr": "240 Olympic-ro, Songpa-gu, Séoul",
-        "de": "Olympic-ro 240, Songpa-gu, Seoul",
-        "it": "240 Olympic-ro, Songpa-gu, Seoul",
-        "es": "Olympic-ro 240, Songpa-gu, Seúl"
-       },
-       {
-        "ko": "매일 10:00~23:00",
-        "en": "Daily 10:00–23:00",
-        "ja": "毎日 10:00〜23:00",
-        "zh": "每天 10:00~23:00",
-        "fr": "Tlj 10h00–23h00",
-        "de": "Tägl. 10:00–23:00",
-        "it": "Tutti i gg 10:00–23:00",
-        "es": "Diario 10:00–23:00"
-       },
+       "",
+       "",
        "02-411-8025",
        "http://place.map.kakao.com/20203408",
        "https://maps.google.com/?cid=16684418343681626938",
-       "images/places/lottemart-zettaplex-jamsil.jpg"
+       "images/places/lottemart-zettaplex-jamsil.jpg",
+       {
+        "hours": {
+         "ko": "매일 10:00~23:00",
+         "en": "Daily 10:00–23:00",
+         "ja": "毎日 10:00〜23:00",
+         "zh": "每天 10:00~23:00",
+         "fr": "Tlj 10h00–23h00",
+         "de": "Tägl. 10:00–23:00",
+         "it": "Tutti i gg 10:00–23:00",
+         "es": "Diario 10:00–23:00"
+        },
+        "addr": {
+         "ko": "서울 송파구 올림픽로 240",
+         "en": "240 Olympic-ro, Songpa-gu, Seoul",
+         "ja": "ソウル市松坡区オリンピック路240",
+         "zh": "首尔松坡区奥林匹克路240",
+         "fr": "240 Olympic-ro, Songpa-gu, Séoul",
+         "de": "Olympic-ro 240, Songpa-gu, Seoul",
+         "it": "240 Olympic-ro, Songpa-gu, Seoul",
+         "es": "Olympic-ro 240, Songpa-gu, Seúl"
+        }
+       }
       ],
       [
        {
@@ -9799,29 +9931,42 @@ var CONFIG =
         "es": "Lotte Department Store Jamsil"
        },
        {
-        "ko": "잠실역 연결 · 서울 송파구 올림픽로 240",
-        "en": "Connected to Jamsil Station · 240 Olympic-ro, Songpa-gu, Seoul",
-        "ja": "蚕室駅に直結・ソウル市松坡区オリンピック路240",
-        "zh": "与蚕室站相连 · 首尔松坡区奥林匹克路240",
-        "fr": "Relié à la station Jamsil · 240 Olympic-ro, Songpa-gu, Séoul",
-        "de": "Mit Jamsil-Station verbunden · Olympic-ro 240, Songpa-gu, Seoul",
-        "it": "Collegato a Jamsil Station · 240 Olympic-ro, Songpa-gu, Seoul",
-        "es": "Conectado con la estación Jamsil · 240 Olympic-ro, Songpa-gu, Seúl"
+        "ko": "잠실역 연결",
+        "en": "Connected to Jamsil Station",
+        "ja": "蚕室駅に直結",
+        "zh": "与蚕室站相连",
+        "fr": "Relié à la station Jamsil",
+        "de": "Mit Jamsil-Station verbunden",
+        "it": "Collegato a Jamsil Station",
+        "es": "Conectado con la estación Jamsil"
        },
-       {
-        "ko": "월~목 10:30~20:00 · 금~일 10:30~20:30",
-        "en": "Mon–Thu 10:30–20:00 · Fri–Sun 10:30–20:30",
-        "ja": "月〜木 10:30〜20:00・金〜日 10:30〜20:30",
-        "zh": "周一~周四 10:30~20:00 · 周五~周日 10:30~20:30",
-        "fr": "Lun–jeu 10h30–20h00 · ven–dim 10h30–20h30",
-        "de": "Mo–Do 10:30–20:00 · Fr–So 10:30–20:30",
-        "it": "Lun–gio 10:30–20:00 · ven–dom 10:30–20:30",
-        "es": "Lun–jue 10:30–20:00 · vie–dom 10:30–20:30"
-       },
+       "",
        "1577-0001",
        "http://place.map.kakao.com/26825558",
        "https://maps.google.com/?cid=12836401625138159616",
-       "images/places/lotte-dept-jamsil.jpg"
+       "images/places/lotte-dept-jamsil.jpg",
+       {
+        "hours": {
+         "ko": "월~목 10:30~20:00 · 금~일 10:30~20:30",
+         "en": "Mon–Thu 10:30–20:00 · Fri–Sun 10:30–20:30",
+         "ja": "月〜木 10:30〜20:00・金〜日 10:30〜20:30",
+         "zh": "周一~周四 10:30~20:00 · 周五~周日 10:30~20:30",
+         "fr": "Lun–jeu 10h30–20h00 · ven–dim 10h30–20h30",
+         "de": "Mo–Do 10:30–20:00 · Fr–So 10:30–20:30",
+         "it": "Lun–gio 10:30–20:00 · ven–dom 10:30–20:30",
+         "es": "Lun–jue 10:30–20:00 · vie–dom 10:30–20:30"
+        },
+        "addr": {
+         "ko": "서울 송파구 올림픽로 240",
+         "en": "240 Olympic-ro, Songpa-gu, Seoul",
+         "ja": "ソウル市松坡区オリンピック路240",
+         "zh": "首尔松坡区奥林匹克路240",
+         "fr": "240 Olympic-ro, Songpa-gu, Séoul",
+         "de": "Olympic-ro 240, Songpa-gu, Seoul",
+         "it": "240 Olympic-ro, Songpa-gu, Seoul",
+         "es": "240 Olympic-ro, Songpa-gu, Seúl"
+        }
+       }
       ]
      ]
     },
@@ -9853,30 +9998,34 @@ var CONFIG =
         "it": "WeStay Fitness Samjeon",
         "es": "WeStay Fitness Samjeon"
        },
-       {
-        "ko": "서울 송파구 백제고분로 176",
-        "en": "176 Baekjegobun-ro, Songpa-gu, Seoul",
-        "ja": "ソウル市松坡区ペクチェゴブン路176",
-        "zh": "首尔松坡区百济古坟路176",
-        "fr": "176 Baekjegobun-ro, Songpa-gu, Séoul",
-        "de": "Baekjegobun-ro 176, Songpa-gu, Seoul",
-        "it": "176 Baekjegobun-ro, Songpa-gu, Seoul",
-        "es": "Baekjegobun-ro 176, Songpa-gu, Seúl"
-       },
-       {
-        "ko": "월~금 06:00~24:00 · 토 08:00~20:00 · 일 휴무",
-        "en": "Mon–Fri 06:00–24:00 · Sat 08:00–20:00 · Sun closed",
-        "ja": "月〜金 06:00〜24:00・土 08:00〜20:00・日 休業",
-        "zh": "周一~周五 06:00~24:00 · 周六 08:00~20:00 · 周日 休息",
-        "fr": "Lun–ven 06h00–24h00 · sam 08h00–20h00 · dim fermé",
-        "de": "Mo–Fr 06:00–24:00 · Sa 08:00–20:00 · So geschlossen",
-        "it": "Lun–ven 06:00–24:00 · sab 08:00–20:00 · dom chiuso",
-        "es": "Lun–vie 06:00–24:00 · sáb 08:00–20:00 · dom cerrado"
-       },
+       "",
+       "",
        "02-407-0456",
        "http://place.map.kakao.com/1429118800",
        "",
-       "images/places/westay-fitness-samjeon.jpg"
+       "images/places/westay-fitness-samjeon.jpg",
+       {
+        "hours": {
+         "ko": "월~금 06:00~24:00 · 토 08:00~20:00 · 일 휴무",
+         "en": "Mon–Fri 06:00–24:00 · Sat 08:00–20:00 · Sun closed",
+         "ja": "月〜金 06:00〜24:00・土 08:00〜20:00・日 休業",
+         "zh": "周一~周五 06:00~24:00 · 周六 08:00~20:00 · 周日 休息",
+         "fr": "Lun–ven 06h00–24h00 · sam 08h00–20h00 · dim fermé",
+         "de": "Mo–Fr 06:00–24:00 · Sa 08:00–20:00 · So geschlossen",
+         "it": "Lun–ven 06:00–24:00 · sab 08:00–20:00 · dom chiuso",
+         "es": "Lun–vie 06:00–24:00 · sáb 08:00–20:00 · dom cerrado"
+        },
+        "addr": {
+         "ko": "서울 송파구 백제고분로 176",
+         "en": "176 Baekjegobun-ro, Songpa-gu, Seoul",
+         "ja": "ソウル市松坡区ペクチェゴブン路176",
+         "zh": "首尔松坡区百济古坟路176",
+         "fr": "176 Baekjegobun-ro, Songpa-gu, Séoul",
+         "de": "Baekjegobun-ro 176, Songpa-gu, Seoul",
+         "it": "176 Baekjegobun-ro, Songpa-gu, Seoul",
+         "es": "Baekjegobun-ro 176, Songpa-gu, Seúl"
+        }
+       }
       ],
       [
        {
@@ -9889,30 +10038,34 @@ var CONFIG =
         "it": "Humake Fitness Jamsil",
         "es": "Humake Fitness Jamsil"
        },
-       {
-        "ko": "서울 송파구 삼전로 85",
-        "en": "85 Samjeon-ro, Songpa-gu, Seoul",
-        "ja": "ソウル市松坡区三田路85",
-        "zh": "首尔松坡区三田路85",
-        "fr": "85 Samjeon-ro, Songpa-gu, Séoul",
-        "de": "Samjeon-ro 85, Songpa-gu, Seoul",
-        "it": "85 Samjeon-ro, Songpa-gu, Seoul",
-        "es": "Samjeon-ro 85, Songpa-gu, Seúl"
-       },
-       {
-        "ko": "월~금 06:00~24:00 · 토 08:00~20:00 · 일 10:00~18:00",
-        "en": "Mon–Fri 06:00–24:00 · Sat 08:00–20:00 · Sun 10:00–18:00",
-        "ja": "月〜金 06:00〜24:00・土 08:00〜20:00・日 10:00〜18:00",
-        "zh": "周一~周五 06:00~24:00 · 周六 08:00~20:00 · 周日 10:00~18:00",
-        "fr": "Lun–ven 06h00–24h00 · sam 08h00–20h00 · dim 10h00–18h00",
-        "de": "Mo–Fr 06:00–24:00 · Sa 08:00–20:00 · So 10:00–18:00",
-        "it": "Lun–ven 06:00–24:00 · sab 08:00–20:00 · dom 10:00–18:00",
-        "es": "Lun–vie 06:00–24:00 · sáb 08:00–20:00 · dom 10:00–18:00"
-       },
+       "",
+       "",
        "02-421-7977",
        "http://place.map.kakao.com/1129707645",
        "",
-       "images/places/humake-fitness-jamsil.jpg"
+       "images/places/humake-fitness-jamsil.jpg",
+       {
+        "hours": {
+         "ko": "월~금 06:00~24:00 · 토 08:00~20:00 · 일 10:00~18:00",
+         "en": "Mon–Fri 06:00–24:00 · Sat 08:00–20:00 · Sun 10:00–18:00",
+         "ja": "月〜金 06:00〜24:00・土 08:00〜20:00・日 10:00〜18:00",
+         "zh": "周一~周五 06:00~24:00 · 周六 08:00~20:00 · 周日 10:00~18:00",
+         "fr": "Lun–ven 06h00–24h00 · sam 08h00–20h00 · dim 10h00–18h00",
+         "de": "Mo–Fr 06:00–24:00 · Sa 08:00–20:00 · So 10:00–18:00",
+         "it": "Lun–ven 06:00–24:00 · sab 08:00–20:00 · dom 10:00–18:00",
+         "es": "Lun–vie 06:00–24:00 · sáb 08:00–20:00 · dom 10:00–18:00"
+        },
+        "addr": {
+         "ko": "서울 송파구 삼전로 85",
+         "en": "85 Samjeon-ro, Songpa-gu, Seoul",
+         "ja": "ソウル市松坡区三田路85",
+         "zh": "首尔松坡区三田路85",
+         "fr": "85 Samjeon-ro, Songpa-gu, Séoul",
+         "de": "Samjeon-ro 85, Songpa-gu, Seoul",
+         "it": "85 Samjeon-ro, Songpa-gu, Seoul",
+         "es": "Samjeon-ro 85, Songpa-gu, Seúl"
+        }
+       }
       ]
      ]
     },
@@ -9944,30 +10097,34 @@ var CONFIG =
         "it": "Print Cafe Jamsilsaenae",
         "es": "Print Cafe Jamsilsaenae"
        },
-       {
-        "ko": "서울 송파구 석촌호수로 61",
-        "en": "61 Seokchonhosu-ro, Songpa-gu, Seoul",
-        "ja": "ソウル市松坡区石村湖水路61",
-        "zh": "首尔松坡区石村湖水路61",
-        "fr": "61 Seokchonhosu-ro, Songpa-gu, Séoul",
-        "de": "Seokchonhosu-ro 61, Songpa-gu, Seoul",
-        "it": "61 Seokchonhosu-ro, Songpa-gu, Seoul",
-        "es": "Seokchonhosu-ro 61, Songpa-gu, Seúl"
-       },
-       {
-        "ko": "24시간 무인",
-        "en": "24h self-service",
-        "ja": "24時間無人",
-        "zh": "24小时无人",
-        "fr": "24h/24 libre-service",
-        "de": "24 h Selbstbedienung",
-        "it": "24 ore self-service",
-        "es": "24 h autoservicio"
-       },
+       "",
+       "",
        "",
        "http://place.map.kakao.com/521658045",
        "",
-       "images/places/printcafe-jamsilsaenae.jpg"
+       "images/places/printcafe-jamsilsaenae.jpg",
+       {
+        "hours": {
+         "ko": "24시간 무인",
+         "en": "24h self-service",
+         "ja": "24時間無人",
+         "zh": "24小时无人",
+         "fr": "24h/24 libre-service",
+         "de": "24 h Selbstbedienung",
+         "it": "24 ore self-service",
+         "es": "24 h autoservicio"
+        },
+        "addr": {
+         "ko": "서울 송파구 석촌호수로 61",
+         "en": "61 Seokchonhosu-ro, Songpa-gu, Seoul",
+         "ja": "ソウル市松坡区石村湖水路61",
+         "zh": "首尔松坡区石村湖水路61",
+         "fr": "61 Seokchonhosu-ro, Songpa-gu, Séoul",
+         "de": "Seokchonhosu-ro 61, Songpa-gu, Seoul",
+         "it": "61 Seokchonhosu-ro, Songpa-gu, Seoul",
+         "es": "Seokchonhosu-ro 61, Songpa-gu, Seúl"
+        }
+       }
       ]
      ]
     },
@@ -12187,6 +12344,13 @@ var CONFIG =
   function metaLine(label, value) {
     var p = el("p", "meta"); add(p, el("b", "", label)); p.appendChild(T(value)); return p;
   }
+  /* 줄로 나눈 카드의 아이콘 줄 — 이용시간(시계), 주소(핀) */
+  function rowLine(ic, cls, value) {
+    var p = el("p", "row-line " + cls);
+    var s = el("span", "row-ic"); s.appendChild(icon(ic)); p.appendChild(s);
+    var t = el("span", "row-txt"); t.appendChild(T(value)); p.appendChild(t);
+    return p;
+  }
   var zoomHintShown = false;
   var R = {
     text: function (b) {
@@ -12430,9 +12594,24 @@ var CONFIG =
           row.appendChild(ph);
         }
         var body = el("div", "row-body");
+        var meta = null;
+        for (var mi = 6; mi < it.length; mi++) {
+          if (it[mi] && typeof it[mi] === "object" && !Array.isArray(it[mi]) && (it[mi].hours || it[mi].addr)) { meta = it[mi]; break; }
+        }
         var top = el("div", "row-top");
-        add(top, el("span", "row-name", it[0]), !isEmpty(it[2]) ? el("span", "row-side", it[2]) : null);
-        add(body, top, !isEmpty(it[1]) ? el("p", "row-desc", it[1]) : null);
+        if (meta) {
+          /* 이름·배지 / 이용시간 / 주소·참고 줄로 나눠 보여줍니다 */
+          add(top, el("span", "row-name", it[0]), !isEmpty(it[2]) ? el("span", "row-badge", it[2]) : null);
+          body.appendChild(top);
+          var lines = el("div", "row-meta");
+          if (!isEmpty(meta.hours)) { lines.appendChild(rowLine("clock", "row-hours", meta.hours)); }
+          if (!isEmpty(meta.addr)) { lines.appendChild(rowLine("pin", "row-addr", meta.addr)); }
+          if (!isEmpty(it[1])) { lines.appendChild(el("p", "row-line row-note", it[1])); }
+          body.appendChild(lines);
+        } else {
+          add(top, el("span", "row-name", it[0]), !isEmpty(it[2]) ? el("span", "row-side", it[2]) : null);
+          add(body, top, !isEmpty(it[1]) ? el("p", "row-desc", it[1]) : null);
+        }
         var naver = !isEmpty(it[4]) ? String(it[4]) : naverUrl(pick(it[0], "ko"));
         var gmap = !isEmpty(it[5]) ? String(it[5]) : "";
         var acts = el("div", "row-acts");

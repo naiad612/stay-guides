@@ -314,10 +314,21 @@
   .row-body { padding: 14px 16px; }
   .row-photo { display: block; width: 100%; margin: 0; padding: 0; border: 0; background: var(--soft); cursor: zoom-in; }
   .row-photo img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
-  .row-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 10px; }
-  .row-name { font-size: 17px; font-weight: 700; line-height: 1.35; }
+  .row-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 10px; }
+  .row-name { flex: 0 1 auto; min-width: 0; font-size: 17px; font-weight: 700; line-height: 1.35; }
   .row-desc { margin: 2px 0 0; font-size: 16px; color: var(--muted); line-height: 1.45; }
   .row-side { flex-shrink: 0; max-width: 100%; font-size: 15px; color: var(--muted); }
+  /* 동네 편의시설 · 병원 카드: 이름 / 이용시간 / 주소를 줄로 나눠 읽습니다 */
+  .row-badge { flex-shrink: 0; display: inline-flex; align-items: center; padding: 2px 10px; border-radius: 999px; background: var(--tint); color: var(--accent); font-size: 14px; font-weight: 700; line-height: 1.55; white-space: nowrap; }
+  .row-meta { display: grid; gap: 3px; margin: 8px 0 0; }
+  .row-line { display: flex; align-items: flex-start; gap: 7px; margin: 0; font-size: 16px; line-height: 1.45; }
+  .row-ic { flex-shrink: 0; display: inline-flex; width: 17px; height: 17px; margin-top: 3px; color: var(--accent); }
+  .row-ic svg { display: block; width: 17px; height: 17px; }
+  .row-txt { flex: 1; min-width: 0; }
+  .row-hours { font-weight: 600; }
+  .row-addr { color: #4A4A4A; }
+  .row-note { position: relative; padding-left: 24px; font-size: 15px; color: var(--muted); }
+  .row-note::before { content: ""; position: absolute; left: 6px; top: 8px; width: 5px; height: 5px; border-radius: 50%; background: var(--gold); }
 
   /* 전화 · 지도 버튼 */
   .row-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
@@ -7374,14 +7385,14 @@ var CONFIG =
         "es": "GS25 Yeoksam Sarang"
        },
        {
-        "ko": "24시간 편의점. 대문을 나와 왼쪽으로 약 60m",
-        "en": "24-hour store. Turn left out of the gate, about 60 m",
-        "ja": "24時間コンビニ。門を出て左へ約60m",
-        "zh": "24小时便利店。出门左转约60米",
-        "fr": "Supérette 24 h. À la sortie du portail, tournez à gauche, environ 60 m",
-        "de": "24-Stunden-Laden. Vom Tor links abbiegen, etwa 60 m",
-        "it": "Minimarket 24 ore. Esci dal cancello e gira a sinistra, circa 60 m",
-        "es": "Tienda 24 horas. Al salir de la puerta, gira a la izquierda, unos 60 m"
+        "ko": "대문을 나와 왼쪽으로 약 60m",
+        "en": "Turn left out of the gate, about 60 m",
+        "ja": "門を出て左へ約60m",
+        "zh": "出门左转约60米",
+        "fr": "À la sortie du portail, tournez à gauche, environ 60 m",
+        "de": "Vom Tor links abbiegen, etwa 60 m",
+        "it": "Esci dal cancello e gira a sinistra, circa 60 m",
+        "es": "Al salir de la puerta, gira a la izquierda, unos 60 m"
        },
        {
         "ko": "도보 1분",
@@ -7396,7 +7407,19 @@ var CONFIG =
        "",
        "https://map.naver.com/p/search/GS25%20%EC%97%AD%EC%82%BC%EC%82%AC%EB%9E%91%EC%A0%90",
        "https://maps.google.com/?cid=1364084196085979438",
-       "images/places/gs25-yeoksam-sarang.jpg"
+       "images/places/gs25-yeoksam-sarang.jpg",
+       {
+        "hours": {
+         "ko": "24시간",
+         "en": "24 h",
+         "ja": "24時間",
+         "zh": "24小时",
+         "fr": "24h/24",
+         "de": "24 h",
+         "it": "24 ore",
+         "es": "24 h"
+        }
+       }
       ],
       [
        {
@@ -7410,14 +7433,14 @@ var CONFIG =
         "es": "Lavandería automática"
        },
        {
-        "ko": "숙소 안에 게스트용 세탁기는 없습니다 · 월~금 09:30~20:00 · 토·일 10:00~18:00",
-        "en": "There is no guest washing machine in the house · Mon–Fri 09:30–20:00 · Sat–Sun 10:00–18:00",
-        "ja": "宿にゲスト用の洗濯機はありません・月〜金 09:30〜20:00・土日 10:00〜18:00",
-        "zh": "屋内没有供住客使用的洗衣机 · 周一~周五 09:30~20:00 · 周六日 10:00~18:00",
-        "fr": "Il n'y a pas de machine à laver pour les voyageurs dans la maison · Lun–ven 09h30–20h00 · sam–dim 10h00–18h00",
-        "de": "Im Haus gibt es keine Waschmaschine für Gäste · Mo–Fr 09:30–20:00 · Sa–So 10:00–18:00",
-        "it": "In casa non c'è una lavatrice per gli ospiti · Lun–ven 09:30–20:00 · sab–dom 10:00–18:00",
-        "es": "En la casa no hay lavadora para huéspedes · Lun–vie 09:30–20:00 · sáb–dom 10:00–18:00"
+        "ko": "숙소 안에 게스트용 세탁기는 없습니다",
+        "en": "There is no guest washing machine in the house",
+        "ja": "宿にゲスト用の洗濯機はありません",
+        "zh": "屋内没有供住客使用的洗衣机",
+        "fr": "Il n'y a pas de machine à laver pour les voyageurs dans la maison",
+        "de": "Im Haus gibt es keine Waschmaschine für Gäste",
+        "it": "In casa non c'è una lavatrice per gli ospiti",
+        "es": "En la casa no hay lavadora para huéspedes"
        },
        {
         "ko": "도보 2분",
@@ -7432,7 +7455,19 @@ var CONFIG =
        "",
        "https://naver.me/GFsCyB30",
        "https://maps.app.goo.gl/oWqDD37E2uTkQaMGA",
-       "images/places/coinwash-seolleung.jpg"
+       "images/places/coinwash-seolleung.jpg",
+       {
+        "hours": {
+         "ko": "월~금 09:30~20:00 · 토·일 10:00~18:00",
+         "en": "Mon–Fri 09:30–20:00 · Sat–Sun 10:00–18:00",
+         "ja": "月〜金 09:30〜20:00・土日 10:00〜18:00",
+         "zh": "周一~周五 09:30~20:00 · 周六日 10:00~18:00",
+         "fr": "Lun–ven 09h30–20h00 · sam–dim 10h00–18h00",
+         "de": "Mo–Fr 09:30–20:00 · Sa–So 10:00–18:00",
+         "it": "Lun–ven 09:30–20:00 · sab–dom 10:00–18:00",
+         "es": "Lun–vie 09:30–20:00 · sáb–dom 10:00–18:00"
+        }
+       }
       ],
       [
        {
@@ -7455,20 +7490,23 @@ var CONFIG =
         "it": "Stampa e fotocopie disponibili",
         "es": "Impresión y copias disponibles"
        },
-       {
-        "ko": "24시간",
-        "en": "24 h",
-        "ja": "24時間",
-        "zh": "24小时",
-        "fr": "24h/24",
-        "de": "24 h",
-        "it": "24 ore",
-        "es": "24 h"
-       },
+       "",
        "",
        "https://naver.me/FUiQlhlb",
        "https://maps.app.goo.gl/gqxP3f75aQhbTuSf8",
-       "images/places/printcafe-seolleung.jpg"
+       "images/places/printcafe-seolleung.jpg",
+       {
+        "hours": {
+         "ko": "24시간",
+         "en": "24 h",
+         "ja": "24時間",
+         "zh": "24小时",
+         "fr": "24h/24",
+         "de": "24 h",
+         "it": "24 ore",
+         "es": "24 h"
+        }
+       }
       ],
       [
        {
@@ -7481,30 +7519,34 @@ var CONFIG =
         "it": "Farmacia Seolleung",
         "es": "Farmacia Seolleung"
        },
-       {
-        "ko": "서울 강남구 테헤란로 지하 340",
-        "en": "B1, 340 Teheran-ro, Gangnam-gu, Seoul",
-        "ja": "ソウル市江南区テヘラン路 地下340",
-        "zh": "首尔江南区德黑兰路 地下340",
-        "fr": "Teheran-ro 340 (sous-sol), Gangnam-gu, Séoul",
-        "de": "Teheran-ro 340 (Untergeschoss), Gangnam-gu, Seoul",
-        "it": "Teheran-ro 340 (piano interrato), Gangnam-gu, Seoul",
-        "es": "Teheran-ro 340 (sótano), Gangnam-gu, Seúl"
-       },
-       {
-        "ko": "월~금 07:30~22:30 · 토 10:00~18:00 · 일 휴무",
-        "en": "Mon–Fri 07:30–22:30 · Sat 10:00–18:00 · Sun closed",
-        "ja": "月〜金 07:30〜22:30・土 10:00〜18:00・日 休業",
-        "zh": "周一~周五 07:30~22:30 · 周六 10:00~18:00 · 周日 休息",
-        "fr": "Lun–ven 07h30–22h30 · sam 10h00–18h00 · dim fermé",
-        "de": "Mo–Fr 07:30–22:30 · Sa 10:00–18:00 · So geschlossen",
-        "it": "Lun–ven 07:30–22:30 · sab 10:00–18:00 · dom chiuso",
-        "es": "Lun–vie 07:30–22:30 · sáb 10:00–18:00 · dom cerrado"
-       },
+       "",
+       "",
        "02-556-3339",
        "http://place.map.kakao.com/1111484949",
        "https://maps.google.com/?cid=16926069800726274258",
-       "images/places/seolleung-pharmacy.jpg"
+       "images/places/seolleung-pharmacy.jpg",
+       {
+        "hours": {
+         "ko": "월~금 07:30~22:30 · 토 10:00~18:00 · 일 휴무",
+         "en": "Mon–Fri 07:30–22:30 · Sat 10:00–18:00 · Sun closed",
+         "ja": "月〜金 07:30〜22:30・土 10:00〜18:00・日 休業",
+         "zh": "周一~周五 07:30~22:30 · 周六 10:00~18:00 · 周日 休息",
+         "fr": "Lun–ven 07h30–22h30 · sam 10h00–18h00 · dim fermé",
+         "de": "Mo–Fr 07:30–22:30 · Sa 10:00–18:00 · So geschlossen",
+         "it": "Lun–ven 07:30–22:30 · sab 10:00–18:00 · dom chiuso",
+         "es": "Lun–vie 07:30–22:30 · sáb 10:00–18:00 · dom cerrado"
+        },
+        "addr": {
+         "ko": "서울 강남구 테헤란로 지하 340",
+         "en": "B1, 340 Teheran-ro, Gangnam-gu, Seoul",
+         "ja": "ソウル市江南区テヘラン路 地下340",
+         "zh": "首尔江南区德黑兰路 地下340",
+         "fr": "Teheran-ro 340 (sous-sol), Gangnam-gu, Séoul",
+         "de": "Teheran-ro 340 (Untergeschoss), Gangnam-gu, Seoul",
+         "it": "Teheran-ro 340 (piano interrato), Gangnam-gu, Seoul",
+         "es": "Teheran-ro 340 (sótano), Gangnam-gu, Seúl"
+        }
+       }
       ],
       [
        {
@@ -7517,30 +7559,34 @@ var CONFIG =
         "it": "Daiso Seolleung",
         "es": "Daiso Seolleung"
        },
-       {
-        "ko": "서울 강남구 테헤란로 414 엘앤비타워",
-        "en": "414 Teheran-ro, L&V Tower, Gangnam-gu, Seoul",
-        "ja": "ソウル市江南区テヘラン路414 エルアンドブイタワー",
-        "zh": "首尔江南区德黑兰路414 L&V大厦",
-        "fr": "414 Teheran-ro, L&V Tower, Gangnam-gu, Séoul",
-        "de": "Teheran-ro 414, L&V Tower, Gangnam-gu, Seoul",
-        "it": "414 Teheran-ro, L&V Tower, Gangnam-gu, Seoul",
-        "es": "Teheran-ro 414, L&V Tower, Gangnam-gu, Seúl"
-       },
-       {
-        "ko": "매일 10:00~22:00",
-        "en": "Daily 10:00–22:00",
-        "ja": "毎日 10:00〜22:00",
-        "zh": "每天 10:00~22:00",
-        "fr": "Tlj 10h00–22h00",
-        "de": "Tägl. 10:00–22:00",
-        "it": "Tutti i gg 10:00–22:00",
-        "es": "Diario 10:00–22:00"
-       },
+       "",
+       "",
        "1522-4400",
        "http://place.map.kakao.com/236178791",
        "https://maps.google.com/?cid=14502277041607945210",
-       "images/places/daiso-seolleung.jpg"
+       "images/places/daiso-seolleung.jpg",
+       {
+        "hours": {
+         "ko": "매일 10:00~22:00",
+         "en": "Daily 10:00–22:00",
+         "ja": "毎日 10:00〜22:00",
+         "zh": "每天 10:00~22:00",
+         "fr": "Tlj 10h00–22h00",
+         "de": "Tägl. 10:00–22:00",
+         "it": "Tutti i gg 10:00–22:00",
+         "es": "Diario 10:00–22:00"
+        },
+        "addr": {
+         "ko": "서울 강남구 테헤란로 414 엘앤비타워",
+         "en": "414 Teheran-ro, L&V Tower, Gangnam-gu, Seoul",
+         "ja": "ソウル市江南区テヘラン路414 エルアンドブイタワー",
+         "zh": "首尔江南区德黑兰路414 L&V大厦",
+         "fr": "414 Teheran-ro, L&V Tower, Gangnam-gu, Séoul",
+         "de": "Teheran-ro 414, L&V Tower, Gangnam-gu, Seoul",
+         "it": "414 Teheran-ro, L&V Tower, Gangnam-gu, Seoul",
+         "es": "Teheran-ro 414, L&V Tower, Gangnam-gu, Seúl"
+        }
+       }
       ],
       [
        {
@@ -7553,30 +7599,34 @@ var CONFIG =
         "it": "Olive Young Seolleung-ro",
         "es": "Olive Young Seolleung-ro"
        },
-       {
-        "ko": "서울 강남구 테헤란로64길 20",
-        "en": "20 Teheran-ro 64-gil, Gangnam-gu, Seoul",
-        "ja": "ソウル市江南区テヘラン路64ギル20",
-        "zh": "首尔江南区德黑兰路64街20",
-        "fr": "20 Teheran-ro 64-gil, Gangnam-gu, Séoul",
-        "de": "Teheran-ro 64-gil 20, Gangnam-gu, Seoul",
-        "it": "20 Teheran-ro 64-gil, Gangnam-gu, Seoul",
-        "es": "Teheran-ro 64-gil 20, Gangnam-gu, Seúl"
-       },
-       {
-        "ko": "월~금 10:00~23:00 · 토 11:00~23:00 · 일 11:00~22:30",
-        "en": "Mon–Fri 10:00–23:00 · Sat 11:00–23:00 · Sun 11:00–22:30",
-        "ja": "月〜金 10:00〜23:00・土 11:00〜23:00・日 11:00〜22:30",
-        "zh": "周一~周五 10:00~23:00 · 周六 11:00~23:00 · 周日 11:00~22:30",
-        "fr": "Lun–ven 10h00–23h00 · sam 11h00–23h00 · dim 11h00–22h30",
-        "de": "Mo–Fr 10:00–23:00 · Sa 11:00–23:00 · So 11:00–22:30",
-        "it": "Lun–ven 10:00–23:00 · sab 11:00–23:00 · dom 11:00–22:30",
-        "es": "Lun–vie 10:00–23:00 · sáb 11:00–23:00 · dom 11:00–22:30"
-       },
+       "",
+       "",
        "1577-4887",
        "http://place.map.kakao.com/11910208",
        "https://maps.google.com/?cid=11809504487925326712",
-       "images/places/olive-young-seolleung.jpg"
+       "images/places/olive-young-seolleung.jpg",
+       {
+        "hours": {
+         "ko": "월~금 10:00~23:00 · 토 11:00~23:00 · 일 11:00~22:30",
+         "en": "Mon–Fri 10:00–23:00 · Sat 11:00–23:00 · Sun 11:00–22:30",
+         "ja": "月〜金 10:00〜23:00・土 11:00〜23:00・日 11:00〜22:30",
+         "zh": "周一~周五 10:00~23:00 · 周六 11:00~23:00 · 周日 11:00~22:30",
+         "fr": "Lun–ven 10h00–23h00 · sam 11h00–23h00 · dim 11h00–22h30",
+         "de": "Mo–Fr 10:00–23:00 · Sa 11:00–23:00 · So 11:00–22:30",
+         "it": "Lun–ven 10:00–23:00 · sab 11:00–23:00 · dom 11:00–22:30",
+         "es": "Lun–vie 10:00–23:00 · sáb 11:00–23:00 · dom 11:00–22:30"
+        },
+        "addr": {
+         "ko": "서울 강남구 테헤란로64길 20",
+         "en": "20 Teheran-ro 64-gil, Gangnam-gu, Seoul",
+         "ja": "ソウル市江南区テヘラン路64ギル20",
+         "zh": "首尔江南区德黑兰路64街20",
+         "fr": "20 Teheran-ro 64-gil, Gangnam-gu, Séoul",
+         "de": "Teheran-ro 64-gil 20, Gangnam-gu, Seoul",
+         "it": "20 Teheran-ro 64-gil, Gangnam-gu, Seoul",
+         "es": "Teheran-ro 64-gil 20, Gangnam-gu, Seúl"
+        }
+       }
       ],
       [
        {
@@ -7590,29 +7640,42 @@ var CONFIG =
         "es": "Emart Yeoksam"
        },
        {
-        "ko": "의무휴업일은 매장 안내 확인 · 서울 강남구 역삼로 310",
-        "en": "Closed on designated holidays — check store notice · 310 Yeoksam-ro, Gangnam-gu, Seoul",
-        "ja": "義務休業日は店舗案内をご確認ください・ソウル市江南区駅三路310",
-        "zh": "法定休息日请查看门店通知 · 首尔江南区驿三路310",
-        "fr": "Fermeture les jours de repos obligatoires — voir l'affichage du magasin · 310 Yeoksam-ro, Gangnam-gu, Séoul",
-        "de": "Ruhetage laut Aushang im Markt beachten · Yeoksam-ro 310, Gangnam-gu, Seoul",
-        "it": "Chiusura nei giorni di riposo obbligatori — vedi avvisi in negozio · 310 Yeoksam-ro, Gangnam-gu, Seoul",
-        "es": "Días de cierre obligatorio según aviso de la tienda · Yeoksam-ro 310, Gangnam-gu, Seúl"
+        "ko": "의무휴업일은 매장 안내 확인",
+        "en": "Closed on designated holidays — check store notice",
+        "ja": "義務休業日は店舗案内をご確認ください",
+        "zh": "法定休息日请查看门店通知",
+        "fr": "Fermeture les jours de repos obligatoires — voir l'affichage du magasin",
+        "de": "Ruhetage laut Aushang im Markt beachten",
+        "it": "Chiusura nei giorni di riposo obbligatori — vedi avvisi in negozio",
+        "es": "Días de cierre obligatorio según aviso de la tienda"
        },
-       {
-        "ko": "10:00~23:00",
-        "en": "10:00–23:00",
-        "ja": "10:00〜23:00",
-        "zh": "10:00~23:00",
-        "fr": "10h00–23h00",
-        "de": "10:00–23:00",
-        "it": "10:00–23:00",
-        "es": "10:00–23:00"
-       },
+       "",
        "02-6908-1234",
        "https://map.naver.com/p/search/%EC%9D%B4%EB%A7%88%ED%8A%B8%20%EC%97%AD%EC%82%BC%EC%A0%90",
        "https://maps.google.com/?cid=2921822572529132201",
-       "images/places/emart-yeoksam.jpg"
+       "images/places/emart-yeoksam.jpg",
+       {
+        "hours": {
+         "ko": "10:00~23:00",
+         "en": "10:00–23:00",
+         "ja": "10:00〜23:00",
+         "zh": "10:00~23:00",
+         "fr": "10h00–23h00",
+         "de": "10:00–23:00",
+         "it": "10:00–23:00",
+         "es": "10:00–23:00"
+        },
+        "addr": {
+         "ko": "서울 강남구 역삼로 310",
+         "en": "310 Yeoksam-ro, Gangnam-gu, Seoul",
+         "ja": "ソウル市江南区駅三路310",
+         "zh": "首尔江南区驿三路310",
+         "fr": "310 Yeoksam-ro, Gangnam-gu, Séoul",
+         "de": "Yeoksam-ro 310, Gangnam-gu, Seoul",
+         "it": "310 Yeoksam-ro, Gangnam-gu, Seoul",
+         "es": "Yeoksam-ro 310, Gangnam-gu, Seúl"
+        }
+       }
       ],
       [
        {
@@ -7626,29 +7689,42 @@ var CONFIG =
         "es": "Hyundai Department Store Trade Center"
        },
        {
-        "ko": "삼성역·코엑스 연결 · 서울 강남구 테헤란로 517",
-        "en": "Connected to Samseong Station & COEX · 517 Teheran-ro, Gangnam-gu, Seoul",
-        "ja": "三成駅・COEXに直結・ソウル市江南区テヘラン路517",
-        "zh": "三星站·COEX 相连 · 首尔江南区德黑兰路517",
-        "fr": "Relié à la station Samseong et à COEX · 517 Teheran-ro, Gangnam-gu, Séoul",
-        "de": "Mit Samseong-Station & COEX verbunden · Teheran-ro 517, Gangnam-gu, Seoul",
-        "it": "Collegato a Samseong Station e COEX · 517 Teheran-ro, Gangnam-gu, Seoul",
-        "es": "Conectado con la estación Samseong y COEX · 517 Teheran-ro, Gangnam-gu, Seúl"
+        "ko": "삼성역·코엑스 연결",
+        "en": "Connected to Samseong Station & COEX",
+        "ja": "三成駅・COEXに直結",
+        "zh": "三星站·COEX 相连",
+        "fr": "Relié à la station Samseong et à COEX",
+        "de": "Mit Samseong-Station & COEX verbunden",
+        "it": "Collegato a Samseong Station e COEX",
+        "es": "Conectado con la estación Samseong y COEX"
        },
-       {
-        "ko": "월~목 10:30~20:00 · 금~일 10:30~20:30",
-        "en": "Mon–Thu 10:30–20:00 · Fri–Sun 10:30–20:30",
-        "ja": "月〜木 10:30〜20:00・金〜日 10:30〜20:30",
-        "zh": "周一~周四 10:30~20:00 · 周五~周日 10:30~20:30",
-        "fr": "Lun–jeu 10h30–20h00 · ven–dim 10h30–20h30",
-        "de": "Mo–Do 10:30–20:00 · Fr–So 10:30–20:30",
-        "it": "Lun–gio 10:30–20:00 · ven–dom 10:30–20:30",
-        "es": "Lun–jue 10:30–20:00 · vie–dom 10:30–20:30"
-       },
+       "",
        "02-552-2233",
        "http://place.map.kakao.com/18384587",
        "https://maps.google.com/?cid=8370276913540546865",
-       "images/places/hyundai-dept-trade-center.jpg"
+       "images/places/hyundai-dept-trade-center.jpg",
+       {
+        "hours": {
+         "ko": "월~목 10:30~20:00 · 금~일 10:30~20:30",
+         "en": "Mon–Thu 10:30–20:00 · Fri–Sun 10:30–20:30",
+         "ja": "月〜木 10:30〜20:00・金〜日 10:30〜20:30",
+         "zh": "周一~周四 10:30~20:00 · 周五~周日 10:30~20:30",
+         "fr": "Lun–jeu 10h30–20h00 · ven–dim 10h30–20h30",
+         "de": "Mo–Do 10:30–20:00 · Fr–So 10:30–20:30",
+         "it": "Lun–gio 10:30–20:00 · ven–dom 10:30–20:30",
+         "es": "Lun–jue 10:30–20:00 · vie–dom 10:30–20:30"
+        },
+        "addr": {
+         "ko": "서울 강남구 테헤란로 517",
+         "en": "517 Teheran-ro, Gangnam-gu, Seoul",
+         "ja": "ソウル市江南区テヘラン路517",
+         "zh": "首尔江南区德黑兰路517",
+         "fr": "517 Teheran-ro, Gangnam-gu, Séoul",
+         "de": "Teheran-ro 517, Gangnam-gu, Seoul",
+         "it": "517 Teheran-ro, Gangnam-gu, Seoul",
+         "es": "517 Teheran-ro, Gangnam-gu, Seúl"
+        }
+       }
       ],
       [
        {
@@ -7662,29 +7738,42 @@ var CONFIG =
         "es": "Shinsegae Department Store Gangnam"
        },
        {
-        "ko": "고속터미널역 연결 · 서울 서초구 신반포로 176",
-        "en": "Connected to Express Bus Terminal Station · 176 Sinbanpo-ro, Seocho-gu, Seoul",
-        "ja": "高速ターミナル駅に直結・ソウル市瑞草区シンバンポ路176",
-        "zh": "高速巴士客运站相连 · 首尔瑞草区新盘浦路176",
-        "fr": "Relié à la station Express Bus Terminal · 176 Sinbanpo-ro, Seocho-gu, Séoul",
-        "de": "Mit Express Bus Terminal Station verbunden · Sinbanpo-ro 176, Seocho-gu, Seoul",
-        "it": "Collegato a Express Bus Terminal Station · 176 Sinbanpo-ro, Seocho-gu, Seoul",
-        "es": "Conectado con la estación Express Bus Terminal · 176 Sinbanpo-ro, Seocho-gu, Seúl"
+        "ko": "고속터미널역 연결",
+        "en": "Connected to Express Bus Terminal Station",
+        "ja": "高速ターミナル駅に直結",
+        "zh": "高速巴士客运站相连",
+        "fr": "Relié à la station Express Bus Terminal",
+        "de": "Mit Express Bus Terminal Station verbunden",
+        "it": "Collegato a Express Bus Terminal Station",
+        "es": "Conectado con la estación Express Bus Terminal"
        },
-       {
-        "ko": "월~목 10:30~20:00 · 금~일 10:30~20:30",
-        "en": "Mon–Thu 10:30–20:00 · Fri–Sun 10:30–20:30",
-        "ja": "月〜木 10:30〜20:00・金〜日 10:30〜20:30",
-        "zh": "周一~周四 10:30~20:00 · 周五~周日 10:30~20:30",
-        "fr": "Lun–jeu 10h30–20h00 · ven–dim 10h30–20h30",
-        "de": "Mo–Do 10:30–20:00 · Fr–So 10:30–20:30",
-        "it": "Lun–gio 10:30–20:00 · ven–dom 10:30–20:30",
-        "es": "Lun–jue 10:30–20:00 · vie–dom 10:30–20:30"
-       },
+       "",
        "1588-1234",
        "http://place.map.kakao.com/22386977",
        "https://maps.google.com/?cid=16425250468646695981",
-       "images/places/shinsegae-dept-gangnam.jpg"
+       "images/places/shinsegae-dept-gangnam.jpg",
+       {
+        "hours": {
+         "ko": "월~목 10:30~20:00 · 금~일 10:30~20:30",
+         "en": "Mon–Thu 10:30–20:00 · Fri–Sun 10:30–20:30",
+         "ja": "月〜木 10:30〜20:00・金〜日 10:30〜20:30",
+         "zh": "周一~周四 10:30~20:00 · 周五~周日 10:30~20:30",
+         "fr": "Lun–jeu 10h30–20h00 · ven–dim 10h30–20h30",
+         "de": "Mo–Do 10:30–20:00 · Fr–So 10:30–20:30",
+         "it": "Lun–gio 10:30–20:00 · ven–dom 10:30–20:30",
+         "es": "Lun–jue 10:30–20:00 · vie–dom 10:30–20:30"
+        },
+        "addr": {
+         "ko": "서울 서초구 신반포로 176",
+         "en": "176 Sinbanpo-ro, Seocho-gu, Seoul",
+         "ja": "ソウル市瑞草区シンバンポ路176",
+         "zh": "首尔瑞草区新盘浦路176",
+         "fr": "176 Sinbanpo-ro, Seocho-gu, Séoul",
+         "de": "Sinbanpo-ro 176, Seocho-gu, Seoul",
+         "it": "176 Sinbanpo-ro, Seocho-gu, Seoul",
+         "es": "176 Sinbanpo-ro, Seocho-gu, Seúl"
+        }
+       }
       ]
      ]
     },
@@ -7716,30 +7805,34 @@ var CONFIG =
         "it": "SpoAny Seolleung",
         "es": "SpoAny Seolleung"
        },
-       {
-        "ko": "일요일 10:00~18:00 · 서울 강남구 선릉로 513 지하 1층",
-        "en": "Sun 10:00–18:00 · B1, 513 Seolleung-ro, Gangnam-gu, Seoul",
-        "ja": "日曜 10:00〜18:00・ソウル市江南区宣陵路513 地下1階",
-        "zh": "周日 10:00~18:00 · 首尔江南区宣陵路513 地下1层",
-        "fr": "Dim 10h00–18h00 · 513 Seolleung-ro, sous-sol, Gangnam-gu, Séoul",
-        "de": "So 10:00–18:00 · Seolleung-ro 513, Untergeschoss, Gangnam-gu, Seoul",
-        "it": "Dom 10:00–18:00 · 513 Seolleung-ro, piano interrato, Gangnam-gu, Seoul",
-        "es": "Dom 10:00–18:00 · Seolleung-ro 513, sótano, Gangnam-gu, Seúl"
-       },
-       {
-        "ko": "24시간",
-        "en": "24 h",
-        "ja": "24時間",
-        "zh": "24小时",
-        "fr": "24h/24",
-        "de": "24 h",
-        "it": "24 ore",
-        "es": "24 h"
-       },
+       "",
+       "",
        "02-569-9679",
        "https://map.naver.com/p/search/%EC%8A%A4%ED%8F%AC%EC%95%A0%EB%8B%88%20%EC%84%A0%EB%A6%89%EC%97%AD%EC%A0%90",
        "https://maps.google.com/?cid=14653452690477934853",
-       "images/places/spoany-seolleung.jpg"
+       "images/places/spoany-seolleung.jpg",
+       {
+        "hours": {
+         "ko": "24시간 (일요일 10:00~18:00)",
+         "en": "24 h (Sun 10:00–18:00)",
+         "ja": "24時間（日曜 10:00〜18:00）",
+         "zh": "24小时 (周日 10:00~18:00)",
+         "fr": "24h/24 (Dim 10h00–18h00)",
+         "de": "24 h (So 10:00–18:00)",
+         "it": "24 ore (Dom 10:00–18:00)",
+         "es": "24 h (Dom 10:00–18:00)"
+        },
+        "addr": {
+         "ko": "서울 강남구 선릉로 513 지하 1층",
+         "en": "B1, 513 Seolleung-ro, Gangnam-gu, Seoul",
+         "ja": "ソウル市江南区宣陵路513 地下1階",
+         "zh": "首尔江南区宣陵路513 地下1层",
+         "fr": "513 Seolleung-ro, sous-sol, Gangnam-gu, Séoul",
+         "de": "Seolleung-ro 513, Untergeschoss, Gangnam-gu, Seoul",
+         "it": "513 Seolleung-ro, piano interrato, Gangnam-gu, Seoul",
+         "es": "Seolleung-ro 513, sótano, Gangnam-gu, Seúl"
+        }
+       }
       ],
       [
        {
@@ -7752,30 +7845,34 @@ var CONFIG =
         "it": "Fitness M Seolleung",
         "es": "Fitness M Seolleung"
        },
-       {
-        "ko": "서울 강남구 테헤란로52길 15 금천빌딩 B2",
-        "en": "B2, Geumcheon Building, 15 Teheran-ro 52-gil, Gangnam-gu, Seoul",
-        "ja": "ソウル市江南区テヘラン路52ギル15 クムチョンビル地下2階",
-        "zh": "首尔江南区德黑兰路52街15 锦川大厦 B2",
-        "fr": "B2, Geumcheon Building, 15 Teheran-ro 52-gil, Gangnam-gu, Séoul",
-        "de": "B2, Geumcheon Building, Teheran-ro 52-gil 15, Gangnam-gu, Seoul",
-        "it": "B2, Geumcheon Building, 15 Teheran-ro 52-gil, Gangnam-gu, Seoul",
-        "es": "B2, Geumcheon Building, Teheran-ro 52-gil 15, Gangnam-gu, Seúl"
-       },
-       {
-        "ko": "평일 06:00~24:00 · 주말 10:00~20:00",
-        "en": "Mon–Fri 06:00–24:00 · Sat–Sun 10:00–20:00",
-        "ja": "平日 06:00〜24:00・週末 10:00〜20:00",
-        "zh": "平日 06:00~24:00 · 周末 10:00~20:00",
-        "fr": "Lun–ven 06h00–24h00 · week-end 10h00–20h00",
-        "de": "Mo–Fr 06:00–24:00 · Sa–So 10:00–20:00",
-        "it": "Lun–ven 06:00–24:00 · sab–dom 10:00–20:00",
-        "es": "Lun–vie 06:00–24:00 · sáb–dom 10:00–20:00"
-       },
+       "",
+       "",
        "02-538-7733",
        "https://map.naver.com/p/search/%ED%9C%98%ED%8A%B8%EB%8B%88%EC%8A%A4%EC%97%A0%20%EC%84%A0%EB%A6%89%EC%A0%90",
        "https://maps.google.com/?cid=2892630977825041825",
-       "images/places/fitness-m-seolleung.jpg"
+       "images/places/fitness-m-seolleung.jpg",
+       {
+        "hours": {
+         "ko": "평일 06:00~24:00 · 주말 10:00~20:00",
+         "en": "Mon–Fri 06:00–24:00 · Sat–Sun 10:00–20:00",
+         "ja": "平日 06:00〜24:00・週末 10:00〜20:00",
+         "zh": "平日 06:00~24:00 · 周末 10:00~20:00",
+         "fr": "Lun–ven 06h00–24h00 · week-end 10h00–20h00",
+         "de": "Mo–Fr 06:00–24:00 · Sa–So 10:00–20:00",
+         "it": "Lun–ven 06:00–24:00 · sab–dom 10:00–20:00",
+         "es": "Lun–vie 06:00–24:00 · sáb–dom 10:00–20:00"
+        },
+        "addr": {
+         "ko": "서울 강남구 테헤란로52길 15 금천빌딩 B2",
+         "en": "B2, Geumcheon Building, 15 Teheran-ro 52-gil, Gangnam-gu, Seoul",
+         "ja": "ソウル市江南区テヘラン路52ギル15 クムチョンビル地下2階",
+         "zh": "首尔江南区德黑兰路52街15 锦川大厦 B2",
+         "fr": "B2, Geumcheon Building, 15 Teheran-ro 52-gil, Gangnam-gu, Séoul",
+         "de": "B2, Geumcheon Building, Teheran-ro 52-gil 15, Gangnam-gu, Seoul",
+         "it": "B2, Geumcheon Building, 15 Teheran-ro 52-gil, Gangnam-gu, Seoul",
+         "es": "B2, Geumcheon Building, Teheran-ro 52-gil 15, Gangnam-gu, Seúl"
+        }
+       }
       ]
      ]
     },
@@ -12594,14 +12691,14 @@ var CONFIG =
         "es": "Gangnam Severance Hospital"
        },
        {
-        "ko": "응급실·발렛",
-        "en": "Emergency room, valet parking",
-        "ja": "救急・バレー",
-        "zh": "急诊 · 代客泊车",
-        "fr": "Urgences, voiturier",
-        "de": "Notaufnahme, Parkservice",
-        "it": "Pronto soccorso, parcheggio con valet",
-        "es": "Urgencias, aparcacoches"
+        "ko": "상급종합병원 · 응급실·발렛",
+        "en": "Tertiary hospital · Emergency room, valet parking",
+        "ja": "上位総合病院・救急・バレー",
+        "zh": "上级综合医院 · 急诊 · 代客泊车",
+        "fr": "CHU de référence · Urgences, voiturier",
+        "de": "Maximalversorger · Notaufnahme, Parkservice",
+        "it": "Ospedale di alta specializzazione · Pronto soccorso, parcheggio con valet",
+        "es": "Hospital de alta complejidad · Urgencias, aparcacoches"
        },
        {
         "ko": "24시간 응급",
@@ -12628,6 +12725,28 @@ var CONFIG =
          "it": "Sito web",
          "es": "Sitio web"
         }
+       },
+       {
+        "hours": {
+         "ko": "24시간 응급실 운영",
+         "en": "Emergency room open 24 hours",
+         "ja": "24時間救急室を運営",
+         "zh": "24小时急诊室",
+         "fr": "Urgences ouvertes 24 h/24",
+         "de": "Notaufnahme 24 Stunden geöffnet",
+         "it": "Pronto soccorso aperto 24 ore su 24",
+         "es": "Urgencias abiertas 24 horas"
+        },
+        "addr": {
+         "ko": "서울 강남구 언주로 211",
+         "en": "211 Eonju-ro, Gangnam-gu, Seoul",
+         "ja": "ソウル市江南区オンジュ路211",
+         "zh": "首尔江南区彦州路211",
+         "fr": "211 Eonju-ro, Gangnam-gu, Séoul",
+         "de": "Eonju-ro 211, Gangnam-gu, Seoul",
+         "it": "211 Eonju-ro, Gangnam-gu, Seoul",
+         "es": "Eonju-ro 211, Gangnam-gu, Seúl"
+        }
        }
       ],
       [
@@ -12642,14 +12761,14 @@ var CONFIG =
         "es": "Samsung Medical Center"
        },
        {
-        "ko": "응급실",
-        "en": "Emergency room",
-        "ja": "救急",
-        "zh": "急诊",
-        "fr": "Urgences",
-        "de": "Notaufnahme",
-        "it": "Pronto soccorso",
-        "es": "Urgencias"
+        "ko": "상급종합병원 · 응급실",
+        "en": "Tertiary hospital · Emergency room",
+        "ja": "上位総合病院・救急",
+        "zh": "上级综合医院 · 急诊",
+        "fr": "CHU de référence · Urgences",
+        "de": "Maximalversorger · Notaufnahme",
+        "it": "Ospedale di alta specializzazione · Pronto soccorso",
+        "es": "Hospital de alta complejidad · Urgencias"
        },
        {
         "ko": "24시간 응급",
@@ -12675,6 +12794,28 @@ var CONFIG =
          "de": "Website",
          "it": "Sito web",
          "es": "Sitio web"
+        }
+       },
+       {
+        "hours": {
+         "ko": "24시간 응급실 운영",
+         "en": "Emergency room open 24 hours",
+         "ja": "24時間救急室を運営",
+         "zh": "24小时急诊室",
+         "fr": "Urgences ouvertes 24 h/24",
+         "de": "Notaufnahme 24 Stunden geöffnet",
+         "it": "Pronto soccorso aperto 24 ore su 24",
+         "es": "Urgencias abiertas 24 horas"
+        },
+        "addr": {
+         "ko": "서울 강남구 일원로 81",
+         "en": "81 Irwon-ro, Gangnam-gu, Seoul",
+         "ja": "ソウル市江南区イルウォン路81",
+         "zh": "首尔江南区逸院路81",
+         "fr": "81 Irwon-ro, Gangnam-gu, Séoul",
+         "de": "Irwon-ro 81, Gangnam-gu, Seoul",
+         "it": "81 Irwon-ro, Gangnam-gu, Seoul",
+         "es": "Irwon-ro 81, Gangnam-gu, Seúl"
         }
        }
       ]
@@ -14965,6 +15106,13 @@ var CONFIG =
   function metaLine(label, value) {
     var p = el("p", "meta"); add(p, el("b", "", label)); p.appendChild(T(value)); return p;
   }
+  /* 줄로 나눈 카드의 아이콘 줄 — 이용시간(시계), 주소(핀) */
+  function rowLine(ic, cls, value) {
+    var p = el("p", "row-line " + cls);
+    var s = el("span", "row-ic"); s.appendChild(icon(ic)); p.appendChild(s);
+    var t = el("span", "row-txt"); t.appendChild(T(value)); p.appendChild(t);
+    return p;
+  }
   var zoomHintShown = false;
   var R = {
     text: function (b) {
@@ -15218,9 +15366,24 @@ var CONFIG =
           row.appendChild(ph);
         }
         var body = el("div", "row-body");
+        var meta = null;
+        for (var mi = 6; mi < it.length; mi++) {
+          if (it[mi] && typeof it[mi] === "object" && !Array.isArray(it[mi]) && (it[mi].hours || it[mi].addr)) { meta = it[mi]; break; }
+        }
         var top = el("div", "row-top");
-        add(top, el("span", "row-name", it[0]), !isEmpty(it[2]) ? el("span", "row-side", it[2]) : null);
-        add(body, top, !isEmpty(it[1]) ? el("p", "row-desc", it[1]) : null);
+        if (meta) {
+          /* 이름·배지 / 이용시간 / 주소·참고 줄로 나눠 보여줍니다 */
+          add(top, el("span", "row-name", it[0]), !isEmpty(it[2]) ? el("span", "row-badge", it[2]) : null);
+          body.appendChild(top);
+          var lines = el("div", "row-meta");
+          if (!isEmpty(meta.hours)) { lines.appendChild(rowLine("clock", "row-hours", meta.hours)); }
+          if (!isEmpty(meta.addr)) { lines.appendChild(rowLine("pin", "row-addr", meta.addr)); }
+          if (!isEmpty(it[1])) { lines.appendChild(el("p", "row-line row-note", it[1])); }
+          body.appendChild(lines);
+        } else {
+          add(top, el("span", "row-name", it[0]), !isEmpty(it[2]) ? el("span", "row-side", it[2]) : null);
+          add(body, top, !isEmpty(it[1]) ? el("p", "row-desc", it[1]) : null);
+        }
         var naver = !isEmpty(it[4]) ? String(it[4]) : naverUrl(pick(it[0], "ko"));
         var gmap = !isEmpty(it[5]) ? String(it[5]) : "";
         var acts = el("div", "row-acts");
