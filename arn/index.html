@@ -309,8 +309,11 @@
 
   /* 한 줄 목록 — 전화·지도 버튼을 따로 */
   .rows { border-radius: 14px; border: 1px solid var(--line); background: #FFFFFF; overflow: hidden; }
-  .row { padding: 14px 16px; }
+  .row { padding: 0; }
   .row + .row { border-top: 1px solid var(--line); }
+  .row-body { padding: 14px 16px; }
+  .row-photo { display: block; width: 100%; margin: 0; padding: 0; border: 0; background: var(--soft); cursor: zoom-in; }
+  .row-photo img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
   .row-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
   .row-name { font-size: 17px; font-weight: 700; line-height: 1.35; }
   .row-desc { margin: 2px 0 0; font-size: 16px; color: var(--muted); line-height: 1.45; }
@@ -7392,7 +7395,8 @@ var CONFIG =
        },
        "",
        "https://map.naver.com/p/search/GS25%20%EC%97%AD%EC%82%BC%EC%82%AC%EB%9E%91%EC%A0%90",
-       "https://maps.google.com/?cid=1364084196085979438"
+       "https://maps.google.com/?cid=1364084196085979438",
+       "images/places/gs25-yeoksam-sarang.jpg"
       ],
       [
        {
@@ -7427,7 +7431,8 @@ var CONFIG =
        },
        "",
        "https://naver.me/GFsCyB30",
-       "https://maps.app.goo.gl/oWqDD37E2uTkQaMGA"
+       "https://maps.app.goo.gl/oWqDD37E2uTkQaMGA",
+       "images/places/coinwash-seolleung.jpg"
       ],
       [
        {
@@ -7453,7 +7458,8 @@ var CONFIG =
        "",
        "",
        "https://naver.me/FUiQlhlb",
-       "https://maps.app.goo.gl/gqxP3f75aQhbTuSf8"
+       "https://maps.app.goo.gl/gqxP3f75aQhbTuSf8",
+       "images/places/printcafe-seolleung.jpg"
       ],
       [
        {
@@ -7479,7 +7485,8 @@ var CONFIG =
        "",
        "02-556-3339",
        "http://place.map.kakao.com/1111484949",
-       "https://maps.google.com/?cid=16926069800726274258"
+       "https://maps.google.com/?cid=16926069800726274258",
+       "images/places/seolleung-pharmacy.jpg"
       ],
       [
        {
@@ -7514,7 +7521,8 @@ var CONFIG =
        },
        "1522-4400",
        "http://place.map.kakao.com/236178791",
-       "https://maps.google.com/?cid=14502277041607945210"
+       "https://maps.google.com/?cid=14502277041607945210",
+       "images/places/daiso-seolleung.jpg"
       ],
       [
        {
@@ -7540,7 +7548,8 @@ var CONFIG =
        "",
        "1577-4887",
        "http://place.map.kakao.com/11910208",
-       "https://maps.google.com/?cid=11809504487925326712"
+       "https://maps.google.com/?cid=11809504487925326712",
+       "images/places/olive-young-seolleung.jpg"
       ],
       [
        {
@@ -7575,7 +7584,8 @@ var CONFIG =
        },
        "02-6908-1234",
        "https://map.naver.com/p/search/%EC%9D%B4%EB%A7%88%ED%8A%B8%20%EC%97%AD%EC%82%BC%EC%A0%90",
-       "https://maps.google.com/?cid=2921822572529132201"
+       "https://maps.google.com/?cid=2921822572529132201",
+       "images/places/emart-yeoksam.jpg"
       ]
      ]
     },
@@ -7629,7 +7639,8 @@ var CONFIG =
        },
        "02-569-9679",
        "https://map.naver.com/p/search/%EC%8A%A4%ED%8F%AC%EC%95%A0%EB%8B%88%20%EC%84%A0%EB%A6%89%EC%97%AD%EC%A0%90",
-       "https://maps.google.com/?cid=14653452690477934853"
+       "https://maps.google.com/?cid=14653452690477934853",
+       "images/places/spoany-seolleung.jpg"
       ],
       [
        {
@@ -7655,7 +7666,8 @@ var CONFIG =
        "",
        "02-538-7733",
        "https://map.naver.com/p/search/%ED%9C%98%ED%8A%B8%EB%8B%88%EC%8A%A4%EC%97%A0%20%EC%84%A0%EB%A6%89%EC%A0%90",
-       "https://maps.google.com/?cid=2892630977825041825"
+       "https://maps.google.com/?cid=2892630977825041825",
+       "images/places/fitness-m-seolleung.jpg"
       ]
      ]
     },
@@ -15030,10 +15042,23 @@ var CONFIG =
     rows: function (b) {
       var w = el("div", "block rows");
       (b.items || []).forEach(function (it) {
-        var row = el("div", "row");
+        /* 항목 끝에 images/… 사진 경로가 있으면 맨 위에 4:3 사진을 붙입니다(누르면 크게 보기). */
+        var shot = "";
+        for (var si = 6; si < it.length; si++) {
+          if (typeof it[si] === "string" && it[si].indexOf("images/") === 0) { shot = it[si]; break; }
+        }
+        var row = el("div", "row" + (shot ? " has-photo" : ""));
+        if (shot) {
+          var ph = el("button", "row-photo"); ph.type = "button"; ph.setAttribute("aria-label", pick(it[0]));
+          var pimg = document.createElement("img"); pimg.loading = "lazy"; pimg.decoding = "async"; pimg.alt = pick(it[0]); pimg.src = shot;
+          pimg.onerror = function () { if (ph.parentNode) { ph.parentNode.removeChild(ph); } row.classList.remove("has-photo"); };
+          ph.appendChild(pimg); ph.addEventListener("click", function () { lbOpen(0, [[shot, it[0]]]); });
+          row.appendChild(ph);
+        }
+        var body = el("div", "row-body");
         var top = el("div", "row-top");
         add(top, el("span", "row-name", it[0]), !isEmpty(it[2]) ? el("span", "row-side", it[2]) : null);
-        add(row, top, !isEmpty(it[1]) ? el("p", "row-desc", it[1]) : null);
+        add(body, top, !isEmpty(it[1]) ? el("p", "row-desc", it[1]) : null);
         var naver = !isEmpty(it[4]) ? String(it[4]) : naverUrl(pick(it[0], "ko"));
         var gmap = !isEmpty(it[5]) ? String(it[5]) : "";
         var acts = el("div", "row-acts");
@@ -15048,7 +15073,8 @@ var CONFIG =
         } else if (it[6] && it[6].url) {
           acts.appendChild(mapAct("link", it[6].label || {ko:"홈페이지",en:"Website",ja:"公式サイト",zh:"官网",fr:"Site web",de:"Website",it:"Sito web",es:"Sitio web"}, String(it[6].url)));
         }
-        row.appendChild(acts);
+        body.appendChild(acts);
+        row.appendChild(body);
         w.appendChild(row);
       });
       return w;

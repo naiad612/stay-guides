@@ -300,8 +300,11 @@
 
   /* 한 줄 목록 — 전화·지도 버튼을 따로 */
   .rows { border-radius: 14px; border: 1px solid var(--line); background: #FFFFFF; overflow: hidden; }
-  .row { padding: 14px 16px; }
+  .row { padding: 0; }
   .row + .row { border-top: 1px solid var(--line); }
+  .row-body { padding: 14px 16px; }
+  .row-photo { display: block; width: 100%; margin: 0; padding: 0; border: 0; background: var(--soft); cursor: zoom-in; }
+  .row-photo img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
   .row-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
   .row-name { font-size: 17px; font-weight: 700; line-height: 1.35; }
   .row-desc { margin: 2px 0 0; font-size: 16px; color: var(--muted); line-height: 1.45; }
@@ -9327,7 +9330,8 @@ var CONFIG =
          "it": "Sito web",
          "es": "Sitio web"
         }
-       }
+       },
+       "images/places/gangcheol.jpg"
       ],
       [
        {
@@ -9375,7 +9379,8 @@ var CONFIG =
          "it": "Sito web",
          "es": "Sitio web"
         }
-       }
+       },
+       "images/places/asan-hospital.jpg"
       ],
       [
        {
@@ -9423,7 +9428,8 @@ var CONFIG =
          "it": "Sito web",
          "es": "Sitio web"
         }
-       }
+       },
+       "images/places/samsung-seoul-hospital.jpg"
       ]
      ]
     },
@@ -9553,7 +9559,8 @@ var CONFIG =
        "",
        "",
        "http://place.map.kakao.com/1352880159",
-       ""
+       "",
+       "images/places/gs25-jamsil-hwayeong.jpg"
       ],
       [
        {
@@ -9588,7 +9595,8 @@ var CONFIG =
        },
        "050-71402-0365",
        "https://map.naver.com/p/search/%EB%A7%A4%EC%9D%BC%EC%97%AC%EB%8A%94%EC%98%A8%EB%88%84%EB%A6%AC%EC%95%BD%EA%B5%AD",
-       "https://maps.google.com/?cid=12874587951795069343"
+       "https://maps.google.com/?cid=12874587951795069343",
+       "images/places/onnuri-pharmacy.jpg"
       ],
       [
        {
@@ -9614,7 +9622,8 @@ var CONFIG =
        "",
        "1522-4400",
        "http://place.map.kakao.com/11793176",
-       ""
+       "",
+       "images/places/daiso-jamsil.jpg"
       ],
       [
        {
@@ -9640,7 +9649,8 @@ var CONFIG =
        "",
        "02-412-8982",
        "http://place.map.kakao.com/1317879205",
-       ""
+       "",
+       "images/places/daiso-baemyeong.jpg"
       ],
       [
        {
@@ -9675,7 +9685,8 @@ var CONFIG =
        },
        "1577-4887",
        "https://map.naver.com/p/search/%EC%98%AC%EB%A6%AC%EB%B8%8C%EC%98%81%20%EC%82%BC%EC%A0%84%EC%97%AD%EC%A0%90",
-       "https://maps.google.com/?cid=220816855229728312"
+       "https://maps.google.com/?cid=220816855229728312",
+       "images/places/olive-young-samjeon.jpg"
       ],
       [
        {
@@ -9710,7 +9721,8 @@ var CONFIG =
        },
        "02-411-8025",
        "http://place.map.kakao.com/20203408",
-       "https://maps.google.com/?cid=16684418343681626938"
+       "https://maps.google.com/?cid=16684418343681626938",
+       "images/places/lottemart-zettaplex-jamsil.jpg"
       ]
      ]
     },
@@ -9755,7 +9767,8 @@ var CONFIG =
        "",
        "02-407-0456",
        "http://place.map.kakao.com/1429118800",
-       ""
+       "",
+       "images/places/westay-fitness-samjeon.jpg"
       ],
       [
        {
@@ -9781,7 +9794,8 @@ var CONFIG =
        "",
        "02-421-7977",
        "http://place.map.kakao.com/1129707645",
-       ""
+       "",
+       "images/places/humake-fitness-jamsil.jpg"
       ]
      ]
     },
@@ -9835,7 +9849,8 @@ var CONFIG =
        },
        "",
        "http://place.map.kakao.com/521658045",
-       ""
+       "",
+       "images/places/printcafe-jamsilsaenae.jpg"
       ]
      ]
     },
@@ -12284,10 +12299,23 @@ var CONFIG =
     rows: function (b) {
       var w = el("div", "block rows");
       (b.items || []).forEach(function (it) {
-        var row = el("div", "row");
+        /* 항목 끝에 images/… 사진 경로가 있으면 맨 위에 4:3 사진을 붙입니다(누르면 크게 보기). */
+        var shot = "";
+        for (var si = 6; si < it.length; si++) {
+          if (typeof it[si] === "string" && it[si].indexOf("images/") === 0) { shot = it[si]; break; }
+        }
+        var row = el("div", "row" + (shot ? " has-photo" : ""));
+        if (shot) {
+          var ph = el("button", "row-photo"); ph.type = "button"; ph.setAttribute("aria-label", pick(it[0]));
+          var pimg = document.createElement("img"); pimg.loading = "lazy"; pimg.decoding = "async"; pimg.alt = pick(it[0]); pimg.src = shot;
+          pimg.onerror = function () { if (ph.parentNode) { ph.parentNode.removeChild(ph); } row.classList.remove("has-photo"); };
+          ph.appendChild(pimg); ph.addEventListener("click", function () { lbOpen(0, [[shot, it[0]]]); });
+          row.appendChild(ph);
+        }
+        var body = el("div", "row-body");
         var top = el("div", "row-top");
         add(top, el("span", "row-name", it[0]), !isEmpty(it[2]) ? el("span", "row-side", it[2]) : null);
-        add(row, top, !isEmpty(it[1]) ? el("p", "row-desc", it[1]) : null);
+        add(body, top, !isEmpty(it[1]) ? el("p", "row-desc", it[1]) : null);
         var naver = !isEmpty(it[4]) ? String(it[4]) : naverUrl(pick(it[0], "ko"));
         var gmap = !isEmpty(it[5]) ? String(it[5]) : "";
         var acts = el("div", "row-acts");
@@ -12302,7 +12330,8 @@ var CONFIG =
         } else if (it[6] && it[6].url) {
           acts.appendChild(mapAct("link", it[6].label || {ko:"홈페이지",en:"Website",ja:"公式サイト",zh:"官网",fr:"Site web",de:"Website",it:"Sito web",es:"Sitio web"}, String(it[6].url)));
         }
-        row.appendChild(acts);
+        body.appendChild(acts);
+        row.appendChild(body);
         w.appendChild(row);
       });
       return w;
