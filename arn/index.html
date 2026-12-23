@@ -14659,7 +14659,17 @@ var CONFIG =
       "url": ""
      }
     ],
-    "url": ""
+    "url": "",
+    "sheetHint": {
+     "ko": "호스트와 가능 여부 확인 후 결제해 주세요.",
+     "en": "Please confirm availability with the host before paying.",
+     "ja": "ホストに利用可否を確認のうえお支払いください。",
+     "zh": "请与房东确认是否可用后再付款。",
+     "fr": "Veuillez confirmer la disponibilité avec l'hôte avant de payer.",
+     "de": "Bitte bestätigen Sie die Verfügbarkeit mit dem Gastgeber, bevor Sie bezahlen.",
+     "it": "Conferma la disponibilità con l'host prima di pagare.",
+     "es": "Confirma la disponibilidad con el anfitrión antes de pagar."
+    }
    },
    {
     "id": "meetingRoom",
@@ -15692,7 +15702,7 @@ var CONFIG =
     var listEl = document.getElementById("xsheet-opts");
     titleEl.innerHTML = ""; titleEl.appendChild(T(it.title));
     subEl.innerHTML = ""; subEl.appendChild(T(it.sheetSub || X.sheetSub));
-    hintEl.innerHTML = ""; hintEl.appendChild(T(X.sheetHint));
+    hintEl.innerHTML = ""; hintEl.appendChild(T(it.sheetHint || X.sheetHint));
     if (closeEl) { closeEl.setAttribute("aria-label", pick(X.close)); }
     listEl.innerHTML = "";
     opts.forEach(function (o) {
