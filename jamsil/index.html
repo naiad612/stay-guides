@@ -309,6 +309,7 @@
   .row-name { font-size: 17px; font-weight: 700; line-height: 1.35; }
   .row-desc { margin: 2px 0 0; font-size: 16px; color: var(--muted); line-height: 1.45; }
   .row-side { flex-shrink: 0; font-size: 15px; color: var(--muted); white-space: nowrap; }
+  @media (max-width: 560px) { .row-top { flex-wrap: wrap; row-gap: 2px; } .row-side { white-space: normal; } }
 
   /* 전화 · 지도 버튼 */
   .row-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
@@ -9345,24 +9346,24 @@ var CONFIG =
         "es": "Asan Medical Center"
        },
        {
-        "ko": "서울 송파구 올림픽로43길 88 · 대표 1688-7575",
-        "en": "88 Olympic-ro 43-gil, Songpa-gu, Seoul · Main 1688-7575",
-        "ja": "ソウル市松坡区オリンピック路43ギル88・代表 1688-7575",
-        "zh": "首尔松坡区奥林匹克路43街88 · 代表 1688-7575",
-        "fr": "88 Olympic-ro 43-gil, Songpa-gu, Séoul · standard 1688-7575",
-        "de": "Olympic-ro 43-gil 88, Songpa-gu, Seoul · Zentrale 1688-7575",
-        "it": "88 Olympic-ro 43-gil, Songpa-gu, Seoul · centralino 1688-7575",
-        "es": "Olympic-ro 43-gil 88, Songpa-gu, Seúl · centralita 1688-7575"
+        "ko": "상급종합병원 · 서울 송파구 올림픽로43길 88 · 대표 1688-7575",
+        "en": "Tertiary hospital · 88 Olympic-ro 43-gil, Songpa-gu, Seoul · Main 1688-7575",
+        "ja": "上位総合病院・ソウル市松坡区オリンピック路43ギル88・代表 1688-7575",
+        "zh": "上级综合医院 · 首尔松坡区奥林匹克路43街88 · 代表 1688-7575",
+        "fr": "CHU de référence · 88 Olympic-ro 43-gil, Songpa-gu, Séoul · standard 1688-7575",
+        "de": "Maximalversorger · Olympic-ro 43-gil 88, Songpa-gu, Seoul · Zentrale 1688-7575",
+        "it": "Ospedale di alta specializzazione · 88 Olympic-ro 43-gil, Songpa-gu, Seoul · centralino 1688-7575",
+        "es": "Hospital de alta complejidad · Olympic-ro 43-gil 88, Songpa-gu, Seúl · centralita 1688-7575"
        },
        {
-        "ko": "상급종합병원",
-        "en": "Tertiary hospital",
-        "ja": "上位総合病院",
-        "zh": "上级综合医院",
-        "fr": "CHU de référence",
-        "de": "Maximalversorger",
-        "it": "Ospedale di alta specializzazione",
-        "es": "Hospital de alta complejidad"
+        "ko": "24시간 응급",
+        "en": "24h ER",
+        "ja": "24時間救急",
+        "zh": "24小时急诊",
+        "fr": "Urgences 24h",
+        "de": "24 h Notaufnahme",
+        "it": "Pronto soccorso 24h",
+        "es": "Urgencias 24 h"
        },
        "1688-7575",
        "https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%EC%95%84%EC%82%B0%EB%B3%91%EC%9B%90",
@@ -9394,24 +9395,24 @@ var CONFIG =
         "es": "Samsung Medical Center"
        },
        {
-        "ko": "서울 강남구 일원로 81 · 대표 1599-3114",
-        "en": "81 Irwon-ro, Gangnam-gu, Seoul · Main 1599-3114",
-        "ja": "ソウル市江南区イルウォン路81・代表 1599-3114",
-        "zh": "首尔江南区逸院路81 · 代表 1599-3114",
-        "fr": "81 Irwon-ro, Gangnam-gu, Séoul · standard 1599-3114",
-        "de": "Irwon-ro 81, Gangnam-gu, Seoul · Zentrale 1599-3114",
-        "it": "81 Irwon-ro, Gangnam-gu, Seoul · centralino 1599-3114",
-        "es": "Irwon-ro 81, Gangnam-gu, Seúl · centralita 1599-3114"
+        "ko": "상급종합병원 · 서울 강남구 일원로 81 · 대표 1599-3114",
+        "en": "Tertiary hospital · 81 Irwon-ro, Gangnam-gu, Seoul · Main 1599-3114",
+        "ja": "上位総合病院・ソウル市江南区イルウォン路81・代表 1599-3114",
+        "zh": "上级综合医院 · 首尔江南区逸院路81 · 代表 1599-3114",
+        "fr": "CHU de référence · 81 Irwon-ro, Gangnam-gu, Séoul · standard 1599-3114",
+        "de": "Maximalversorger · Irwon-ro 81, Gangnam-gu, Seoul · Zentrale 1599-3114",
+        "it": "Ospedale di alta specializzazione · 81 Irwon-ro, Gangnam-gu, Seoul · centralino 1599-3114",
+        "es": "Hospital de alta complejidad · Irwon-ro 81, Gangnam-gu, Seúl · centralita 1599-3114"
        },
        {
-        "ko": "상급종합병원",
-        "en": "Tertiary hospital",
-        "ja": "上位総合病院",
-        "zh": "上级综合医院",
-        "fr": "CHU de référence",
-        "de": "Maximalversorger",
-        "it": "Ospedale di alta specializzazione",
-        "es": "Hospital de alta complejidad"
+        "ko": "24시간 응급",
+        "en": "24h ER",
+        "ja": "24時間救急",
+        "zh": "24小时急诊",
+        "fr": "Urgences 24h",
+        "de": "24 h Notaufnahme",
+        "it": "Pronto soccorso 24h",
+        "es": "Urgencias 24 h"
        },
        "1599-3114",
        "http://place.map.kakao.com/7922895",
@@ -9592,7 +9593,16 @@ var CONFIG =
         "it": "Nello stesso vicolo dell'alloggio · 5 Samjeon-ro 7-gil, Songpa-gu, Seoul",
         "es": "En el mismo callejón que el alojamiento · Samjeon-ro 7-gil 5, Songpa-gu, Seúl"
        },
-       "",
+       {
+        "ko": "24시간",
+        "en": "Open 24 hours",
+        "ja": "24時間",
+        "zh": "24小时营业",
+        "fr": "Ouvert 24h/24",
+        "de": "Rund um die Uhr geöffnet",
+        "it": "Aperto 24 ore",
+        "es": "Abierto 24 horas"
+       },
        "",
        "http://place.map.kakao.com/1352880159",
        "",
@@ -9655,7 +9665,16 @@ var CONFIG =
         "it": "88 Seokchonhosu-ro, Songpa-gu, Seoul",
         "es": "Seokchonhosu-ro 88, Songpa-gu, Seúl"
        },
-       "",
+       {
+        "ko": "매일 10:00~22:00",
+        "en": "Daily 10:00–22:00",
+        "ja": "毎日 10:00〜22:00",
+        "zh": "每天 10:00~22:00",
+        "fr": "Tlj 10h00–22h00",
+        "de": "Tägl. 10:00–22:00",
+        "it": "Tutti i gg 10:00–22:00",
+        "es": "Diario 10:00–22:00"
+       },
        "1522-4400",
        "http://place.map.kakao.com/11793176",
        "",
@@ -9682,7 +9701,16 @@ var CONFIG =
         "it": "53 Samhaksa-ro, Songpa-gu, Seoul",
         "es": "Samhaksa-ro 53, Songpa-gu, Seúl"
        },
-       "",
+       {
+        "ko": "매일 10:00~22:00",
+        "en": "Daily 10:00–22:00",
+        "ja": "毎日 10:00〜22:00",
+        "zh": "每天 10:00~22:00",
+        "fr": "Tlj 10h00–22h00",
+        "de": "Tägl. 10:00–22:00",
+        "it": "Tutti i gg 10:00–22:00",
+        "es": "Diario 10:00–22:00"
+       },
        "02-412-8982",
        "http://place.map.kakao.com/1317879205",
        "",
@@ -9836,7 +9864,16 @@ var CONFIG =
         "it": "176 Baekjegobun-ro, Songpa-gu, Seoul",
         "es": "Baekjegobun-ro 176, Songpa-gu, Seúl"
        },
-       "",
+       {
+        "ko": "월~금 06:00~24:00 · 토 08:00~20:00 · 일 휴무",
+        "en": "Mon–Fri 06:00–24:00 · Sat 08:00–20:00 · Sun closed",
+        "ja": "月〜金 06:00〜24:00・土 08:00〜20:00・日 休業",
+        "zh": "周一~周五 06:00~24:00 · 周六 08:00~20:00 · 周日 休息",
+        "fr": "Lun–ven 06h00–24h00 · sam 08h00–20h00 · dim fermé",
+        "de": "Mo–Fr 06:00–24:00 · Sa 08:00–20:00 · So geschlossen",
+        "it": "Lun–ven 06:00–24:00 · sab 08:00–20:00 · dom chiuso",
+        "es": "Lun–vie 06:00–24:00 · sáb 08:00–20:00 · dom cerrado"
+       },
        "02-407-0456",
        "http://place.map.kakao.com/1429118800",
        "",
@@ -9863,7 +9900,16 @@ var CONFIG =
         "it": "85 Samjeon-ro, Songpa-gu, Seoul",
         "es": "Samjeon-ro 85, Songpa-gu, Seúl"
        },
-       "",
+       {
+        "ko": "월~금 06:00~24:00 · 토 08:00~20:00 · 일 10:00~18:00",
+        "en": "Mon–Fri 06:00–24:00 · Sat 08:00–20:00 · Sun 10:00–18:00",
+        "ja": "月〜金 06:00〜24:00・土 08:00〜20:00・日 10:00〜18:00",
+        "zh": "周一~周五 06:00~24:00 · 周六 08:00~20:00 · 周日 10:00~18:00",
+        "fr": "Lun–ven 06h00–24h00 · sam 08h00–20h00 · dim 10h00–18h00",
+        "de": "Mo–Fr 06:00–24:00 · Sa 08:00–20:00 · So 10:00–18:00",
+        "it": "Lun–ven 06:00–24:00 · sab 08:00–20:00 · dom 10:00–18:00",
+        "es": "Lun–vie 06:00–24:00 · sáb 08:00–20:00 · dom 10:00–18:00"
+       },
        "02-421-7977",
        "http://place.map.kakao.com/1129707645",
        "",
@@ -9910,14 +9956,14 @@ var CONFIG =
         "es": "Seokchonhosu-ro 61, Songpa-gu, Seúl"
        },
        {
-        "ko": "무인",
-        "en": "Self-service",
-        "ja": "無人",
-        "zh": "无人",
-        "fr": "Libre-service",
-        "de": "Selbstbedienung",
-        "it": "Self-service",
-        "es": "Autoservicio"
+        "ko": "24시간 무인",
+        "en": "24h self-service",
+        "ja": "24時間無人",
+        "zh": "24小时无人",
+        "fr": "24h/24 libre-service",
+        "de": "24 h Selbstbedienung",
+        "it": "24 ore self-service",
+        "es": "24 h autoservicio"
        },
        "",
        "http://place.map.kakao.com/521658045",

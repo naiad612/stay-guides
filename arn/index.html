@@ -318,6 +318,7 @@
   .row-name { font-size: 17px; font-weight: 700; line-height: 1.35; }
   .row-desc { margin: 2px 0 0; font-size: 16px; color: var(--muted); line-height: 1.45; }
   .row-side { flex-shrink: 0; font-size: 15px; color: var(--muted); white-space: nowrap; }
+  @media (max-width: 560px) { .row-top { flex-wrap: wrap; row-gap: 2px; } .row-side { white-space: normal; } }
 
   /* 전화 · 지도 버튼 */
   .row-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
@@ -7410,14 +7411,14 @@ var CONFIG =
         "es": "Lavandería automática"
        },
        {
-        "ko": "숙소 안에 게스트용 세탁기는 없습니다",
-        "en": "There is no guest washing machine in the house",
-        "ja": "宿にゲスト用の洗濯機はありません",
-        "zh": "屋内没有供住客使用的洗衣机",
-        "fr": "Il n'y a pas de machine à laver pour les voyageurs dans la maison",
-        "de": "Im Haus gibt es keine Waschmaschine für Gäste",
-        "it": "In casa non c'è una lavatrice per gli ospiti",
-        "es": "En la casa no hay lavadora para huéspedes"
+        "ko": "숙소 안에 게스트용 세탁기는 없습니다 · 월~금 09:30~20:00 · 토·일 10:00~18:00",
+        "en": "There is no guest washing machine in the house · Mon–Fri 09:30–20:00 · Sat–Sun 10:00–18:00",
+        "ja": "宿にゲスト用の洗濯機はありません・月〜金 09:30〜20:00・土日 10:00〜18:00",
+        "zh": "屋内没有供住客使用的洗衣机 · 周一~周五 09:30~20:00 · 周六日 10:00~18:00",
+        "fr": "Il n'y a pas de machine à laver pour les voyageurs dans la maison · Lun–ven 09h30–20h00 · sam–dim 10h00–18h00",
+        "de": "Im Haus gibt es keine Waschmaschine für Gäste · Mo–Fr 09:30–20:00 · Sa–So 10:00–18:00",
+        "it": "In casa non c'è una lavatrice per gli ospiti · Lun–ven 09:30–20:00 · sab–dom 10:00–18:00",
+        "es": "En la casa no hay lavadora para huéspedes · Lun–vie 09:30–20:00 · sáb–dom 10:00–18:00"
        },
        {
         "ko": "도보 2분",
@@ -7455,7 +7456,16 @@ var CONFIG =
         "it": "Stampa e fotocopie disponibili",
         "es": "Impresión y copias disponibles"
        },
-       "",
+       {
+        "ko": "24시간",
+        "en": "24 h",
+        "ja": "24時間",
+        "zh": "24小时",
+        "fr": "24h/24",
+        "de": "24 h",
+        "it": "24 ore",
+        "es": "24 h"
+       },
        "",
        "https://naver.me/FUiQlhlb",
        "https://maps.app.goo.gl/gqxP3f75aQhbTuSf8",
@@ -7482,7 +7492,16 @@ var CONFIG =
         "it": "Teheran-ro 340 (piano interrato), Gangnam-gu, Seoul",
         "es": "Teheran-ro 340 (sótano), Gangnam-gu, Seúl"
        },
-       "",
+       {
+        "ko": "월~금 07:30~22:30 · 토 10:00~18:00 · 일 휴무",
+        "en": "Mon–Fri 07:30–22:30 · Sat 10:00–18:00 · Sun closed",
+        "ja": "月〜金 07:30〜22:30・土 10:00〜18:00・日 休業",
+        "zh": "周一~周五 07:30~22:30 · 周六 10:00~18:00 · 周日 休息",
+        "fr": "Lun–ven 07h30–22h30 · sam 10h00–18h00 · dim fermé",
+        "de": "Mo–Fr 07:30–22:30 · Sa 10:00–18:00 · So geschlossen",
+        "it": "Lun–ven 07:30–22:30 · sab 10:00–18:00 · dom chiuso",
+        "es": "Lun–vie 07:30–22:30 · sáb 10:00–18:00 · dom cerrado"
+       },
        "02-556-3339",
        "http://place.map.kakao.com/1111484949",
        "https://maps.google.com/?cid=16926069800726274258",
@@ -7536,16 +7555,25 @@ var CONFIG =
         "es": "Olive Young Seolleung-ro"
        },
        {
-        "ko": "월~토 10:00~23:00 · 일 11:00~22:30 · 서울 강남구 테헤란로64길 20",
-        "en": "Mon–Sat 10:00–23:00 · Sun 11:00–22:30 · 20 Teheran-ro 64-gil, Gangnam-gu, Seoul",
-        "ja": "月〜土 10:00〜23:00・日 11:00〜22:30・ソウル市江南区テヘラン路64ギル20",
-        "zh": "周一~周六 10:00~23:00 · 周日 11:00~22:30 · 首尔江南区德黑兰路64街20",
-        "fr": "Lun–sam 10h00–23h00 · dim 11h00–22h30 · 20 Teheran-ro 64-gil, Gangnam-gu, Séoul",
-        "de": "Mo–Sa 10:00–23:00 · So 11:00–22:30 · Teheran-ro 64-gil 20, Gangnam-gu, Seoul",
-        "it": "Lun–sab 10:00–23:00 · dom 11:00–22:30 · 20 Teheran-ro 64-gil, Gangnam-gu, Seoul",
-        "es": "Lun–sáb 10:00–23:00 · dom 11:00–22:30 · Teheran-ro 64-gil 20, Gangnam-gu, Seúl"
+        "ko": "서울 강남구 테헤란로64길 20",
+        "en": "20 Teheran-ro 64-gil, Gangnam-gu, Seoul",
+        "ja": "ソウル市江南区テヘラン路64ギル20",
+        "zh": "首尔江南区德黑兰路64街20",
+        "fr": "20 Teheran-ro 64-gil, Gangnam-gu, Séoul",
+        "de": "Teheran-ro 64-gil 20, Gangnam-gu, Seoul",
+        "it": "20 Teheran-ro 64-gil, Gangnam-gu, Seoul",
+        "es": "Teheran-ro 64-gil 20, Gangnam-gu, Seúl"
        },
-       "",
+       {
+        "ko": "월~금 10:00~23:00 · 토 11:00~23:00 · 일 11:00~22:30",
+        "en": "Mon–Fri 10:00–23:00 · Sat 11:00–23:00 · Sun 11:00–22:30",
+        "ja": "月〜金 10:00〜23:00・土 11:00〜23:00・日 11:00〜22:30",
+        "zh": "周一~周五 10:00~23:00 · 周六 11:00~23:00 · 周日 11:00~22:30",
+        "fr": "Lun–ven 10h00–23h00 · sam 11h00–23h00 · dim 11h00–22h30",
+        "de": "Mo–Fr 10:00–23:00 · Sa 11:00–23:00 · So 11:00–22:30",
+        "it": "Lun–ven 10:00–23:00 · sab 11:00–23:00 · dom 11:00–22:30",
+        "es": "Lun–vie 10:00–23:00 · sáb 11:00–23:00 · dom 11:00–22:30"
+       },
        "1577-4887",
        "http://place.map.kakao.com/11910208",
        "https://maps.google.com/?cid=11809504487925326712",
@@ -7735,7 +7763,16 @@ var CONFIG =
         "it": "B2, Geumcheon Building, 15 Teheran-ro 52-gil, Gangnam-gu, Seoul",
         "es": "B2, Geumcheon Building, Teheran-ro 52-gil 15, Gangnam-gu, Seúl"
        },
-       "",
+       {
+        "ko": "평일 06:00~24:00 · 주말 10:00~20:00",
+        "en": "Mon–Fri 06:00–24:00 · Sat–Sun 10:00–20:00",
+        "ja": "平日 06:00〜24:00・週末 10:00〜20:00",
+        "zh": "平日 06:00~24:00 · 周末 10:00~20:00",
+        "fr": "Lun–ven 06h00–24h00 · week-end 10h00–20h00",
+        "de": "Mo–Fr 06:00–24:00 · Sa–So 10:00–20:00",
+        "it": "Lun–ven 06:00–24:00 · sab–dom 10:00–20:00",
+        "es": "Lun–vie 06:00–24:00 · sáb–dom 10:00–20:00"
+       },
        "02-538-7733",
        "https://map.naver.com/p/search/%ED%9C%98%ED%8A%B8%EB%8B%88%EC%8A%A4%EC%97%A0%20%EC%84%A0%EB%A6%89%EC%A0%90",
        "https://maps.google.com/?cid=2892630977825041825",
@@ -12567,7 +12604,16 @@ var CONFIG =
         "it": "Pronto soccorso, parcheggio con valet",
         "es": "Urgencias, aparcacoches"
        },
-       "",
+       {
+        "ko": "24시간 응급",
+        "en": "24h ER",
+        "ja": "24時間救急",
+        "zh": "24小时急诊",
+        "fr": "Urgences 24h",
+        "de": "24 h Notaufnahme",
+        "it": "Pronto soccorso 24h",
+        "es": "Urgencias 24 h"
+       },
        "1599-6114",
        "https://map.naver.com/p/search/%EA%B0%95%EB%82%A8%EC%84%B8%EB%B8%8C%EB%9E%80%EC%8A%A4%EB%B3%91%EC%9B%90",
        "https://maps.google.com/?cid=8283719760528288227",
@@ -12606,7 +12652,16 @@ var CONFIG =
         "it": "Pronto soccorso",
         "es": "Urgencias"
        },
-       "",
+       {
+        "ko": "24시간 응급",
+        "en": "24h ER",
+        "ja": "24時間救急",
+        "zh": "24小时急诊",
+        "fr": "Urgences 24h",
+        "de": "24 h Notaufnahme",
+        "it": "Pronto soccorso 24h",
+        "es": "Urgencias 24 h"
+       },
        "1599-3114",
        "https://map.naver.com/p/search/%EC%82%BC%EC%84%B1%EC%84%9C%EC%9A%B8%EB%B3%91%EC%9B%90",
        "https://maps.google.com/?cid=18318376602745240849",
