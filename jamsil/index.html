@@ -11818,14 +11818,14 @@ var CONFIG =
      "es": "Check-in anticipado"
     },
     "desc": {
-     "ko": "시간당 ₩20,000 · 사전 확인 후 가능 시",
-     "en": "₩20,000 per hour · if available, after prior confirmation",
-     "ja": "1時間 ₩20,000・事前確認のうえ可能な場合",
-     "zh": "每小时 ₩20,000 · 事先确认后视情况可安排",
-     "fr": "₩20,000 par heure · si possible, après confirmation préalable",
-     "de": "₩20,000 pro Stunde · falls verfügbar, nach vorheriger Bestätigung",
-     "it": "₩20,000 all'ora · se disponibile, previa conferma",
-     "es": "₩20,000 por hora · si es posible, previa confirmación"
+     "ko": "사전 확인 후 가능 시",
+     "en": "If available, after prior confirmation",
+     "ja": "事前確認のうえ可能な場合",
+     "zh": "事先确认后视情况可安排",
+     "fr": "Si possible, après confirmation préalable",
+     "de": "Falls verfügbar, nach vorheriger Bestätigung",
+     "it": "Se disponibile, previa conferma",
+     "es": "Si es posible, previa confirmación"
     },
     "options": [
      {
@@ -11887,14 +11887,14 @@ var CONFIG =
      "es": "Check-out tardío"
     },
     "desc": {
-     "ko": "시간당 ₩20,000 · 사전 확인 후 가능 시",
-     "en": "₩20,000 per hour · if available, after prior confirmation",
-     "ja": "1時間 ₩20,000・事前確認のうえ可能な場合",
-     "zh": "每小时 ₩20,000 · 事先确认后视情况可安排",
-     "fr": "₩20,000 par heure · si possible, après confirmation préalable",
-     "de": "₩20,000 pro Stunde · falls verfügbar, nach vorheriger Bestätigung",
-     "it": "₩20,000 all'ora · se disponibile, previa conferma",
-     "es": "₩20,000 por hora · si es posible, previa confirmación"
+     "ko": "사전 확인 후 가능 시",
+     "en": "If available, after prior confirmation",
+     "ja": "事前確認のうえ可能な場合",
+     "zh": "事先确认后视情况可安排",
+     "fr": "Si possible, après confirmation préalable",
+     "de": "Falls verfügbar, nach vorheriger Bestätigung",
+     "it": "Se disponibile, previa conferma",
+     "es": "Si es posible, previa confirmación"
     },
     "options": [
      {
@@ -12913,7 +12913,7 @@ var CONFIG =
     var closeEl = document.getElementById("xsheet-close");
     var listEl = document.getElementById("xsheet-opts");
     titleEl.innerHTML = ""; titleEl.appendChild(T(it.title));
-    subEl.innerHTML = ""; subEl.appendChild(T(X.sheetSub));
+    subEl.innerHTML = ""; subEl.appendChild(T(it.sheetSub || X.sheetSub));
     hintEl.innerHTML = ""; hintEl.appendChild(T(X.sheetHint));
     if (closeEl) { closeEl.setAttribute("aria-label", pick(X.close)); }
     listEl.innerHTML = "";
