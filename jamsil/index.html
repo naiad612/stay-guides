@@ -235,6 +235,15 @@
   .points li::before { content: ""; position: absolute; left: 4px; top: 18px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
   .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .btn-row .btn { margin-top: 0; }
+  /* 앱 스토어 연결 버튼 */
+  .store-row { margin-top: 12px; }
+  .store-btn { flex-direction: column; gap: 1px; min-height: 56px; padding: 8px 10px; line-height: 1.25; }
+  .store-os { font-size: 13px; font-weight: 600; opacity: 0.8; }
+  .store-name { font-size: 17px; font-weight: 800; }
+  /* 설명 여백을 주는 사진 (capPad) */
+  .photo.cap-pad { display: flex; flex-direction: column; }
+  .photo.cap-pad img { height: auto; }
+  .photo.cap-pad .photo-cap { margin-top: 0; padding: 8px 12px 10px; }
 
   /* 맛집 카드 */
   .spot { padding: 0 0 18px; border-radius: 14px; border: 1px solid var(--line); background: #FFFFFF; box-shadow: var(--shadow); overflow: hidden; }
@@ -3915,6 +3924,26 @@ var CONFIG =
      }
     },
     {
+     "type": "photos",
+     "items": [
+      [
+       "images/locker-tlocker.jpg",
+       {
+        "ko": "서울 지하철 또타라커(T-Locker) 물품보관함 예시 이미지 · 삼전역 현장 사진은 아닙니다",
+        "en": "Example of Seoul Metro T-Locker lockers · not a photo of Samjeon Station",
+        "ja": "ソウル地下鉄 또타라커（T-Locker）ロッカーの例・三田駅の現地写真ではありません",
+        "zh": "首尔地铁 또타라커（T-Locker）储物柜示例 · 并非三田站现场照片",
+        "fr": "Exemple de casiers T-Locker (또타라커) du métro de Séoul · ce n'est pas une photo de la station Samjeon",
+        "de": "Beispiel für T-Locker-Schließfächer (또타라커) der Seouler U-Bahn · kein Foto der Station Samjeon",
+        "it": "Esempio di armadietti T-Locker (또타라커) della metropolitana di Seul · non è una foto della stazione Samjeon",
+        "es": "Ejemplo de taquillas T-Locker (또타라커) del metro de Seúl · no es una foto de la estación Samjeon"
+       }
+      ]
+     ],
+     "cap": true,
+     "capPad": true
+    },
+    {
      "type": "facts",
      "items": [
       [
@@ -3961,80 +3990,89 @@ var CONFIG =
         "es": "Horario"
        },
        {
-        "ko": "평일·토 05:00~01:00",
-        "en": "Mon–Sat 05:00–01:00",
-        "ja": "平日・土 05:00〜01:00",
-        "zh": "平日·周六 05:00~01:00",
-        "fr": "Lun–sam 05h00–01h00",
-        "de": "Mo–Sa 05:00–01:00",
-        "it": "Lun–sab 05:00–01:00",
-        "es": "Lun–sáb 05:00–01:00"
+        "ko": "매일 05:00~24:00",
+        "en": "Daily 05:00–24:00",
+        "ja": "毎日 05:00〜24:00",
+        "zh": "每日 05:00~24:00",
+        "fr": "Tous les jours 05h00–00h00",
+        "de": "Täglich 05:00–24:00",
+        "it": "Tutti i giorni 05:00–24:00",
+        "es": "Todos los días 05:00–24:00"
        },
        {
-        "ko": "공휴일 05:00~00:00",
-        "en": "Public holidays 05:00–00:00",
-        "ja": "祝日 05:00〜00:00",
-        "zh": "公休日 05:00~00:00",
-        "fr": "Jours fériés 05h00–00h00",
-        "de": "Feiertage 05:00–00:00",
-        "it": "Giorni festivi 05:00–00:00",
-        "es": "Festivos 05:00–00:00"
+        "ko": "역 사정에 따라 달라질 수 있음 · 시간 외에는 보관·찾기 불가",
+        "en": "May vary by station · no drop-off or pickup outside these hours",
+        "ja": "駅により異なる場合あり・時間外は預け入れ・受け取り不可",
+        "zh": "可能因车站而异 · 运营时间外无法寄存或取件",
+        "fr": "Peut varier selon la station · ni dépôt ni retrait en dehors de ces horaires",
+        "de": "Je nach Station unterschiedlich · außerhalb kein Einlegen oder Abholen",
+        "it": "Può variare per stazione · fuori orario nessun deposito o ritiro",
+        "es": "Puede variar según la estación · fuera de horario no se puede dejar ni recoger"
        }
       ],
       [
        {
-        "ko": "기본 요금 (4시간)",
-        "en": "Base rate (4 hrs)",
-        "ja": "基本料金（4時間）",
-        "zh": "基础费用（4小时）",
-        "fr": "Tarif de base (4 h)",
-        "de": "Preis (4 Std.)",
-        "it": "Tariffa base (4 ore)",
-        "es": "Tarifa base (4 h)"
+        "ko": "기본 요금 (3시간)",
+        "en": "Base rate (3 hrs)",
+        "ja": "基本料金（3時間）",
+        "zh": "基础费用（3小时）",
+        "fr": "Tarif de base (3 h)",
+        "de": "Preis (3 Std.)",
+        "it": "Tariffa base (3 ore)",
+        "es": "Tarifa base (3 h)"
        },
        {
-        "ko": "주중 소형 2,200 · 중형 3,300 · 대형 4,400원",
-        "en": "Weekdays: Small ₩2,200 · Medium ₩3,300 · Large ₩4,400",
-        "ja": "平日 小型 2,200・中型 3,300・大型 4,400ウォン",
-        "zh": "平日 小型 2,200 · 中型 3,300 · 大型 4,400韩元",
-        "fr": "En semaine : petit 2 200 · moyen 3 300 · grand 4 400 ₩",
-        "de": "Werktags: klein 2.200 · mittel 3.300 · groß 4.400 ₩",
-        "it": "Feriale: piccolo 2.200 · medio 3.300 · grande 4.400 ₩",
-        "es": "Entre semana: pequeño 2.200 · mediano 3.300 · grande 4.400 ₩"
+        "ko": "주중 소형 2,000 · 중형 3,000 · 대형 4,000원",
+        "en": "Weekdays: Small ₩2,000 · Medium ₩3,000 · Large ₩4,000",
+        "ja": "平日 小型 2,000・中型 3,000・大型 4,000ウォン",
+        "zh": "平日 小型 2,000 · 中型 3,000 · 大型 4,000韩元",
+        "fr": "En semaine : petit 2 000 · moyen 3 000 · grand 4 000 ₩",
+        "de": "Werktags: klein 2.000 · mittel 3.000 · groß 4.000 ₩",
+        "it": "Feriale: piccolo 2.000 · medio 3.000 · grande 4.000 ₩",
+        "es": "Entre semana: pequeño 2.000 · mediano 3.000 · grande 4.000 ₩"
        },
        {
-        "ko": "주말 소형 3,100 · 중형 4,600 · 대형 6,100원",
-        "en": "Weekends: Small ₩3,100 · Medium ₩4,600 · Large ₩6,100",
-        "ja": "週末 小型 3,100・中型 4,600・大型 6,100ウォン",
-        "zh": "周末 小型 3,100 · 中型 4,600 · 大型 6,100韩元",
-        "fr": "Week-end : petit 3 100 · moyen 4 600 · grand 6 100 ₩",
-        "de": "Wochenende: klein 3.100 · mittel 4.600 · groß 6.100 ₩",
-        "it": "Weekend: piccolo 3.100 · medio 4.600 · grande 6.100 ₩",
-        "es": "Fin de semana: pequeño 3.100 · mediano 4.600 · grande 6.100 ₩"
+        "ko": "주말·공휴일 소형 2,800 · 중형 4,100 · 대형 5,500원",
+        "en": "Weekends & holidays: Small ₩2,800 · Medium ₩4,100 · Large ₩5,500",
+        "ja": "週末・祝日 小型 2,800・中型 4,100・大型 5,500ウォン",
+        "zh": "周末·公休日 小型 2,800 · 中型 4,100 · 大型 5,500韩元",
+        "fr": "Week-end et jours fériés : petit 2 800 · moyen 4 100 · grand 5 500 ₩",
+        "de": "Wochenende & Feiertage: klein 2.800 · mittel 4.100 · groß 5.500 ₩",
+        "it": "Weekend e festivi: piccolo 2.800 · medio 4.100 · grande 5.500 ₩",
+        "es": "Fin de semana y festivos: pequeño 2.800 · mediano 4.100 · grande 5.500 ₩"
        }
       ],
       [
        {
         "ko": "추가 요금",
-        "en": "Each extra hour",
+        "en": "Extra time",
         "ja": "追加料金",
         "zh": "追加费用",
-        "fr": "Heure en plus",
-        "de": "Je weitere Stunde",
-        "it": "Ogni ora in più",
-        "es": "Cada hora extra"
+        "fr": "Temps en plus",
+        "de": "Zusatzzeit",
+        "it": "Tempo extra",
+        "es": "Tiempo extra"
        },
        {
-        "ko": "1시간당 소형 500 · 중형 800 · 대형 1,000원",
-        "en": "Small ₩500 · Medium ₩800 · Large ₩1,000",
-        "ja": "1時間ごと 小型 500・中型 800・大型 1,000ウォン",
-        "zh": "每小时 小型 500 · 中型 800 · 大型 1,000韩元",
-        "fr": "petit 500 · moyen 800 · grand 1 000 ₩",
-        "de": "klein 500 · mittel 800 · groß 1.000 ₩",
-        "it": "piccolo 500 · medio 800 · grande 1.000 ₩",
-        "es": "pequeño 500 · mediano 800 · grande 1.000 ₩"
+        "ko": "10분당 소형 150 · 중형 250 · 대형 350원",
+        "en": "Per 10 min: Small ₩150 · Medium ₩250 · Large ₩350",
+        "ja": "10分ごと 小型 150・中型 250・大型 350ウォン",
+        "zh": "每10分钟 小型 150 · 中型 250 · 大型 350韩元",
+        "fr": "par 10 min : petit 150 · moyen 250 · grand 350 ₩",
+        "de": "pro 10 Min.: klein 150 · mittel 250 · groß 350 ₩",
+        "it": "ogni 10 min: piccolo 150 · medio 250 · grande 350 ₩",
+        "es": "cada 10 min: pequeño 150 · mediano 250 · grande 350 ₩"
        },
-       ""
+       {
+        "ko": "3시간 초과분은 찾을 때 결제",
+        "en": "Paid when you collect",
+        "ja": "3時間を超えた分は受け取り時に支払い",
+        "zh": "超过3小时的部分取件时支付",
+        "fr": "Payé au moment du retrait",
+        "de": "Wird bei der Abholung bezahlt",
+        "it": "Si paga al ritiro",
+        "es": "Se paga al recoger"
+       }
       ],
       [
        {
@@ -4067,6 +4105,225 @@ var CONFIG =
         "it": "Piccolo 50×60×30 cm · medio 50×60×45 cm · grande 50×60×90 cm",
         "es": "Pequeña 50×60×30 cm · mediana 50×60×45 cm · grande 50×60×90 cm"
        }
+      ],
+      [
+       {
+        "ko": "큰 캐리어",
+        "en": "Big suitcase",
+        "ja": "大きなスーツケース",
+        "zh": "大行李箱",
+        "fr": "Grande valise",
+        "de": "Großer Koffer",
+        "it": "Valigia grande",
+        "es": "Maleta grande"
+       },
+       {
+        "ko": "28인치 캐리어는 대형 칸",
+        "en": "A 28-inch suitcase needs the large locker",
+        "ja": "28インチのスーツケースは大型枠へ",
+        "zh": "28英寸行李箱需用大型柜",
+        "fr": "Une valise de 28 pouces va dans le grand casier",
+        "de": "Ein 28-Zoll-Koffer braucht das große Fach",
+        "it": "Una valigia da 28 pollici richiede l'armadietto grande",
+        "es": "Una maleta de 28 pulgadas necesita la taquilla grande"
+       },
+       {
+        "ko": "대형은 1칸뿐이라 먼저 차 있을 수 있음",
+        "en": "Only one large locker, so it may already be taken",
+        "ja": "大型は1枠だけなので、先に埋まっていることがあります",
+        "zh": "大型柜只有1个，可能已被占用",
+        "fr": "Il n'y a qu'un seul grand casier : il peut déjà être occupé",
+        "de": "Es gibt nur ein großes Fach – es kann schon belegt sein",
+        "it": "C'è un solo armadietto grande: potrebbe essere già occupato",
+        "es": "Solo hay una taquilla grande, así que puede estar ocupada"
+       }
+      ]
+     ]
+    },
+    {
+     "type": "heading",
+     "text": {
+      "ko": "이용 · 예약 방법",
+      "en": "How to use & reserve",
+      "ja": "使い方・予約方法",
+      "zh": "使用方法·预约",
+      "fr": "Utilisation et réservation",
+      "de": "Nutzung & Reservierung",
+      "it": "Come usare e prenotare",
+      "es": "Cómo usar y reservar"
+     },
+     "sub": {
+      "ko": "현장 QR 스캔 또는 또타라커 앱",
+      "en": "Scan the QR on site, or use the T-Locker app",
+      "ja": "現地のQRをスキャン、または또타라커アプリ",
+      "zh": "现场扫码，或使用또타라커应用",
+      "fr": "Scannez le QR sur place ou utilisez l'app T-Locker",
+      "de": "QR vor Ort scannen oder die T-Locker-App nutzen",
+      "it": "Scansiona il QR sul posto o usa l'app T-Locker",
+      "es": "Escanea el QR en el sitio o usa la app T-Locker"
+     }
+    },
+    {
+     "type": "steps",
+     "items": [
+      [
+       {
+        "ko": "현장에서 바로 이용",
+        "en": "Use it on the spot",
+        "ja": "現地ですぐ使う",
+        "zh": "现场直接使用",
+        "fr": "Utiliser sur place",
+        "de": "Direkt vor Ort nutzen",
+        "it": "Usa direttamente sul posto",
+        "es": "Úsalo en el sitio"
+       },
+       {
+        "ko": "보관함에 붙은 QR코드를 스캔 → 빈 칸 선택 → 결제 후 바로 보관합니다. 앱 설치 없이 휴대폰 웹 화면으로도 이용할 수 있습니다.",
+        "en": "Scan the QR code on the locker → choose an empty locker → pay and store right away. No app needed — it also works in your phone's browser.",
+        "ja": "ロッカーのQRコードをスキャン → 空き枠を選ぶ → 支払ってそのまま預けます。アプリのインストールなしで、スマホのブラウザからも使えます。",
+        "zh": "扫描储物柜上的二维码 → 选择空格 → 支付后即可存放。无需安装应用，用手机网页也能使用。",
+        "fr": "Scannez le QR code sur le casier → choisissez un casier libre → payez et déposez aussitôt. Sans installer d'application, directement dans le navigateur du téléphone.",
+        "de": "QR-Code am Schließfach scannen → freies Fach wählen → bezahlen und sofort einlegen. Ohne App – funktioniert auch im Browser des Handys.",
+        "it": "Scansiona il QR code sull'armadietto → scegli un vano libero → paga e deposita subito. Senza installare l'app, anche dal browser del telefono.",
+        "es": "Escanea el código QR del casillero → elige una taquilla libre → paga y guarda al instante. Sin instalar app, también desde el navegador del móvil."
+       }
+      ],
+      [
+       {
+        "ko": "미리 예약",
+        "en": "Reserve ahead",
+        "ja": "事前予約",
+        "zh": "提前预约",
+        "fr": "Réserver à l'avance",
+        "de": "Vorab reservieren",
+        "it": "Prenota in anticipo",
+        "es": "Reserva con antelación"
+       },
+       {
+        "ko": "‘또타라커(T-Locker)’ 앱에서 도착 최대 2시간 전부터 빈 칸을 예약할 수 있습니다. 결제 후 2시간 안에 넣지 않으면 자동으로 취소되고 환불되지 않습니다.",
+        "en": "In the T-Locker (또타라커) app you can reserve a locker up to 2 hours before you arrive. If you don't put your bag in within 2 hours of paying, the booking is cancelled automatically with no refund.",
+        "ja": "「또타라커（T-Locker）」アプリで、到着の最大2時間前から空き枠を予約できます。支払い後2時間以内に預けないと自動キャンセルされ、返金はありません。",
+        "zh": "在「또타라커（T-Locker）」应用中，可于到达前最多2小时预约空格。支付后2小时内未存入将自动取消，且不予退款。",
+        "fr": "Dans l'application T-Locker (또타라커), réservez un casier jusqu'à 2 heures avant votre arrivée. Sans dépôt dans les 2 heures suivant le paiement, la réservation est annulée automatiquement, sans remboursement.",
+        "de": "In der T-Locker-App (또타라커) können Sie ein Fach bis zu 2 Stunden vor der Ankunft reservieren. Legen Sie nicht innerhalb von 2 Stunden nach der Zahlung ein, wird die Reservierung automatisch storniert – ohne Erstattung.",
+        "it": "Nell'app T-Locker (또타라커) puoi prenotare un vano fino a 2 ore prima dell'arrivo. Se non depositi entro 2 ore dal pagamento, la prenotazione viene annullata automaticamente senza rimborso.",
+        "es": "En la app T-Locker (또타라커) puedes reservar una taquilla hasta 2 horas antes de llegar. Si no guardas tu equipaje en las 2 horas siguientes al pago, la reserva se cancela automáticamente sin reembolso."
+       }
+      ],
+      [
+       {
+        "ko": "찾을 때",
+        "en": "When you collect",
+        "ja": "受け取るとき",
+        "zh": "取件时",
+        "fr": "Au moment du retrait",
+        "de": "Bei der Abholung",
+        "it": "Al ritiro",
+        "es": "Al recoger"
+       },
+       {
+        "ko": "QR 웹 화면이나 앱에서 ‘물품찾기’를 누르고, 추가 요금이 있으면 결제한 뒤 일회용 비밀번호를 입력해 엽니다.",
+        "en": "Tap ‘Find my locker’ on the QR web page or in the app, pay any extra time, then enter the one-time password to open the locker.",
+        "ja": "QRウェブ画面かアプリで「受け取り」を押し、追加料金があれば支払ってから、ワンタイムの暗証番号を入力して開けます。",
+        "zh": "在二维码网页或应用中点击「取件」，如有追加费用先支付，再输入一次性密码打开柜门。",
+        "fr": "Sur la page web du QR ou dans l'app, touchez « Récupérer », payez le temps supplémentaire s'il y en a, puis saisissez le code à usage unique pour ouvrir.",
+        "de": "Tippen Sie in der QR-Webseite oder in der App auf „Abholen“, zahlen Sie gegebenenfalls die Zusatzzeit und geben Sie dann das Einmal-Passwort ein, um das Fach zu öffnen.",
+        "it": "Dal browser del QR o dall'app tocca « Ritira », paga l'eventuale tempo extra e inserisci la password monouso per aprire.",
+        "es": "En la página web del QR o en la app, toca «Recoger», paga el tiempo extra si lo hay e introduce la contraseña de un solo uso para abrir."
+       }
+      ],
+      [
+       {
+        "ko": "보관함이 모두 찼을 때",
+        "en": "If all lockers are full",
+        "ja": "すべて埋まっているとき",
+        "zh": "如果已满",
+        "fr": "Si tous les casiers sont pris",
+        "de": "Wenn alle Fächer belegt sind",
+        "it": "Se sono tutti occupati",
+        "es": "Si están todos ocupados"
+       },
+       {
+        "ko": "가까운 잠실새내역 보관함(대형 4칸)을 이용하세요. 또타라커 앱에서 역별 빈 칸을 실시간으로 확인할 수 있습니다.",
+        "en": "Use the nearby Jamsilsaenae Station lockers (4 large lockers). The T-Locker app shows free lockers at each station in real time.",
+        "ja": "近くの蚕室新内駅のロッカー（大型4枠）をご利用ください。또타라커アプリで駅ごとの空き枠をリアルタイムで確認できます。",
+        "zh": "请使用附近的蚕室新内站（잠실새내역）储物柜（大型4个）。在또타라커应用中可实时查看各车站的空位。",
+        "fr": "Utilisez les casiers de la station Jamsilsaenae, toute proche (4 grands casiers). L'application T-Locker indique en temps réel les casiers libres par station.",
+        "de": "Nutzen Sie die Schließfächer der nahen Station Jamsilsaenae (4 große Fächer). Die T-Locker-App zeigt freie Fächer je Station in Echtzeit.",
+        "it": "Usa gli armadietti della vicina stazione Jamsilsaenae (4 armadietti grandi). L'app T-Locker mostra in tempo reale i vani liberi per stazione.",
+        "es": "Usa las taquillas de la cercana estación Jamsilsaenae (4 taquillas grandes). La app T-Locker muestra en tiempo real las taquillas libres por estación."
+       }
+      ]
+     ]
+    },
+    {
+     "type": "storelinks",
+     "title": {
+      "ko": "또타라커(T-Locker) 앱 받기",
+      "en": "Get the T-Locker app",
+      "ja": "또타라커（T-Locker）アプリを入手",
+      "zh": "下载또타라커（T-Locker）应用",
+      "fr": "Télécharger l'app T-Locker",
+      "de": "T-Locker-App holen",
+      "it": "Scarica l'app T-Locker",
+      "es": "Descarga la app T-Locker"
+     },
+     "text": {
+      "ko": "앱에서 미리 예약하고, 역별 빈 칸을 실시간으로 확인할 수 있습니다.",
+      "en": "Reserve ahead and see free lockers at each station in real time.",
+      "ja": "アプリで事前予約し、駅ごとの空き枠をリアルタイムで確認できます。",
+      "zh": "可在应用中提前预约，并实时查看各车站的空位。",
+      "fr": "Réservez à l'avance et voyez en temps réel les casiers libres par station.",
+      "de": "Reservieren Sie vorab und sehen Sie freie Fächer je Station in Echtzeit.",
+      "it": "Prenota in anticipo e vedi in tempo reale i vani liberi per stazione.",
+      "es": "Reserva con antelación y consulta en tiempo real las taquillas libres por estación."
+     },
+     "items": [
+      [
+       {
+        "ko": "App Store",
+        "en": "App Store",
+        "ja": "App Store",
+        "zh": "App Store",
+        "fr": "App Store",
+        "de": "App Store",
+        "it": "App Store",
+        "es": "App Store"
+       },
+       "https://apps.apple.com/kr/app/%EB%98%90%ED%83%80%EB%9D%BC%EC%BB%A4/id6848527497",
+       {
+        "ko": "iPhone",
+        "en": "iPhone",
+        "ja": "iPhone",
+        "zh": "iPhone",
+        "fr": "iPhone",
+        "de": "iPhone",
+        "it": "iPhone",
+        "es": "iPhone"
+       }
+      ],
+      [
+       {
+        "ko": "Google Play",
+        "en": "Google Play",
+        "ja": "Google Play",
+        "zh": "Google Play",
+        "fr": "Google Play",
+        "de": "Google Play",
+        "it": "Google Play",
+        "es": "Google Play"
+       },
+       "https://play.google.com/store/apps/details?id=kr.co.smrte.tlocker",
+       {
+        "ko": "Android",
+        "en": "Android",
+        "ja": "Android",
+        "zh": "Android",
+        "fr": "Android",
+        "de": "Android",
+        "it": "Android",
+        "es": "Android"
+       }
       ]
      ]
     },
@@ -4083,14 +4340,14 @@ var CONFIG =
       "es": "Pago y notas"
      },
      "text": {
-      "ko": "또타라커 앱에서 결제하며 해외카드(VISA·Master·AMEX·JCB·UnionPay)와 WeChat Pay를 쓸 수 있습니다. 기본 요금은 4시간이며 2시간 요금은 없습니다. 요금·운영시간은 현장에서 달라질 수 있습니다.",
-      "en": "Pay in the T-Locker (또타라커) app with a foreign card (VISA · Master · AMEX · JCB · UnionPay) or WeChat Pay. The base rate is for 4 hours; there is no 2-hour rate. Rates and hours may change on site.",
-      "ja": "또타라커（T-Locker）アプリで海外カード（VISA・Master・AMEX・JCB・UnionPay）とWeChat Payが使えます。基本料金は4時間で、2時間料金はありません。料金・営業時間は現地で変更になる場合があります。",
-      "zh": "可在또타라커（T-Locker）应用中使用海外卡（VISA·Master·AMEX·JCB·UnionPay）和WeChat Pay支付。基础费用为4小时，没有2小时费用。费用·运营时间可能因现场情况变动。",
-      "fr": "Réglez dans l'application T-Locker (또타라커) par carte étrangère (VISA · Master · AMEX · JCB · UnionPay) ou WeChat Pay. Le tarif de base couvre 4 heures ; il n'y a pas de tarif 2 heures. Tarifs et horaires peuvent varier sur place.",
-      "de": "Zahlung in der T-Locker-App (또타라커) per ausländischer Karte (VISA · Master · AMEX · JCB · UnionPay) oder WeChat Pay. Der Grundpreis gilt für 4 Stunden; einen 2-Stunden-Preis gibt es nicht. Preise und Zeiten können vor Ort abweichen.",
-      "it": "Si paga nell'app T-Locker (또타라커) con carta estera (VISA · Master · AMEX · JCB · UnionPay) o WeChat Pay. La tariffa base vale 4 ore; non esiste una tariffa per 2 ore. Tariffe e orari possono variare sul posto.",
-      "es": "Se paga en la app T-Locker (또타라커) con tarjeta extranjera (VISA · Master · AMEX · JCB · UnionPay) o WeChat Pay. La tarifa base cubre 4 horas; no hay tarifa de 2 horas. Las tarifas y el horario pueden variar en el sitio."
+      "ko": "또타라커 앱이나 QR 웹 화면에서 해외카드(VISA·Master·AMEX·JCB·UnionPay)와 WeChat Pay·Alipay 등으로 결제할 수 있습니다. 기본 요금은 3시간이며, 넘긴 시간은 10분 단위로 찾을 때 추가 결제합니다. 최대 5일까지 보관할 수 있고, 요금·운영시간은 현장에서 달라질 수 있습니다.",
+      "en": "Pay in the T-Locker app or on the QR web page with a foreign card (VISA · Master · AMEX · JCB · UnionPay) or WeChat Pay, Alipay and more. The base rate covers 3 hours; extra time is charged per 10 minutes when you collect. You can store for up to 5 days. Rates and hours may change on site.",
+      "ja": "또타라커アプリまたはQRウェブ画面で、海外カード（VISA・Master・AMEX・JCB・UnionPay）やWeChat Pay・Alipayなどが使えます。基本料金は3時間で、超えた時間は10分単位で受け取り時に追加支払いします。最長5日まで預けられ、料金・営業時間は現地で変更になる場合があります。",
+      "zh": "可在또타라커应用或二维码网页中使用海外卡（VISA·Master·AMEX·JCB·UnionPay）以及WeChat Pay·Alipay等支付。基础费用为3小时，超出部分按10分钟为单位在取件时加收。最长可存放5天，费用和运营时间可能因现场情况变动。",
+      "fr": "Réglez dans l'application T-Locker ou sur la page web du QR par carte étrangère (VISA · Master · AMEX · JCB · UnionPay) ou WeChat Pay, Alipay, etc. Le tarif de base couvre 3 heures ; le temps supplémentaire est facturé par 10 minutes au moment du retrait. Vous pouvez déposer jusqu'à 5 jours. Tarifs et horaires peuvent varier sur place.",
+      "de": "Zahlung in der T-Locker-App oder auf der QR-Webseite per ausländischer Karte (VISA · Master · AMEX · JCB · UnionPay) oder WeChat Pay, Alipay u. a. Der Grundpreis gilt für 3 Stunden; Zusatzzeit wird bei der Abholung in 10-Minuten-Schritten berechnet. Die Aufbewahrung ist bis zu 5 Tage möglich. Preise und Zeiten können vor Ort abweichen.",
+      "it": "Si paga nell'app T-Locker o nella pagina web del QR con carta estera (VISA · Master · AMEX · JCB · UnionPay) o WeChat Pay, Alipay e altri. La tariffa base vale 3 ore; il tempo extra si paga a scatti di 10 minuti al ritiro. Puoi lasciare i bagagli fino a 5 giorni. Tariffe e orari possono variare sul posto.",
+      "es": "Se paga en la app T-Locker o en la página web del QR con tarjeta extranjera (VISA · Master · AMEX · JCB · UnionPay) o WeChat Pay, Alipay y más. La tarifa base cubre 3 horas; el tiempo extra se cobra por tramos de 10 minutos al recoger. Puedes guardar el equipaje hasta 5 días. Las tarifas y el horario pueden variar en el sitio."
      }
     },
     {
@@ -8660,14 +8917,14 @@ var CONFIG =
         "es": "¿Dónde puedo dejar el equipaje?"
        },
        {
-        "ko": "삼전역 역사 안(1·4번 출구 주변) 물품보관함을 이용해 주세요. 운영시간은 평일·토 05:00~01:00, 공휴일 05:00~00:00입니다. 기본 4시간 요금은 주중 소형 2,200원·중형 3,300원·대형 4,400원, 주말 소형 3,100원·중형 4,600원·대형 6,100원이고 추가 1시간당 소형 500원·중형 800원·대형 1,000원입니다. 총 9칸(소형 6·중형 2·대형 1)이며 또타라커 앱에서 해외카드(VISA·Master·AMEX·JCB·UnionPay)·WeChat Pay로 결제합니다. 요금·운영시간은 현장에서 달라질 수 있습니다. 인천공항으로 짐을 보내는 TripEasy 배송 서비스도 있습니다.",
-        "en": "Use the lockers inside Samjeon Station (near exits 1 and 4). Open Mon–Sat 05:00–01:00, public holidays 05:00–00:00. The base rate covers 4 hours: weekdays ₩2,200 small · ₩3,300 medium · ₩4,400 large; weekends ₩3,100 small · ₩4,600 medium · ₩6,100 large. Each extra hour: ₩500 small · ₩800 medium · ₩1,000 large. There are 9 lockers (6 small · 2 medium · 1 large), paid in the T-Locker (또타라커) app with a foreign card (VISA · Master · AMEX · JCB · UnionPay) or WeChat Pay. Rates and hours may change on site. TripEasy also delivers bags to the airport.",
-        "ja": "三田駅構内（1・4番出口付近）のロッカーをご利用ください。営業時間は平日・土 05:00〜01:00、祝日 05:00〜00:00です。基本4時間料金は平日 小型2,200・中型3,300・大型4,400ウォン、週末 小型3,100・中型4,600・大型6,100ウォン、追加1時間ごとに小型500・中型800・大型1,000ウォンです。全9枠（小型6・中型2・大型1）で、또타라커（T-Locker）アプリで海外カード（VISA・Master・AMEX・JCB・UnionPay）・WeChat Payが使えます。料金・営業時間は現地で変更になる場合があります。仁川空港へ荷物を送るTripEasyもあります。",
-        "zh": "请使用三田站站内（1·4号出口附近）的储物柜。运营时间为平日·周六 05:00~01:00，公休日 05:00~00:00。基础4小时费用平日为小型2,200·中型3,300·大型4,400韩元，周末为小型3,100·中型4,600·大型6,100韩元，每追加1小时为小型500·中型800·大型1,000韩元。共9格（小型6·中型2·大型1），可在또타라커（T-Locker）应用中使用海外卡（VISA·Master·AMEX·JCB·UnionPay）·WeChat Pay支付。费用·运营时间可能因现场情况变动。也有把行李寄到仁川机场的TripEasy服务。",
-        "fr": "Utilisez les casiers à l'intérieur de la station Samjeon (près des sorties 1 et 4). Ouvert du lun. au sam. 05h00–01h00, jours fériés 05h00–00h00. Le tarif de base couvre 4 heures : en semaine 2 200 ₩ petit · 3 300 ₩ moyen · 4 400 ₩ grand ; le week-end 3 100 ₩ petit · 4 600 ₩ moyen · 6 100 ₩ grand. Par heure supplémentaire : 500 ₩ petit · 800 ₩ moyen · 1 000 ₩ grand. 9 casiers au total (6 petits · 2 moyens · 1 grand), réglés dans l'application T-Locker (또타라커) par carte étrangère (VISA · Master · AMEX · JCB · UnionPay) ou WeChat Pay. Tarifs et horaires peuvent varier sur place. TripEasy livre aussi les bagages à l'aéroport.",
-        "de": "Nutzen Sie die Schließfächer in der Station Samjeon (bei Ausgang 1 und 4). Geöffnet Mo–Sa 05:00–01:00, an Feiertagen 05:00–00:00. Der Grundpreis gilt für 4 Stunden: werktags 2.200 ₩ klein · 3.300 ₩ mittel · 4.400 ₩ groß; am Wochenende 3.100 ₩ klein · 4.600 ₩ mittel · 6.100 ₩ groß. Je weitere Stunde: 500 ₩ klein · 800 ₩ mittel · 1.000 ₩ groß. Insgesamt 9 Fächer (6 klein · 2 mittel · 1 groß); Zahlung in der T-Locker-App (또타라커) per ausländischer Karte (VISA · Master · AMEX · JCB · UnionPay) oder WeChat Pay. Preise und Zeiten können vor Ort abweichen. TripEasy liefert Gepäck auch zum Flughafen.",
-        "it": "Usa gli armadietti dentro la stazione Samjeon (vicino alle uscite 1 e 4). Aperti lun–sab 05:00–01:00, nei giorni festivi 05:00–00:00. La tariffa base vale 4 ore: feriali 2.200 ₩ piccolo · 3.300 ₩ medio · 4.400 ₩ grande; nel fine settimana 3.100 ₩ piccolo · 4.600 ₩ medio · 6.100 ₩ grande. Ogni ora in più: 500 ₩ piccolo · 800 ₩ medio · 1.000 ₩ grande. In tutto 9 armadietti (6 piccoli · 2 medi · 1 grande), pagabili nell'app T-Locker (또타라커) con carta estera (VISA · Master · AMEX · JCB · UnionPay) o WeChat Pay. Tariffe e orari possono variare sul posto. TripEasy consegna i bagagli anche in aeroporto.",
-        "es": "Usa las taquillas dentro de la estación Samjeon (junto a las salidas 1 y 4). Horario: lun–sáb 05:00–01:00, festivos 05:00–00:00. La tarifa base cubre 4 horas: entre semana 2.200 ₩ pequeño · 3.300 ₩ mediano · 4.400 ₩ grande; fin de semana 3.100 ₩ pequeño · 4.600 ₩ mediano · 6.100 ₩ grande. Por hora adicional: 500 ₩ pequeño · 800 ₩ mediano · 1.000 ₩ grande. Hay 9 taquillas en total (6 pequeñas · 2 medianas · 1 grande), que se pagan en la app T-Locker (또타라커) con tarjeta extranjera (VISA · Master · AMEX · JCB · UnionPay) o WeChat Pay. Las tarifas y el horario pueden variar en el sitio. TripEasy también lleva el equipaje al aeropuerto."
+        "ko": "삼전역 역사 안(1·4번 출구 주변) 물품보관함을 이용해 주세요. 운영시간은 매일 05:00~24:00(역 사정에 따라 다를 수 있음)입니다. 기본 3시간 요금은 주중 소형 2,000원·중형 3,000원·대형 4,000원, 주말·공휴일 소형 2,800원·중형 4,100원·대형 5,500원이고, 3시간이 지나면 10분당 소형 150원·중형 250원·대형 350원이 찾을 때 추가됩니다. 총 9칸(소형 6·중형 2·대형 1)이며, 현장에서는 보관함의 QR코드를 스캔해 빈 칸을 고르고 결제하면 앱 없이 바로 이용할 수 있습니다. 또타라커(T-Locker) 앱에서는 도착 최대 2시간 전부터 미리 예약할 수 있고(결제 후 2시간 내 넣지 않으면 자동 취소·환불 없음), 앱에서 해외카드와 WeChat Pay·Alipay로 결제합니다. 보관함이 모두 찼으면 가까운 잠실새내역(대형 4칸)을 이용하세요. 요금·운영시간은 현장에서 달라질 수 있습니다. 인천공항으로 짐을 보내는 TripEasy 배송 서비스도 있습니다.",
+        "en": "Use the lockers inside Samjeon Station (near exits 1 and 4). Open daily 05:00–24:00 (may vary by station). The base rate covers 3 hours: weekdays ₩2,000 small · ₩3,000 medium · ₩4,000 large; weekends and holidays ₩2,800 small · ₩4,100 medium · ₩5,500 large. After 3 hours, ₩150 small · ₩250 medium · ₩350 large is added per 10 minutes when you collect. There are 9 lockers (6 small · 2 medium · 1 large). On site, scan the QR code on the locker, choose an empty one and pay — no app needed. In the T-Locker (또타라커) app you can reserve up to 2 hours before you arrive (cancelled automatically with no refund if you don't drop off within 2 hours of paying), and pay with a foreign card, WeChat Pay or Alipay. If all lockers are full, use nearby Jamsilsaenae Station (4 large lockers). Rates and hours may change on site. TripEasy also delivers bags to the airport.",
+        "ja": "三田駅構内（1・4番出口付近）のロッカーをご利用ください。営業時間は毎日 05:00〜24:00（駅により異なる場合あり）。基本3時間料金は平日 小型2,000・中型3,000・大型4,000ウォン、週末・祝日 小型2,800・中型4,100・大型5,500ウォンで、3時間を超えると10分ごとに小型150・中型250・大型350ウォンが受け取り時に加算されます。全9枠（小型6・中型2・大型1）で、現地ではロッカーのQRコードをスキャンして空き枠を選び支払えば、アプリなしでそのまま利用できます。또타라커（T-Locker）アプリでは到着の最大2時間前から予約でき（支払い後2時間以内に預けないと自動キャンセル・返金なし）、海外カード・WeChat Pay・Alipayで支払えます。すべて埋まっている場合は近くの蚕室新内駅（大型4枠）をご利用ください。料金・営業時間は現地で変更になる場合があります。仁川空港へ荷物を送るTripEasyもあります。",
+        "zh": "请使用三田站站内（1·4号出口附近）的储物柜。运营时间为每日 05:00~24:00（可能因车站而异）。基础3小时费用为平日 小型2,000·中型3,000·大型4,000韩元，周末·公休日 小型2,800·中型4,100·大型5,500韩元；超过3小时后，每10分钟取件时加收 小型150·中型250·大型350韩元。共9格（小型6·中型2·大型1）。现场扫描储物柜上的二维码，选择空格并支付后即可使用，无需安装应用。在또타라커（T-Locker）应用中可于到达前最多2小时预约（支付后2小时内未存入将自动取消且不退款），并可使用海外卡、WeChat Pay、Alipay支付。如果已满，请使用附近的蚕室新内站（잠실새내역，大型4个）。费用和运营时间可能因现场情况变动。也有把行李寄到仁川机场的TripEasy服务。",
+        "fr": "Utilisez les casiers à l'intérieur de la station Samjeon (près des sorties 1 et 4). Ouverts tous les jours 05h00–00h00 (peut varier selon la station). Le tarif de base couvre 3 heures : en semaine 2 000 ₩ petit · 3 000 ₩ moyen · 4 000 ₩ grand ; le week-end et les jours fériés 2 800 ₩ petit · 4 100 ₩ moyen · 5 500 ₩ grand. Au-delà de 3 heures, 150 ₩ petit · 250 ₩ moyen · 350 ₩ grand s'ajoutent par 10 minutes au moment du retrait. 9 casiers au total (6 petits · 2 moyens · 1 grand). Sur place, scannez le QR code du casier, choisissez un casier libre et payez : aucune application n'est nécessaire. Dans l'application T-Locker (또타라커), réservez jusqu'à 2 heures avant votre arrivée (annulation automatique sans remboursement si vous ne déposez pas dans les 2 heures suivant le paiement) et payez par carte étrangère, WeChat Pay ou Alipay. Si tous les casiers sont pris, utilisez la station voisine Jamsilsaenae (4 grands casiers). Tarifs et horaires peuvent varier sur place. TripEasy livre aussi les bagages à l'aéroport.",
+        "de": "Nutzen Sie die Schließfächer in der Station Samjeon (bei Ausgang 1 und 4). Täglich 05:00–24:00 geöffnet (je nach Station unterschiedlich). Der Grundpreis gilt für 3 Stunden: werktags 2.000 ₩ klein · 3.000 ₩ mittel · 4.000 ₩ groß; am Wochenende und an Feiertagen 2.800 ₩ klein · 4.100 ₩ mittel · 5.500 ₩ groß. Nach 3 Stunden kommen bei der Abholung je 10 Minuten 150 ₩ klein · 250 ₩ mittel · 350 ₩ groß hinzu. Insgesamt 9 Fächer (6 klein · 2 mittel · 1 groß). Vor Ort scannen Sie den QR-Code am Fach, wählen ein freies Fach und bezahlen – ohne App. In der T-Locker-App (또타라커) reservieren Sie bis zu 2 Stunden vor Ankunft (automatische Stornierung ohne Erstattung, wenn Sie nicht innerhalb von 2 Stunden nach Zahlung einlegen) und zahlen per ausländischer Karte, WeChat Pay oder Alipay. Sind alle Fächer belegt, nutzen Sie die nahe Station Jamsilsaenae (4 große Fächer). Preise und Zeiten können vor Ort abweichen. TripEasy liefert Gepäck auch zum Flughafen.",
+        "it": "Usa gli armadietti dentro la stazione Samjeon (vicino alle uscite 1 e 4). Aperti tutti i giorni 05:00–24:00 (può variare per stazione). La tariffa base vale 3 ore: feriali 2.000 ₩ piccolo · 3.000 ₩ medio · 4.000 ₩ grande; weekend e festivi 2.800 ₩ piccolo · 4.100 ₩ medio · 5.500 ₩ grande. Dopo 3 ore si aggiungono 150 ₩ piccolo · 250 ₩ medio · 350 ₩ grande ogni 10 minuti, pagati al ritiro. In tutto 9 armadietti (6 piccoli · 2 medi · 1 grande). Sul posto scansiona il QR code dell'armadietto, scegli un vano libero e paga: non serve l'app. Nell'app T-Locker (또타라커) prenoti fino a 2 ore prima dell'arrivo (annullamento automatico senza rimborso se non depositi entro 2 ore dal pagamento) e paghi con carta estera, WeChat Pay o Alipay. Se sono tutti occupati, usa la vicina stazione Jamsilsaenae (4 armadietti grandi). Tariffe e orari possono variare sul posto. TripEasy consegna i bagagli anche in aeroporto.",
+        "es": "Usa las taquillas dentro de la estación Samjeon (junto a las salidas 1 y 4). Abiertas todos los días 05:00–24:00 (puede variar según la estación). La tarifa base cubre 3 horas: entre semana 2.000 ₩ pequeño · 3.000 ₩ mediano · 4.000 ₩ grande; fines de semana y festivos 2.800 ₩ pequeño · 4.100 ₩ mediano · 5.500 ₩ grande. Pasadas las 3 horas se añaden 150 ₩ pequeño · 250 ₩ mediano · 350 ₩ grande cada 10 minutos, al recoger. Hay 9 taquillas (6 pequeñas · 2 medianas · 1 grande). En el sitio, escanea el código QR de la taquilla, elige una libre y paga: no hace falta app. En la app T-Locker (또타라커) puedes reservar hasta 2 horas antes de llegar (se cancela automáticamente sin reembolso si no dejas el equipaje en las 2 horas siguientes al pago) y pagar con tarjeta extranjera, WeChat Pay o Alipay. Si están todas ocupadas, usa la cercana estación Jamsilsaenae (4 taquillas grandes). Las tarifas y el horario pueden variar en el sitio. TripEasy también lleva el equipaje al aeropuerto."
        },
        "luggage",
        {
@@ -12879,7 +13136,7 @@ var CONFIG =
       var w = el("div", "photos" + (items.length > 1 ? " two" : "") + (b.zoom ? " zoom" : "") + (b.full ? " full" : ""));
       items.forEach(function (it) {
         var fg = photo(it[0], it[1], b.zoom);
-        if (fg && b.cap && !isEmpty(it[1])) { add(fg, el("figcaption", "photo-cap", it[1])); }
+        if (fg && b.cap && !isEmpty(it[1])) { add(fg, el("figcaption", "photo-cap", it[1])); if (b.capPad) { fg.classList.add("cap-pad"); } }
         add(w, fg);
       });
       var box = el("div", "block"); add(box, w);
@@ -12999,6 +13256,20 @@ var CONFIG =
     linkcard: function (b) {
       var c = el("div", "block card");
       add(c, el("p", "card-label", b.title), !isEmpty(b.text) ? el("p", "card-small", b.text) : null, linkBtn(b.button, String(b.url || ""), "", true));
+      return c;
+    },
+    /* 앱 스토어 링크 카드 — items: [[스토어 이름, URL, 기기(운영체제)]] */
+    storelinks: function (b) {
+      var c = el("div", "block card storecard");
+      add(c, el("p", "card-label", b.title), !isEmpty(b.text) ? el("p", "card-small", b.text) : null);
+      var row = el("div", "btn-row store-row");
+      (b.items || []).forEach(function (it) {
+        var a = el("a", "btn outline store-btn");
+        a.href = String(it[1] || ""); a.target = "_blank"; a.rel = "noopener";
+        add(a, el("span", "store-os", it[2]), el("span", "store-name", it[0]));
+        row.appendChild(a);
+      });
+      c.appendChild(row);
       return c;
     },
     aicall: function (b) {
