@@ -668,7 +668,7 @@
   .rm-label { font-size: 15px; font-weight: 800; line-height: 1.35; color: var(--ink); }
   .rm-badge { padding: 2px 9px; border-radius: 999px; background: var(--tint); color: var(--accent); font-size: 12.5px; font-weight: 700; line-height: 1.5; }
   .rm-grid { display: grid; grid-template-rows: auto 54px auto; align-items: center; }
-  .rm-dir { align-self: end; padding: 0 0 6px; text-align: center; font-size: 10px; line-height: 1.24; font-weight: 600; color: #5C5C5C; }
+  .rm-dir { min-width: 0; align-self: end; padding: 0 0 6px; text-align: center; font-size: 10px; line-height: 1.24; font-weight: 600; color: #5C5C5C; }
   .rm-dir-in { display: block; margin: 0 -10px; }
   .rm-exp { display: block; margin-top: 1px; color: #CF4436; font-size: 10.5px; font-weight: 800; letter-spacing: 0.01em; }
   .rm-node { width: 54px; height: 54px; border-radius: 50%; background: #ECE9EE; border: 1px solid #DCD8E0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 2px; font-size: 9.5px; font-weight: 800; line-height: 1.18; letter-spacing: -0.01em; color: #2B2B2B; white-space: pre-line; overflow-wrap: anywhere; }
@@ -13867,7 +13867,7 @@ var CONFIG = {
         var cols = [];
         for (var i = 0; i < nodes.length; i++) {
           cols.push("54px");
-          if (i < nodes.length - 1) { cols.push("1fr"); }
+          if (i < nodes.length - 1) { cols.push("minmax(0,1fr)"); }
         }
         var grid = el("div", "rm-grid");
         grid.style.gridTemplateColumns = cols.join(" ");
