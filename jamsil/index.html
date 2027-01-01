@@ -671,7 +671,7 @@
   .rm-dir { min-width: 0; align-self: end; padding: 0 0 6px; text-align: center; font-size: 10px; line-height: 1.24; font-weight: 600; color: #5C5C5C; }
   .rm-dir-in { display: block; margin: 0 -10px; }
   .rm-exp { display: block; margin-top: 1px; color: #CF4436; font-size: 10.5px; font-weight: 800; letter-spacing: 0.01em; }
-  .rm-node { width: 54px; height: 54px; border-radius: 50%; background: #ECE9EE; border: 1px solid #DCD8E0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 2px; font-size: 9.5px; font-weight: 800; line-height: 1.18; letter-spacing: -0.01em; color: #2B2B2B; white-space: pre-line; overflow-wrap: anywhere; }
+  .rm-node { width: 54px; height: 54px; border-radius: 50%; background: #ECE9EE; border: 1px solid #DCD8E0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 0; font-size: 9.5px; font-weight: 800; line-height: 1.18; letter-spacing: -0.01em; color: #2B2B2B; white-space: pre-line; word-break: keep-all; overflow-wrap: normal; }
   .rm-leg { display: flex; align-items: center; height: 54px; }
   .rm-bar { display: block; width: 100%; height: 26px; }
   .rm-bar.arex { background: #5B82E8; }
@@ -3496,23 +3496,23 @@ var CONFIG = {
        "nodes": [
         {
          "ko": "인천공항\n1터미널",
-         "en": "Incheon\nAirport T1",
+         "en": "Incheon\nT1",
          "ja": "仁川空港\nT1",
          "zh": "仁川机场\nT1",
-         "fr": "Aéroport\nd'Incheon\nT1",
-         "de": "Flughafen\nIncheon\nT1",
-         "it": "Aeroporto\ndi Incheon\nT1",
-         "es": "Aeropuerto\nde Incheon\nT1"
+         "fr": "Incheon\nT1",
+         "de": "Incheon\nT1",
+         "it": "Incheon\nT1",
+         "es": "Incheon\nT1"
         },
         {
          "ko": "김포공항",
          "en": "Gimpo\nAirport",
          "ja": "金浦空港",
          "zh": "金浦机场",
-         "fr": "Aéroport\nde Gimpo",
-         "de": "Flughafen\nGimpo",
-         "it": "Aeroporto\ndi Gimpo",
-         "es": "Aeropuerto\nde Gimpo"
+         "fr": "Gimpo",
+         "de": "Gimpo",
+         "it": "Gimpo",
+         "es": "Gimpo"
         },
         {
          "ko": "종합\n운동장",
@@ -3530,8 +3530,8 @@ var CONFIG = {
          "ja": "三田駅\n1番出口",
          "zh": "三田站\n1号出口",
          "fr": "Samjeon\nSortie 1",
-         "de": "Samjeon\nAusgang 1",
-         "it": "Samjeon\nUscita 1",
+         "de": "Samjeon\nAusg. 1",
+         "it": "Samjeon\nUsc. 1",
          "es": "Samjeon\nSalida 1"
         }
        ],
@@ -3593,7 +3593,7 @@ var CONFIG = {
           "fr": "Sur le même quai",
           "de": "Umstieg am selben Bahnsteig",
           "it": "Cambio stesso binario",
-          "es": "Transbordo mismo andén"
+          "es": "Mismo andén"
          },
          "time": {
           "ko": "2–3분",
@@ -3633,23 +3633,23 @@ var CONFIG = {
        "nodes": [
         {
          "ko": "인천공항\n1터미널",
-         "en": "Incheon\nAirport T1",
+         "en": "Incheon\nT1",
          "ja": "仁川空港\nT1",
          "zh": "仁川机场\nT1",
-         "fr": "Aéroport\nd'Incheon\nT1",
-         "de": "Flughafen\nIncheon\nT1",
-         "it": "Aeroporto\ndi Incheon\nT1",
-         "es": "Aeropuerto\nde Incheon\nT1"
+         "fr": "Incheon\nT1",
+         "de": "Incheon\nT1",
+         "it": "Incheon\nT1",
+         "es": "Incheon\nT1"
         },
         {
          "ko": "김포공항",
          "en": "Gimpo\nAirport",
          "ja": "金浦空港",
          "zh": "金浦机场",
-         "fr": "Aéroport\nde Gimpo",
-         "de": "Flughafen\nGimpo",
-         "it": "Aeroporto\ndi Gimpo",
-         "es": "Aeropuerto\nde Gimpo"
+         "fr": "Gimpo",
+         "de": "Gimpo",
+         "it": "Gimpo",
+         "es": "Gimpo"
         },
         {
          "ko": "삼전역\n1번 출구",
@@ -3657,8 +3657,8 @@ var CONFIG = {
          "ja": "三田駅\n1番出口",
          "zh": "三田站\n1号出口",
          "fr": "Samjeon\nSortie 1",
-         "de": "Samjeon\nAusgang 1",
-         "it": "Samjeon\nUscita 1",
+         "de": "Samjeon\nAusg. 1",
+         "it": "Samjeon\nUsc. 1",
          "es": "Samjeon\nSalida 1"
         }
        ],
@@ -4148,10 +4148,10 @@ var CONFIG = {
          "en": "Gimpo\nAirport",
          "ja": "金浦空港",
          "zh": "金浦机场",
-         "fr": "Aéroport\nde Gimpo",
-         "de": "Flughafen\nGimpo",
-         "it": "Aeroporto\ndi Gimpo",
-         "es": "Aeropuerto\nde Gimpo"
+         "fr": "Gimpo",
+         "de": "Gimpo",
+         "it": "Gimpo",
+         "es": "Gimpo"
         },
         {
          "ko": "종합\n운동장",
@@ -4169,8 +4169,8 @@ var CONFIG = {
          "ja": "三田駅\n1番出口",
          "zh": "三田站\n1号出口",
          "fr": "Samjeon\nSortie 1",
-         "de": "Samjeon\nAusgang 1",
-         "it": "Samjeon\nUscita 1",
+         "de": "Samjeon\nAusg. 1",
+         "it": "Samjeon\nUsc. 1",
          "es": "Samjeon\nSalida 1"
         }
        ],
@@ -4209,7 +4209,7 @@ var CONFIG = {
           "fr": "Sur le même quai",
           "de": "Umstieg am selben Bahnsteig",
           "it": "Cambio stesso binario",
-          "es": "Transbordo mismo andén"
+          "es": "Mismo andén"
          },
          "time": {
           "ko": "2–3분",
@@ -4252,10 +4252,10 @@ var CONFIG = {
          "en": "Gimpo\nAirport",
          "ja": "金浦空港",
          "zh": "金浦机场",
-         "fr": "Aéroport\nde Gimpo",
-         "de": "Flughafen\nGimpo",
-         "it": "Aeroporto\ndi Gimpo",
-         "es": "Aeropuerto\nde Gimpo"
+         "fr": "Gimpo",
+         "de": "Gimpo",
+         "it": "Gimpo",
+         "es": "Gimpo"
         },
         {
          "ko": "삼전역\n1번 출구",
@@ -4263,8 +4263,8 @@ var CONFIG = {
          "ja": "三田駅\n1番出口",
          "zh": "三田站\n1号出口",
          "fr": "Samjeon\nSortie 1",
-         "de": "Samjeon\nAusgang 1",
-         "it": "Samjeon\nUscita 1",
+         "de": "Samjeon\nAusg. 1",
+         "it": "Samjeon\nUsc. 1",
          "es": "Samjeon\nSalida 1"
         }
        ],
