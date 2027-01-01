@@ -660,6 +660,33 @@
   .ck-sum-row { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 15.5px; line-height: 1.45; }
   .ck-sum-k { flex: 0 0 auto; color: var(--muted); }
   .ck-sum-v { min-width: 0; font-weight: 600; text-align: right; overflow-wrap: anywhere; }
+
+  /* 지하철 노선 그림 (공항 → 삼전역) */
+  .rm { margin: 0 -14px 16px; display: flex; flex-direction: column; gap: 10px; }
+  .rm-row { padding: 12px 12px 8px; border-radius: 16px; border: 1px solid var(--line); background: #FFFDF9; box-shadow: var(--shadow); }
+  .rm-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 0 2px 10px; }
+  .rm-label { font-size: 15px; font-weight: 800; line-height: 1.35; color: var(--ink); }
+  .rm-badge { padding: 2px 9px; border-radius: 999px; background: var(--tint); color: var(--accent); font-size: 12.5px; font-weight: 700; line-height: 1.5; }
+  .rm-grid { display: grid; grid-template-rows: auto 54px auto; align-items: center; }
+  .rm-dir { align-self: end; padding: 0 0 6px; text-align: center; font-size: 10px; line-height: 1.24; font-weight: 600; color: #5C5C5C; }
+  .rm-dir-in { display: block; margin: 0 -10px; }
+  .rm-exp { display: block; margin-top: 1px; color: #CF4436; font-size: 10.5px; font-weight: 800; letter-spacing: 0.01em; }
+  .rm-node { width: 54px; height: 54px; border-radius: 50%; background: #ECE9EE; border: 1px solid #DCD8E0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 2px; font-size: 9.5px; font-weight: 800; line-height: 1.18; letter-spacing: -0.01em; color: #2B2B2B; white-space: pre-line; overflow-wrap: anywhere; }
+  .rm-leg { display: flex; align-items: center; height: 54px; }
+  .rm-bar { display: block; width: 100%; height: 26px; }
+  .rm-bar.arex { background: #5B82E8; }
+  .rm-bar.line9 { background: #B08A4A; }
+  .rm-bar.line9.dashed { background: repeating-linear-gradient(90deg, #B08A4A 0 7px, #E4D5B8 7px 12px); }
+  .rm-time { align-self: start; justify-self: center; padding-top: 6px; }
+  .rm-pill { display: inline-block; white-space: nowrap; padding: 2px 8px; border-radius: 999px; background: #EFEAE2; color: #3A3A3A; font-size: 10.5px; font-weight: 700; line-height: 1.45; font-variant-numeric: tabular-nums; }
+  @media (max-width: 360px) {
+    .rm { margin: 0 -17px 16px; }
+    .rm-row { padding: 10px 8px 8px; }
+    .rm-grid { grid-template-rows: auto 48px auto; }
+    .rm-node { width: 48px; height: 48px; font-size: 9px; }
+    .rm-leg { height: 48px; }
+    .rm-bar { height: 22px; }
+  }
 </style>
 </head>
 <body>
@@ -693,8 +720,7 @@
      숙소 이름·숫자·시간·주소·와이파이처럼 네 언어가 똑같은 것은 "글자" 하나만 씁니다.
    - 화면 하나 = pages 안의 { title, sub, back, tab, blocks } 입니다.
    ===================================================================== */
-var CONFIG = 
-{
+var CONFIG = {
  "version": "v2.0",
  "accentColor": "#A8663A",
  "defaultLang": "ko",
@@ -3423,14 +3449,291 @@ var CONFIG =
       "es": "3. Tren del aeropuerto + línea 9"
      },
      "sub": {
-      "ko": "약 1시간 50분 · 김포공항역에서 9호선으로 갈아탑니다",
-      "en": "About 1 h 50 min · change to Line 9 at Gimpo Airport",
-      "ja": "約1時間50分・金浦空港駅で9号線に乗り換え",
-      "zh": "约1小时50分钟 · 在金浦机场站换乘9号线",
-      "fr": "Environ 1 h 50 · correspondance ligne 9 à l'aéroport de Gimpo",
-      "de": "Etwa 1 Std. 50 Min. · Umstieg zur Linie 9 am Flughafen Gimpo",
-      "it": "Circa 1 h 50 · cambio alla linea 9 all'aeroporto di Gimpo",
-      "es": "Aprox. 1 h 50 · cambio a la línea 9 en el aeropuerto de Gimpo"
+      "ko": "약 1시간 23분~1시간 46분 · 김포공항역에서 9호선으로 갈아탑니다",
+      "en": "About 1 h 23 min – 1 h 46 min · change to Line 9 at Gimpo Airport",
+      "ja": "約1時間23分〜1時間46分・金浦空港駅で9号線に乗り換え",
+      "zh": "约1小时23分钟~1小时46分钟 · 在金浦机场站换乘9号线",
+      "fr": "Environ 1 h 23 – 1 h 46 · correspondance ligne 9 à l'aéroport de Gimpo",
+      "de": "Etwa 1 Std. 23 Min. – 1 Std. 46 Min. · Umstieg zur Linie 9 am Flughafen Gimpo",
+      "it": "Circa 1 h 23 min – 1 h 46 min · cambio alla linea 9 all'aeroporto di Gimpo",
+      "es": "Aprox. 1 h 23 min – 1 h 46 min · cambio a la línea 9 en el aeropuerto de Gimpo"
+     }
+    },
+    {
+     "type": "routemap",
+     "express": {
+      "ko": "급행",
+      "en": "Express",
+      "ja": "急行",
+      "zh": "急行",
+      "fr": "Express",
+      "de": "Express",
+      "it": "Express",
+      "es": "Exprés"
+     },
+     "rows": [
+      {
+       "label": {
+        "ko": "방법 1 · 급행 환승 루트",
+        "en": "Method 1 · Express transfer route",
+        "ja": "方法1・急行乗り換えルート",
+        "zh": "方法1 · 急行换乘路线",
+        "fr": "Méthode 1 · Itinéraire express avec correspondance",
+        "de": "Methode 1 · Express mit Umstieg",
+        "it": "Metodo 1 · Percorso express con cambio",
+        "es": "Método 1 · Ruta exprés con transbordo"
+       },
+       "badge": {
+        "ko": "추천 · 약 20분 단축",
+        "en": "Recommended · about 20 min faster",
+        "ja": "おすすめ・約20分短縮",
+        "zh": "推荐 · 约快20分钟",
+        "fr": "Recommandé · env. 20 min plus rapide",
+        "de": "Empfohlen · ca. 20 Min. schneller",
+        "it": "Consigliato · circa 20 min più veloce",
+        "es": "Recomendado · unos 20 min más rápido"
+       },
+       "nodes": [
+        {
+         "ko": "인천공항\n1터미널",
+         "en": "Incheon\nAirport T1",
+         "ja": "仁川空港\nT1",
+         "zh": "仁川机场\nT1",
+         "fr": "Aéroport\nd'Incheon\nT1",
+         "de": "Flughafen\nIncheon\nT1",
+         "it": "Aeroporto\ndi Incheon\nT1",
+         "es": "Aeropuerto\nde Incheon\nT1"
+        },
+        {
+         "ko": "김포공항",
+         "en": "Gimpo\nAirport",
+         "ja": "金浦空港",
+         "zh": "金浦机场",
+         "fr": "Aéroport\nde Gimpo",
+         "de": "Flughafen\nGimpo",
+         "it": "Aeroporto\ndi Gimpo",
+         "es": "Aeropuerto\nde Gimpo"
+        },
+        {
+         "ko": "종합\n운동장",
+         "en": "Sports\nComplex",
+         "ja": "総合\n運動場",
+         "zh": "综合\n运动场",
+         "fr": "Sports\nComplex",
+         "de": "Sport-\nkomplex",
+         "it": "Sports\nComplex",
+         "es": "Complejo\nDeportivo"
+        },
+        {
+         "ko": "삼전역\n1번 출구",
+         "en": "Samjeon\nExit 1",
+         "ja": "三田駅\n1番出口",
+         "zh": "三田站\n1号出口",
+         "fr": "Samjeon\nSortie 1",
+         "de": "Samjeon\nAusgang 1",
+         "it": "Samjeon\nUscita 1",
+         "es": "Samjeon\nSalida 1"
+        }
+       ],
+       "legs": [
+        {
+         "line": "arex",
+         "dir": {
+          "ko": "서울역 방면",
+          "en": "For Seoul Station",
+          "ja": "ソウル駅方面",
+          "zh": "首尔站方向",
+          "fr": "Vers Séoul",
+          "de": "Richtung Seoul",
+          "it": "Per Seoul Station",
+          "es": "Hacia Seúl"
+         },
+         "time": {
+          "ko": "38분",
+          "en": "38 min",
+          "ja": "38分",
+          "zh": "38分钟",
+          "fr": "38 min",
+          "de": "38 Min.",
+          "it": "38 min",
+          "es": "38 min"
+         }
+        },
+        {
+         "line": "line9",
+         "dir": {
+          "ko": "중앙보훈병원 방면",
+          "en": "For VHS Medical Center",
+          "ja": "中央報勳病院方面",
+          "zh": "中央报勋医院方向",
+          "fr": "Vers VHS Medical Center",
+          "de": "Richtung VHS Medical Center",
+          "it": "Per VHS Medical Center",
+          "es": "Hacia VHS Medical Center"
+         },
+         "time": {
+          "ko": "42분",
+          "en": "42 min",
+          "ja": "42分",
+          "zh": "42分钟",
+          "fr": "42 min",
+          "de": "42 Min.",
+          "it": "42 min",
+          "es": "42 min"
+         },
+         "express": true
+        },
+        {
+         "line": "line9",
+         "dir": {
+          "ko": "같은 승강장 환승",
+          "en": "Same-platform transfer",
+          "ja": "同じホームで乗り換え",
+          "zh": "同站台换乘",
+          "fr": "Correspondance même quai",
+          "de": "Umstieg am selben Bahnsteig",
+          "it": "Cambio stesso binario",
+          "es": "Transbordo mismo andén"
+         },
+         "time": {
+          "ko": "2–3분",
+          "en": "2–3 min",
+          "ja": "2〜3分",
+          "zh": "2~3分钟",
+          "fr": "2–3 min",
+          "de": "2–3 Min.",
+          "it": "2–3 min",
+          "es": "2–3 min"
+         },
+         "dashed": true
+        }
+       ]
+      },
+      {
+       "label": {
+        "ko": "방법 2 · 일반 직통 루트",
+        "en": "Method 2 · All-stop direct route",
+        "ja": "方法2・普通列車直通ルート",
+        "zh": "方法2 · 普通列车直达路线",
+        "fr": "Méthode 2 · Itinéraire direct en omnibus",
+        "de": "Methode 2 · Regionalzug direkt",
+        "it": "Metodo 2 · Percorso diretto ordinario",
+        "es": "Método 2 · Ruta directa con paradas"
+       },
+       "badge": {
+        "ko": "환승 없음 · 짐 많을 때 편함",
+        "en": "No transfer · easier with luggage",
+        "ja": "乗り換えなし・荷物が多いときに楽",
+        "zh": "不用换乘 · 行李多时方便",
+        "fr": "Sans correspondance · plus simple avec bagages",
+        "de": "Kein Umstieg · angenehm mit viel Gepäck",
+        "it": "Senza cambi · più comodo con molti bagagli",
+        "es": "Sin transbordo · más cómodo con equipaje"
+       },
+       "nodes": [
+        {
+         "ko": "인천공항\n1터미널",
+         "en": "Incheon\nAirport T1",
+         "ja": "仁川空港\nT1",
+         "zh": "仁川机场\nT1",
+         "fr": "Aéroport\nd'Incheon\nT1",
+         "de": "Flughafen\nIncheon\nT1",
+         "it": "Aeroporto\ndi Incheon\nT1",
+         "es": "Aeropuerto\nde Incheon\nT1"
+        },
+        {
+         "ko": "김포공항",
+         "en": "Gimpo\nAirport",
+         "ja": "金浦空港",
+         "zh": "金浦机场",
+         "fr": "Aéroport\nde Gimpo",
+         "de": "Flughafen\nGimpo",
+         "it": "Aeroporto\ndi Gimpo",
+         "es": "Aeropuerto\nde Gimpo"
+        },
+        {
+         "ko": "삼전역\n1번 출구",
+         "en": "Samjeon\nExit 1",
+         "ja": "三田駅\n1番出口",
+         "zh": "三田站\n1号出口",
+         "fr": "Samjeon\nSortie 1",
+         "de": "Samjeon\nAusgang 1",
+         "it": "Samjeon\nUscita 1",
+         "es": "Samjeon\nSalida 1"
+        }
+       ],
+       "legs": [
+        {
+         "line": "arex",
+         "dir": {
+          "ko": "서울역 방면",
+          "en": "For Seoul Station",
+          "ja": "ソウル駅方面",
+          "zh": "首尔站方向",
+          "fr": "Vers Séoul",
+          "de": "Richtung Seoul",
+          "it": "Per Seoul Station",
+          "es": "Hacia Seúl"
+         },
+         "time": {
+          "ko": "38분",
+          "en": "38 min",
+          "ja": "38分",
+          "zh": "38分钟",
+          "fr": "38 min",
+          "de": "38 Min.",
+          "it": "38 min",
+          "es": "38 min"
+         }
+        },
+        {
+         "line": "line9",
+         "dir": {
+          "ko": "중앙보훈병원 방면",
+          "en": "For VHS Medical Center",
+          "ja": "中央報勳病院方面",
+          "zh": "中央报勋医院方向",
+          "fr": "Vers VHS Medical Center",
+          "de": "Richtung VHS Medical Center",
+          "it": "Per VHS Medical Center",
+          "es": "Hacia VHS Medical Center"
+         },
+         "time": {
+          "ko": "68분",
+          "en": "68 min",
+          "ja": "68分",
+          "zh": "68分钟",
+          "fr": "68 min",
+          "de": "68 Min.",
+          "it": "68 min",
+          "es": "68 min"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "text": {
+      "ko": "방법 1 · 급행 → 종합운동장역 환승",
+      "en": "Method 1 · Express → transfer at Sports Complex",
+      "ja": "方法1・急行→総合運動場駅で乗り換え",
+      "zh": "方法1 · 急行→综合运动场站换乘",
+      "fr": "Méthode 1 · Express → correspondance à Sports Complex",
+      "de": "Methode 1 · Express → Umstieg am Sportkomplex",
+      "it": "Metodo 1 · Express → cambio a Sports Complex",
+      "es": "Método 1 · Exprés → transbordo en Complejo Deportivo"
+     },
+     "sub": {
+      "ko": "인천공항 T1 출발 약 1시간 23분+(환승 대기 포함) · 추천",
+      "en": "About 1 h 23 min+ from Incheon T1 (incl. transfer wait) · recommended",
+      "ja": "仁川空港T1出発 約1時間23分+（乗り換え待ち含む）・おすすめ",
+      "zh": "仁川机场T1出发约1小时23分钟+（含换乘等待） · 推荐",
+      "fr": "Environ 1 h 23 min+ depuis Incheon T1 (attente de correspondance incluse) · recommandé",
+      "de": "Etwa 1 Std. 23 Min.+ ab Incheon T1 (inkl. Umsteigezeit) · empfohlen",
+      "it": "Circa 1 h 23 min+ da Incheon T1 (attesa cambio inclusa) · consigliato",
+      "es": "Aprox. 1 h 23 min+ desde Incheon T1 (incl. espera de transbordo) · recomendado"
      }
     },
     {
@@ -3448,58 +3751,174 @@ var CONFIG =
         "es": "Tren AREX con paradas"
        },
        {
-        "ko": "인천공항1터미널역에서 공항철도 일반열차를 타고 김포공항역에서 내리세요.",
-        "en": "Take the AREX all-stop train from Incheon Airport T1 and get off at Gimpo Airport.",
-        "ja": "仁川空港1ターミナル駅から一般列車で金浦空港駅へ。",
-        "zh": "在仁川机场1号航站楼站乘坐普通列车，到金浦机场站下车。",
-        "fr": "Prenez le train AREX omnibus depuis le terminal 1 d'Incheon et descendez à l'aéroport de Gimpo.",
-        "de": "Nehmen Sie den AREX-Regionalzug von Incheon Flughafen T1 und steigen Sie am Flughafen Gimpo aus.",
-        "it": "Prendi il treno AREX ordinario da Incheon Airport T1 e scendi all'aeroporto di Gimpo.",
-        "es": "Toma el tren AREX con paradas desde la T1 de Incheon y bájate en el aeropuerto de Gimpo."
+        "ko": "인천공항1터미널역에서 공항철도 일반열차(서울역 방면)를 타고 김포공항역에서 내리세요. 약 38분이며, 2터미널 출발 시 약 44분입니다.",
+        "en": "Take the AREX all-stop train toward Seoul Station from Incheon Airport T1 and get off at Gimpo Airport. About 38 min (about 44 min from Terminal 2).",
+        "ja": "仁川空港1ターミナル駅から空港鉄道の一般列車（ソウル駅方面）に乗り、金浦空港駅で下車。約38分（第2ターミナル発は約44分）。",
+        "zh": "在仁川机场1号航站楼站乘坐机场铁路普通列车（首尔站方向），到金浦机场站下车。约38分钟（2号航站楼出发约44分钟）。",
+        "fr": "Prenez le train AREX omnibus direction Séoul depuis le terminal 1 d'Incheon et descendez à l'aéroport de Gimpo. Environ 38 min (environ 44 min depuis le terminal 2).",
+        "de": "Nehmen Sie den AREX-Regionalzug Richtung Seoul am Incheon T1 und steigen Sie am Flughafen Gimpo aus. Etwa 38 Min. (ca. 44 Min. ab Terminal 2).",
+        "it": "Prendi il treno AREX ordinario direzione Seoul da Incheon T1 e scendi all'aeroporto di Gimpo. Circa 38 min (circa 44 min dal Terminal 2).",
+        "es": "Toma el tren AREX con paradas dirección Seúl desde la T1 de Incheon y bájate en el aeropuerto de Gimpo. Unos 38 min (unos 44 min desde la Terminal 2)."
        }
       ],
       [
        {
-        "ko": "9호선 환승",
-        "en": "Change to Line 9",
-        "ja": "9号線に乗り換え",
-        "zh": "换乘9号线",
-        "fr": "Prendre la ligne 9",
-        "de": "Umsteigen in die Linie 9",
-        "it": "Cambia alla linea 9",
-        "es": "Cambia a la línea 9"
+        "ko": "9호선 급행 탑승",
+        "en": "Take the Line 9 express",
+        "ja": "9号線急行に乗車",
+        "zh": "乘坐9号线急行",
+        "fr": "Prendre la ligne 9 express",
+        "de": "Linie 9 Express nehmen",
+        "it": "Prendi la linea 9 express",
+        "es": "Toma la línea 9 exprés"
        },
        {
-        "ko": "김포공항역에서 9호선으로 갈아타고 삼전역에서 내리세요. 급행은 삼전역에 서지 않으니 일반열차를 타세요.",
-        "en": "Change to Line 9 at Gimpo Airport and get off at Samjeon. Express trains skip Samjeon, so take a local.",
-        "ja": "金浦空港駅で9号線に乗り換え、三田駅で下車。急行は三田駅に停まらないので普通列車を。",
-        "zh": "在金浦机场站换乘9号线，到三田站下车。急行不停三田站，请乘坐普通列车。",
-        "fr": "Prenez la ligne 9 à l'aéroport de Gimpo et descendez à Samjeon. Les trains express ne s'arrêtent pas à Samjeon, prenez un train omnibus.",
-        "de": "Steigen Sie am Flughafen Gimpo in die Linie 9 um und fahren Sie bis Samjeon. Expresszüge halten nicht in Samjeon, nehmen Sie einen Regionalzug.",
-        "it": "Cambia alla linea 9 all'aeroporto di Gimpo e scendi a Samjeon. I treni espressi non fermano a Samjeon: prendi un treno ordinario.",
-        "es": "Cambia a la línea 9 en el aeropuerto de Gimpo y bájate en Samjeon. Los trenes exprés no paran en Samjeon; toma uno ordinario."
+        "ko": "김포공항역에서 ‘중앙보훈병원’ 방면 급행열차를 타고 종합운동장역에서 내리세요. 약 42분이며, 급행은 삼전역에 서지 않습니다.",
+        "en": "At Gimpo Airport, take the Line 9 express toward VHS Medical Center and get off at Sports Complex. About 42 min; the express does not stop at Samjeon.",
+        "ja": "金浦空港駅で「中央報勳病院」方面の急行に乗り、総合運動場駅で下車。約42分で、急行は三田駅に停まりません。",
+        "zh": "在金浦机场站乘坐开往中央报勋医院方向的9号线急行，到综合运动场站下车。约42分钟，急行不停三田站。",
+        "fr": "À l'aéroport de Gimpo, prenez la ligne 9 express direction VHS Medical Center et descendez à Sports Complex. Environ 42 min ; l'express ne s'arrête pas à Samjeon.",
+        "de": "Nehmen Sie am Flughafen Gimpo die Linie 9 Express Richtung VHS Medical Center und steigen Sie am Sportkomplex aus. Etwa 42 Min.; der Express hält nicht in Samjeon.",
+        "it": "All'aeroporto di Gimpo prendi la linea 9 express direzione VHS Medical Center e scendi a Sports Complex. Circa 42 min; l'express non ferma a Samjeon.",
+        "es": "En el aeropuerto de Gimpo, toma la línea 9 exprés dirección VHS Medical Center y bájate en Complejo Deportivo. Unos 42 min; el exprés no para en Samjeon."
        }
       ],
       [
        {
-        "ko": "삼전역에서 도보 2~3분",
-        "en": "Samjeon, 2–3 min walk",
-        "ja": "三田駅から徒歩2〜3分",
-        "zh": "三田站步行2~3分钟",
-        "fr": "Samjeon, 2–3 min à pied",
-        "de": "Samjeon, 2–3 Min. zu Fuß",
-        "it": "Samjeon, 2–3 min a piedi",
-        "es": "Samjeon, 2–3 min a pie"
+        "ko": "같은 승강장에서 환승",
+        "en": "Change on the same platform",
+        "ja": "同じホームで乗り換え",
+        "zh": "同站台换乘",
+        "fr": "Correspondance sur le même quai",
+        "de": "Umstieg am selben Bahnsteig",
+        "it": "Cambio nello stesso binario",
+        "es": "Transbordo en el mismo andén"
        },
        {
-        "ko": "삼전역에서 숙소까지 평지로 2~3분입니다.",
-        "en": "It is a flat 2–3 minute walk from Samjeon Station.",
-        "ja": "三田駅から宿まで平坦な道で2〜3分です。",
-        "zh": "从三田站到住处是平路，步行2~3分钟。",
-        "fr": "C'est une marche plate de 2–3 minutes depuis la station Samjeon.",
-        "de": "Von der Station Samjeon sind es 2–3 ebene Gehminuten.",
-        "it": "Dalla stazione Samjeon sono 2–3 minuti a piedi in piano.",
-        "es": "Son 2–3 minutos a pie llanos desde la estación Samjeon."
+        "ko": "종합운동장역에서 같은 승강장의 9호선 일반열차(중앙보훈병원 방면)로 갈아타고 한 정거장, 삼전역에서 내리세요. 약 2~3분입니다.",
+        "en": "At Sports Complex, change on the same platform to the Line 9 all-stop train (toward VHS Medical Center) and ride one stop to Samjeon. About 2–3 min.",
+        "ja": "総合運動場駅で同じホームの9号線一般列車（中央報勳病院方面）に乗り換え、1駅で三田駅に下車。約2〜3分です。",
+        "zh": "在综合运动场站同站台换乘9号线普通列车（中央报勋医院方向），坐1站到三田站下车。约2~3分钟。",
+        "fr": "À Sports Complex, changez sur le même quai pour la ligne 9 omnibus (direction VHS Medical Center) et descendez une station plus loin à Samjeon. Environ 2–3 min.",
+        "de": "Steigen Sie am Sportkomplex am selben Bahnsteig in den Linie-9-Regionalzug (Richtung VHS Medical Center) um und fahren Sie eine Station bis Samjeon. Etwa 2–3 Min.",
+        "it": "A Sports Complex cambia sullo stesso binario al treno ordinario della linea 9 (direzione VHS Medical Center) e scendi una fermata dopo a Samjeon. Circa 2–3 min.",
+        "es": "En Complejo Deportivo, cambia en el mismo andén al tren con paradas de la línea 9 (dirección VHS Medical Center) y baja una parada después en Samjeon. Unos 2–3 min."
+       }
+      ],
+      [
+       {
+        "ko": "삼전역 1번 출구",
+        "en": "Samjeon, Exit 1",
+        "ja": "三田駅1番出口",
+        "zh": "三田站1号出口",
+        "fr": "Samjeon, sortie 1",
+        "de": "Samjeon, Ausgang 1",
+        "it": "Samjeon, uscita 1",
+        "es": "Samjeon, salida 1"
+       },
+       {
+        "ko": "삼전역 1번 출구로 나와 숙소까지 평지로 도보 2~3분입니다.",
+        "en": "Leave by Exit 1 and walk 2–3 minutes on the flat to the house.",
+        "ja": "三田駅1番出口から宿まで平坦な道で徒歩2〜3分です。",
+        "zh": "从三田站1号出口到住处是平路，步行2~3分钟。",
+        "fr": "Sortez par la sortie 1 et marchez 2–3 minutes sur le plat jusqu'au logement.",
+        "de": "Gehen Sie durch Ausgang 1 und laufen Sie 2–3 Minuten eben bis zum Haus.",
+        "it": "Esci dall'uscita 1 e cammina 2–3 minuti in piano fino alla casa.",
+        "es": "Sal por la salida 1 y camina 2–3 minutos llanos hasta la casa."
+       }
+      ]
+     ]
+    },
+    {
+     "type": "heading",
+     "text": {
+      "ko": "방법 2 · 일반열차 직통",
+      "en": "Method 2 · All-stop train, no transfer",
+      "ja": "方法2・普通列車で直通",
+      "zh": "方法2 · 普通列车直达",
+      "fr": "Méthode 2 · Train omnibus direct",
+      "de": "Methode 2 · Regionalzug direkt",
+      "it": "Metodo 2 · Treno ordinario diretto",
+      "es": "Método 2 · Tren con paradas directo"
+     },
+     "sub": {
+      "ko": "인천공항 T1 출발 약 1시간 46분 · 환승 없음",
+      "en": "About 1 h 46 min from Incheon T1 · no transfer",
+      "ja": "仁川空港T1出発 約1時間46分・乗り換えなし",
+      "zh": "仁川机场T1出发约1小时46分钟 · 不用换乘",
+      "fr": "Environ 1 h 46 depuis Incheon T1 · sans correspondance",
+      "de": "Etwa 1 Std. 46 Min. ab Incheon T1 · kein Umstieg",
+      "it": "Circa 1 h 46 da Incheon T1 · senza cambi",
+      "es": "Aprox. 1 h 46 desde Incheon T1 · sin transbordo"
+     }
+    },
+    {
+     "type": "steps",
+     "items": [
+      [
+       {
+        "ko": "공항철도 일반열차",
+        "en": "AREX all-stop train",
+        "ja": "空港鉄道の一般列車",
+        "zh": "机场铁路普通列车",
+        "fr": "Train AREX omnibus",
+        "de": "AREX-Regionalzug",
+        "it": "Treno AREX ordinario",
+        "es": "Tren AREX con paradas"
+       },
+       {
+        "ko": "인천공항1터미널역에서 공항철도 일반열차(서울역 방면)를 타고 김포공항역에서 내리세요. 약 38분이며, 2터미널 출발 시 약 44분입니다.",
+        "en": "Take the AREX all-stop train toward Seoul Station from Incheon Airport T1 and get off at Gimpo Airport. About 38 min (about 44 min from Terminal 2).",
+        "ja": "仁川空港1ターミナル駅から空港鉄道の一般列車（ソウル駅方面）に乗り、金浦空港駅で下車。約38分（第2ターミナル発は約44分）。",
+        "zh": "在仁川机场1号航站楼站乘坐机场铁路普通列车（首尔站方向），到金浦机场站下车。约38分钟（2号航站楼出发约44分钟）。",
+        "fr": "Prenez le train AREX omnibus direction Séoul depuis le terminal 1 d'Incheon et descendez à l'aéroport de Gimpo. Environ 38 min (environ 44 min depuis le terminal 2).",
+        "de": "Nehmen Sie den AREX-Regionalzug Richtung Seoul am Incheon T1 und steigen Sie am Flughafen Gimpo aus. Etwa 38 Min. (ca. 44 Min. ab Terminal 2).",
+        "it": "Prendi il treno AREX ordinario direzione Seoul da Incheon T1 e scendi all'aeroporto di Gimpo. Circa 38 min (circa 44 min dal Terminal 2).",
+        "es": "Toma el tren AREX con paradas dirección Seúl desde la T1 de Incheon y bájate en el aeropuerto de Gimpo. Unos 38 min (unos 44 min desde la Terminal 2)."
+       }
+      ],
+      [
+       {
+        "ko": "9호선 일반열차 직통",
+        "en": "Line 9 all-stop, direct",
+        "ja": "9号線一般列車で直通",
+        "zh": "乘坐9号线普通列车直达",
+        "fr": "Ligne 9 omnibus, direct",
+        "de": "Linie 9 Regionalzug, direkt",
+        "it": "Linea 9 ordinario, diretto",
+        "es": "Línea 9 con paradas, directo"
+       },
+       {
+        "ko": "김포공항역에서 ‘중앙보훈병원’ 방면 일반열차를 타고 삼전역까지 갈아타지 않고 한 번에 가세요. 약 68분입니다.",
+        "en": "At Gimpo Airport, take the Line 9 all-stop train toward VHS Medical Center and stay on to Samjeon with no transfer. About 68 min.",
+        "ja": "金浦空港駅で「中央報勳病院」方面の一般列車に乗り、乗り換えずに三田駅まで。約68分です。",
+        "zh": "在金浦机场站乘坐开往中央报勋医院方向的普通列车，不用换乘直接到三田站。约68分钟。",
+        "fr": "À l'aéroport de Gimpo, prenez la ligne 9 omnibus direction VHS Medical Center et restez dans le train jusqu'à Samjeon, sans correspondance. Environ 68 min.",
+        "de": "Nehmen Sie am Flughafen Gimpo den Linie-9-Regionalzug Richtung VHS Medical Center und fahren Sie ohne Umstieg bis Samjeon. Etwa 68 Min.",
+        "it": "All'aeroporto di Gimpo prendi il treno ordinario della linea 9 direzione VHS Medical Center e resta a bordo fino a Samjeon, senza cambi. Circa 68 min.",
+        "es": "En el aeropuerto de Gimpo, toma el tren con paradas de la línea 9 dirección VHS Medical Center y sigue hasta Samjeon sin transbordo. Unos 68 min."
+       }
+      ],
+      [
+       {
+        "ko": "삼전역 1번 출구",
+        "en": "Samjeon, Exit 1",
+        "ja": "三田駅1番出口",
+        "zh": "三田站1号出口",
+        "fr": "Samjeon, sortie 1",
+        "de": "Samjeon, Ausgang 1",
+        "it": "Samjeon, uscita 1",
+        "es": "Samjeon, salida 1"
+       },
+       {
+        "ko": "삼전역 1번 출구로 나와 숙소까지 평지로 도보 2~3분입니다.",
+        "en": "Leave by Exit 1 and walk 2–3 minutes on the flat to the house.",
+        "ja": "三田駅1番出口から宿まで平坦な道で徒歩2〜3分です。",
+        "zh": "从三田站1号出口到住处是平路，步行2~3分钟。",
+        "fr": "Sortez par la sortie 1 et marchez 2–3 minutes sur le plat jusqu'au logement.",
+        "de": "Gehen Sie durch Ausgang 1 und laufen Sie 2–3 Minuten eben bis zum Haus.",
+        "it": "Esci dall'uscita 1 e cammina 2–3 minuti in piano fino alla casa.",
+        "es": "Sal por la salida 1 y camina 2–3 minutos llanos hasta la casa."
        }
       ]
      ]
@@ -3669,24 +4088,235 @@ var CONFIG =
     {
      "type": "heading",
      "text": {
-      "ko": "2. 9호선 급행 → 삼전역",
-      "en": "2. Line 9 express → Samjeon",
-      "ja": "2. 9号線急行→三田駅",
-      "zh": "2. 9号线急行→三田站",
-      "fr": "2. Ligne 9 express → Samjeon",
-      "de": "2. Linie 9 Express → Samjeon",
-      "it": "2. Linea 9 express → Samjeon",
-      "es": "2. Línea 9 exprés → Samjeon"
+      "ko": "2. 9호선 (급행 환승 · 일반 직통)",
+      "en": "2. Line 9 (express transfer · all-stop direct)",
+      "ja": "2. 9号線（急行乗り換え・普通直通）",
+      "zh": "2. 9号线（急行换乘 · 普通直达）",
+      "fr": "2. Ligne 9 (express avec correspondance · omnibus direct)",
+      "de": "2. Linie 9 (Express mit Umstieg · Regionalzug direkt)",
+      "it": "2. Linea 9 (express con cambio · ordinario diretto)",
+      "es": "2. Línea 9 (exprés con transbordo · directo con paradas)"
      },
      "sub": {
-      "ko": "약 1시간 · 급행은 삼전역에 서지 않아 고속터미널역에서 한 번 갈아탑니다",
-      "en": "About 1 hour · the express skips Samjeon, so change once at Express Bus Terminal",
-      "ja": "約1時間・急行は三田駅に停まらないため高速ターミナル駅で1回乗り換えます",
-      "zh": "约1小时 · 急行不停三田站，需在高速巴士客运站换乘1次",
-      "fr": "Environ 1 h · l'express ne s'arrête pas à Samjeon, changez une fois à Express Bus Terminal",
-      "de": "Etwa 1 Std. · der Express hält nicht in Samjeon, einmal umsteigen am Express Bus Terminal",
-      "it": "Circa 1 ora · l'express non ferma a Samjeon, cambia una volta a Express Bus Terminal",
-      "es": "Aprox. 1 hora · el exprés no para en Samjeon; cambia una vez en Express Bus Terminal"
+      "ko": "약 45분~68분 · 급행은 삼전역에 서지 않아 종합운동장역에서 갈아탑니다",
+      "en": "About 45–68 min · the express skips Samjeon, so change at Sports Complex",
+      "ja": "約45〜68分・急行は三田駅に停まらないため総合運動場駅で乗り換えます",
+      "zh": "约45~68分钟 · 急行不停三田站，需在综合运动场站换乘",
+      "fr": "Environ 45–68 min · l'express ne s'arrête pas à Samjeon : correspondance à Sports Complex",
+      "de": "Etwa 45–68 Min. · der Express hält nicht in Samjeon, Umstieg am Sportkomplex",
+      "it": "Circa 45–68 min · l'express non ferma a Samjeon: cambio a Sports Complex",
+      "es": "Aprox. 45–68 min · el exprés no para en Samjeon: transbordo en Complejo Deportivo"
+     }
+    },
+    {
+     "type": "routemap",
+     "express": {
+      "ko": "급행",
+      "en": "Express",
+      "ja": "急行",
+      "zh": "急行",
+      "fr": "Express",
+      "de": "Express",
+      "it": "Express",
+      "es": "Exprés"
+     },
+     "rows": [
+      {
+       "label": {
+        "ko": "방법 1 · 급행 환승 루트",
+        "en": "Method 1 · Express transfer route",
+        "ja": "方法1・急行乗り換えルート",
+        "zh": "方法1 · 急行换乘路线",
+        "fr": "Méthode 1 · Itinéraire express avec correspondance",
+        "de": "Methode 1 · Express mit Umstieg",
+        "it": "Metodo 1 · Percorso express con cambio",
+        "es": "Método 1 · Ruta exprés con transbordo"
+       },
+       "badge": {
+        "ko": "추천 · 약 20분 단축",
+        "en": "Recommended · about 20 min faster",
+        "ja": "おすすめ・約20分短縮",
+        "zh": "推荐 · 约快20分钟",
+        "fr": "Recommandé · env. 20 min plus rapide",
+        "de": "Empfohlen · ca. 20 Min. schneller",
+        "it": "Consigliato · circa 20 min più veloce",
+        "es": "Recomendado · unos 20 min más rápido"
+       },
+       "nodes": [
+        {
+         "ko": "김포공항",
+         "en": "Gimpo\nAirport",
+         "ja": "金浦空港",
+         "zh": "金浦机场",
+         "fr": "Aéroport\nde Gimpo",
+         "de": "Flughafen\nGimpo",
+         "it": "Aeroporto\ndi Gimpo",
+         "es": "Aeropuerto\nde Gimpo"
+        },
+        {
+         "ko": "종합\n운동장",
+         "en": "Sports\nComplex",
+         "ja": "総合\n運動場",
+         "zh": "综合\n运动场",
+         "fr": "Sports\nComplex",
+         "de": "Sport-\nkomplex",
+         "it": "Sports\nComplex",
+         "es": "Complejo\nDeportivo"
+        },
+        {
+         "ko": "삼전역\n1번 출구",
+         "en": "Samjeon\nExit 1",
+         "ja": "三田駅\n1番出口",
+         "zh": "三田站\n1号出口",
+         "fr": "Samjeon\nSortie 1",
+         "de": "Samjeon\nAusgang 1",
+         "it": "Samjeon\nUscita 1",
+         "es": "Samjeon\nSalida 1"
+        }
+       ],
+       "legs": [
+        {
+         "line": "line9",
+         "dir": {
+          "ko": "중앙보훈병원 방면",
+          "en": "For VHS Medical Center",
+          "ja": "中央報勳病院方面",
+          "zh": "中央报勋医院方向",
+          "fr": "Vers VHS Medical Center",
+          "de": "Richtung VHS Medical Center",
+          "it": "Per VHS Medical Center",
+          "es": "Hacia VHS Medical Center"
+         },
+         "time": {
+          "ko": "42분",
+          "en": "42 min",
+          "ja": "42分",
+          "zh": "42分钟",
+          "fr": "42 min",
+          "de": "42 Min.",
+          "it": "42 min",
+          "es": "42 min"
+         },
+         "express": true
+        },
+        {
+         "line": "line9",
+         "dir": {
+          "ko": "같은 승강장 환승",
+          "en": "Same-platform transfer",
+          "ja": "同じホームで乗り換え",
+          "zh": "同站台换乘",
+          "fr": "Correspondance même quai",
+          "de": "Umstieg am selben Bahnsteig",
+          "it": "Cambio stesso binario",
+          "es": "Transbordo mismo andén"
+         },
+         "time": {
+          "ko": "2–3분",
+          "en": "2–3 min",
+          "ja": "2〜3分",
+          "zh": "2~3分钟",
+          "fr": "2–3 min",
+          "de": "2–3 Min.",
+          "it": "2–3 min",
+          "es": "2–3 min"
+         },
+         "dashed": true
+        }
+       ]
+      },
+      {
+       "label": {
+        "ko": "방법 2 · 일반 직통 루트",
+        "en": "Method 2 · All-stop direct route",
+        "ja": "方法2・普通列車直通ルート",
+        "zh": "方法2 · 普通列车直达路线",
+        "fr": "Méthode 2 · Itinéraire direct en omnibus",
+        "de": "Methode 2 · Regionalzug direkt",
+        "it": "Metodo 2 · Percorso diretto ordinario",
+        "es": "Método 2 · Ruta directa con paradas"
+       },
+       "badge": {
+        "ko": "환승 없음 · 짐 많을 때 편함",
+        "en": "No transfer · easier with luggage",
+        "ja": "乗り換えなし・荷物が多いときに楽",
+        "zh": "不用换乘 · 行李多时方便",
+        "fr": "Sans correspondance · plus simple avec bagages",
+        "de": "Kein Umstieg · angenehm mit viel Gepäck",
+        "it": "Senza cambi · più comodo con molti bagagli",
+        "es": "Sin transbordo · más cómodo con equipaje"
+       },
+       "nodes": [
+        {
+         "ko": "김포공항",
+         "en": "Gimpo\nAirport",
+         "ja": "金浦空港",
+         "zh": "金浦机场",
+         "fr": "Aéroport\nde Gimpo",
+         "de": "Flughafen\nGimpo",
+         "it": "Aeroporto\ndi Gimpo",
+         "es": "Aeropuerto\nde Gimpo"
+        },
+        {
+         "ko": "삼전역\n1번 출구",
+         "en": "Samjeon\nExit 1",
+         "ja": "三田駅\n1番出口",
+         "zh": "三田站\n1号出口",
+         "fr": "Samjeon\nSortie 1",
+         "de": "Samjeon\nAusgang 1",
+         "it": "Samjeon\nUscita 1",
+         "es": "Samjeon\nSalida 1"
+        }
+       ],
+       "legs": [
+        {
+         "line": "line9",
+         "dir": {
+          "ko": "중앙보훈병원 방면",
+          "en": "For VHS Medical Center",
+          "ja": "中央報勳病院方面",
+          "zh": "中央报勋医院方向",
+          "fr": "Vers VHS Medical Center",
+          "de": "Richtung VHS Medical Center",
+          "it": "Per VHS Medical Center",
+          "es": "Hacia VHS Medical Center"
+         },
+         "time": {
+          "ko": "68분",
+          "en": "68 min",
+          "ja": "68分",
+          "zh": "68分钟",
+          "fr": "68 min",
+          "de": "68 Min.",
+          "it": "68 min",
+          "es": "68 min"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "text": {
+      "ko": "방법 1 · 급행 → 종합운동장역 환승",
+      "en": "Method 1 · Express → transfer at Sports Complex",
+      "ja": "方法1・急行→総合運動場駅で乗り換え",
+      "zh": "方法1 · 急行→综合运动场站换乘",
+      "fr": "Méthode 1 · Express → correspondance à Sports Complex",
+      "de": "Methode 1 · Express → Umstieg am Sportkomplex",
+      "it": "Metodo 1 · Express → cambio a Sports Complex",
+      "es": "Método 1 · Exprés → transbordo en Complejo Deportivo"
+     },
+     "sub": {
+      "ko": "약 45분+(환승 대기 포함) · 추천",
+      "en": "About 45 min+ (incl. transfer wait) · recommended",
+      "ja": "約45分+（乗り換え待ち含む）・おすすめ",
+      "zh": "约45分钟+（含换乘等待） · 推荐",
+      "fr": "Environ 45 min+ (attente de correspondance incluse) · recommandé",
+      "de": "Etwa 45 Min.+ (inkl. Umsteigezeit) · empfohlen",
+      "it": "Circa 45 min+ (attesa cambio inclusa) · consigliato",
+      "es": "Aprox. 45 min+ (incl. espera de transbordo) · recomendado"
      }
     },
     {
@@ -3726,36 +4356,130 @@ var CONFIG =
         "es": "Toma la línea 9 exprés"
        },
        {
-        "ko": "‘중앙보훈병원’ 방면 급행열차를 타고 고속터미널역에서 내리세요. 급행은 삼전역에 서지 않습니다.",
-        "en": "Take the express toward Jungangboehun Hospital and get off at Express Bus Terminal. The express does not stop at Samjeon.",
-        "ja": "「中央報勳病院」方面の急行に乗り、高速ターミナル駅で下車。急行は三田駅に停まりません。",
-        "zh": "乘坐开往“中央报勋医院”方向的急行，到高速巴士客运站下车。急行不停三田站。",
-        "fr": "Prenez l'express direction Jungangboehun Hospital et descendez à Express Bus Terminal. L'express ne s'arrête pas à Samjeon.",
-        "de": "Nehmen Sie den Express Richtung Jungangboehun Hospital und steigen Sie am Express Bus Terminal aus. Der Express hält nicht in Samjeon.",
-        "it": "Prendi l'express verso Jungangboehun Hospital e scendi a Express Bus Terminal. L'express non ferma a Samjeon.",
-        "es": "Toma el exprés hacia Jungangboehun Hospital y bájate en Express Bus Terminal. El exprés no para en Samjeon."
+        "ko": "‘중앙보훈병원’ 방면 급행열차를 타고 종합운동장역에서 내리세요. 약 42분이며, 급행은 삼전역에 서지 않습니다.",
+        "en": "Take the Line 9 express toward VHS Medical Center and get off at Sports Complex. About 42 min; the express does not stop at Samjeon.",
+        "ja": "「中央報勳病院」方面の急行に乗り、総合運動場駅で下車。約42分で、急行は三田駅に停まりません。",
+        "zh": "乘坐开往中央报勋医院方向的9号线急行，到综合运动场站下车。约42分钟，急行不停三田站。",
+        "fr": "Prenez la ligne 9 express direction VHS Medical Center et descendez à Sports Complex. Environ 42 min ; l'express ne s'arrête pas à Samjeon.",
+        "de": "Nehmen Sie die Linie 9 Express Richtung VHS Medical Center und steigen Sie am Sportkomplex aus. Etwa 42 Min.; der Express hält nicht in Samjeon.",
+        "it": "Prendi la linea 9 express direzione VHS Medical Center e scendi a Sports Complex. Circa 42 min; l'express non ferma a Samjeon.",
+        "es": "Toma la línea 9 exprés dirección VHS Medical Center y bájate en Complejo Deportivo. Unos 42 min; el exprés no para en Samjeon."
        }
       ],
       [
        {
-        "ko": "일반열차로 환승",
-        "en": "Change to the all-stop train",
-        "ja": "一般列車に乗り換え",
-        "zh": "换乘普通列车",
-        "fr": "Changer pour le train omnibus",
-        "de": "Zum Regionalzug umsteigen",
-        "it": "Cambia al treno ordinario",
-        "es": "Cambia al tren con paradas"
+        "ko": "같은 승강장에서 환승",
+        "en": "Change on the same platform",
+        "ja": "同じホームで乗り換え",
+        "zh": "同站台换乘",
+        "fr": "Correspondance sur le même quai",
+        "de": "Umstieg am selben Bahnsteig",
+        "it": "Cambio nello stesso binario",
+        "es": "Transbordo en el mismo andén"
        },
        {
-        "ko": "고속터미널역에서 같은 9호선 일반열차(중앙보훈병원 방면)로 갈아타고 삼전역에서 내리세요.",
-        "en": "At Express Bus Terminal, change to the Line 9 all-stop train toward Jungangboehun Hospital and get off at Samjeon.",
-        "ja": "高速ターミナル駅で同じ9号線の一般列車（中央報勳病院方面）に乗り換え、三田駅で下車。",
-        "zh": "在高速巴士客运站换乘同一条9号线普通列车（中央报勋医院方向），到三田站下车。",
-        "fr": "À Express Bus Terminal, prenez la ligne 9 omnibus direction Jungangboehun Hospital et descendez à Samjeon.",
-        "de": "Steigen Sie am Express Bus Terminal in die Linie 9 Regionalzug Richtung Jungangboehun Hospital um und fahren Sie bis Samjeon.",
-        "it": "A Express Bus Terminal, cambia alla linea 9 ordinaria verso Jungangboehun Hospital e scendi a Samjeon.",
-        "es": "En Express Bus Terminal, cambia a la línea 9 ordinaria hacia Jungangboehun Hospital y bájate en Samjeon."
+        "ko": "종합운동장역에서 같은 승강장의 9호선 일반열차(중앙보훈병원 방면)로 갈아타고 한 정거장, 삼전역에서 내리세요. 약 2~3분입니다.",
+        "en": "At Sports Complex, change on the same platform to the Line 9 all-stop train (toward VHS Medical Center) and ride one stop to Samjeon. About 2–3 min.",
+        "ja": "総合運動場駅で同じホームの9号線一般列車（中央報勳病院方面）に乗り換え、1駅で三田駅に下車。約2〜3分です。",
+        "zh": "在综合运动场站同站台换乘9号线普通列车（中央报勋医院方向），坐1站到三田站下车。约2~3分钟。",
+        "fr": "À Sports Complex, changez sur le même quai pour la ligne 9 omnibus (direction VHS Medical Center) et descendez une station plus loin à Samjeon. Environ 2–3 min.",
+        "de": "Steigen Sie am Sportkomplex am selben Bahnsteig in den Linie-9-Regionalzug (Richtung VHS Medical Center) um und fahren Sie eine Station bis Samjeon. Etwa 2–3 Min.",
+        "it": "A Sports Complex cambia sullo stesso binario al treno ordinario della linea 9 (direzione VHS Medical Center) e scendi una fermata dopo a Samjeon. Circa 2–3 min.",
+        "es": "En Complejo Deportivo, cambia en el mismo andén al tren con paradas de la línea 9 (dirección VHS Medical Center) y baja una parada después en Samjeon. Unos 2–3 min."
+       }
+      ],
+      [
+       {
+        "ko": "삼전역 1번 출구",
+        "en": "Samjeon, Exit 1",
+        "ja": "三田駅1番出口",
+        "zh": "三田站1号出口",
+        "fr": "Samjeon, sortie 1",
+        "de": "Samjeon, Ausgang 1",
+        "it": "Samjeon, uscita 1",
+        "es": "Samjeon, salida 1"
+       },
+       {
+        "ko": "삼전역 1번 출구로 나와 숙소까지 평지로 도보 2~3분입니다.",
+        "en": "Leave by Exit 1 and walk 2–3 minutes on the flat to the house.",
+        "ja": "三田駅1番出口から宿まで平坦な道で徒歩2〜3分です。",
+        "zh": "从三田站1号出口到住处是平路，步行2~3分钟。",
+        "fr": "Sortez par la sortie 1 et marchez 2–3 minutes sur le plat jusqu'au logement.",
+        "de": "Gehen Sie durch Ausgang 1 und laufen Sie 2–3 Minuten eben bis zum Haus.",
+        "it": "Esci dall'uscita 1 e cammina 2–3 minuti in piano fino alla casa.",
+        "es": "Sal por la salida 1 y camina 2–3 minutos llanos hasta la casa."
+       }
+      ]
+     ]
+    },
+    {
+     "type": "heading",
+     "text": {
+      "ko": "방법 2 · 일반열차 직통",
+      "en": "Method 2 · All-stop train, no transfer",
+      "ja": "方法2・普通列車で直通",
+      "zh": "方法2 · 普通列车直达",
+      "fr": "Méthode 2 · Train omnibus direct",
+      "de": "Methode 2 · Regionalzug direkt",
+      "it": "Metodo 2 · Treno ordinario diretto",
+      "es": "Método 2 · Tren con paradas directo"
+     },
+     "sub": {
+      "ko": "약 68분 · 환승 없음",
+      "en": "About 68 min · no transfer",
+      "ja": "約68分・乗り換えなし",
+      "zh": "约68分钟 · 不用换乘",
+      "fr": "Environ 68 min · sans correspondance",
+      "de": "Etwa 68 Min. · kein Umstieg",
+      "it": "Circa 68 min · senza cambi",
+      "es": "Aprox. 68 min · sin transbordo"
+     }
+    },
+    {
+     "type": "steps",
+     "items": [
+      [
+       {
+        "ko": "김포공항역으로",
+        "en": "To Gimpo Airport Station",
+        "ja": "金浦空港駅へ",
+        "zh": "前往金浦机场站",
+        "fr": "Vers la station aéroport de Gimpo",
+        "de": "Zur Station Flughafen Gimpo",
+        "it": "Verso la stazione aeroporto di Gimpo",
+        "es": "Hacia la estación del aeropuerto de Gimpo"
+       },
+       {
+        "ko": "청사에서 안내 표지를 따라 지하 통로로 김포공항역까지 걸어가세요(약 5분).",
+        "en": "Follow the signs from the terminal through the underground walkway to Gimpo Airport Station (about 5 minutes).",
+        "ja": "ターミナルから案内表示に沿って地下通路で金浦空港駅へ（約5分）。",
+        "zh": "从航站楼沿指示牌走地下通道到金浦机场站（约5分钟）。",
+        "fr": "Suivez les panneaux depuis le terminal par le passage souterrain jusqu'à la station aéroport de Gimpo (environ 5 minutes).",
+        "de": "Folgen Sie den Schildern vom Terminal durch den unterirdischen Gang zur Station Flughafen Gimpo (ca. 5 Minuten).",
+        "it": "Segui le indicazioni dal terminal lungo il passaggio sotterraneo fino alla stazione aeroporto di Gimpo (circa 5 minuti).",
+        "es": "Sigue las indicaciones desde la terminal por el paso subterráneo hasta la estación del aeropuerto de Gimpo (unos 5 minutos)."
+       }
+      ],
+      [
+       {
+        "ko": "9호선 일반열차 직통",
+        "en": "Line 9 all-stop, direct",
+        "ja": "9号線一般列車で直通",
+        "zh": "乘坐9号线普通列车直达",
+        "fr": "Ligne 9 omnibus, direct",
+        "de": "Linie 9 Regionalzug, direkt",
+        "it": "Linea 9 ordinario, diretto",
+        "es": "Línea 9 con paradas, directo"
+       },
+       {
+        "ko": "김포공항역에서 ‘중앙보훈병원’ 방면 일반열차를 타고 삼전역까지 갈아타지 않고 한 번에 가세요. 약 68분입니다.",
+        "en": "At Gimpo Airport, take the Line 9 all-stop train toward VHS Medical Center and stay on to Samjeon with no transfer. About 68 min.",
+        "ja": "金浦空港駅で「中央報勳病院」方面の一般列車に乗り、乗り換えずに三田駅まで。約68分です。",
+        "zh": "在金浦机场站乘坐开往中央报勋医院方向的普通列车，不用换乘直接到三田站。约68分钟。",
+        "fr": "À l'aéroport de Gimpo, prenez la ligne 9 omnibus direction VHS Medical Center et restez dans le train jusqu'à Samjeon, sans correspondance. Environ 68 min.",
+        "de": "Nehmen Sie am Flughafen Gimpo den Linie-9-Regionalzug Richtung VHS Medical Center und fahren Sie ohne Umstieg bis Samjeon. Etwa 68 Min.",
+        "it": "All'aeroporto di Gimpo prendi il treno ordinario della linea 9 direzione VHS Medical Center e resta a bordo fino a Samjeon, senza cambi. Circa 68 min.",
+        "es": "En el aeropuerto de Gimpo, toma el tren con paradas de la línea 9 dirección VHS Medical Center y sigue hasta Samjeon sin transbordo. Unos 68 min."
        }
       ],
       [
@@ -12871,8 +13595,7 @@ var CONFIG =
    }
   ]
  }
-};
-</script>
+};</script>
 <script>
 
 (function () {
@@ -13130,6 +13853,50 @@ var CONFIG =
         ol.appendChild(li);
       });
       return ol;
+    },
+    routemap: function (b) {
+      var wrap = el("div", "block rm");
+      var exp = b.express;
+      (b.rows || []).forEach(function (row) {
+        var card = el("div", "rm-row");
+        var head = el("div", "rm-head");
+        head.appendChild(el("span", "rm-label", row.label));
+        if (!isEmpty(row.badge)) { head.appendChild(el("span", "rm-badge", row.badge)); }
+        card.appendChild(head);
+        var nodes = row.nodes || [], legs = row.legs || [];
+        var cols = [];
+        for (var i = 0; i < nodes.length; i++) {
+          cols.push("54px");
+          if (i < nodes.length - 1) { cols.push("1fr"); }
+        }
+        var grid = el("div", "rm-grid");
+        grid.style.gridTemplateColumns = cols.join(" ");
+        nodes.forEach(function (n, i) {
+          var node = el("div", "rm-node", n);
+          node.style.gridColumn = String(i * 2 + 1);
+          node.style.gridRow = "2";
+          grid.appendChild(node);
+        });
+        legs.forEach(function (lg, i) {
+          var c = String(i * 2 + 2);
+          var dir = el("div", "rm-dir");
+          dir.appendChild(el("span", "rm-dir-in", lg.dir));
+          if (lg.express && !isEmpty(exp)) { dir.appendChild(el("span", "rm-exp", exp)); }
+          dir.style.gridColumn = c; dir.style.gridRow = "1";
+          grid.appendChild(dir);
+          var leg = el("div", "rm-leg");
+          leg.appendChild(el("span", "rm-bar " + (lg.line || "line9") + (lg.dashed ? " dashed" : "")));
+          leg.style.gridColumn = c; leg.style.gridRow = "2";
+          grid.appendChild(leg);
+          var tm = el("div", "rm-time");
+          tm.appendChild(el("span", "rm-pill", lg.time));
+          tm.style.gridColumn = c; tm.style.gridRow = "3";
+          grid.appendChild(tm);
+        });
+        card.appendChild(grid);
+        wrap.appendChild(card);
+      });
+      return wrap;
     },
     photos: function (b) {
       var items = b.items || [];
