@@ -2710,14 +2710,14 @@ var CONFIG =
       "house",
       "frame",
       {
-       "ko": "주방 · 거실 · 조명 · 보일러",
-       "en": "Kitchen · living · lights · boiler",
-       "ja": "キッチン・リビング・照明・ボイラー",
-       "zh": "厨房 · 客厅 · 照明 · 锅炉",
-       "fr": "Cuisine · salon · éclairage · chaudière",
-       "de": "Küche · Wohnzimmer · Licht · Heizung",
-       "it": "Cucina · soggiorno · luci · caldaia",
-       "es": "Cocina · salón · luces · caldera"
+       "ko": "주방 · 거실 · 조명 · 보일러 · 냉난방",
+       "en": "Kitchen · living · lights · boiler · A/C & heating",
+       "ja": "キッチン・リビング・照明・ボイラー・冷暖房",
+       "zh": "厨房 · 客厅 · 照明 · 锅炉 · 冷暖空调",
+       "fr": "Cuisine · salon · éclairage · chaudière · clim & chauffage",
+       "de": "Küche · Wohnzimmer · Licht · Heizung · Klima & Heizen",
+       "it": "Cucina · soggiorno · luci · caldaia · clima e riscaldamento",
+       "es": "Cocina · salón · luces · caldera · aire y calefacción"
       }
      ],
      [
@@ -3085,7 +3085,7 @@ var CONFIG =
    "taxi": "택시 밴 우버 카카오 공항 픽업 taxi van uber kakao airport pickup 出租车 打车 面包车 机场 taxi van uber kakao aeroport transfert flughafentransfer flughafentransfer aeroporto trasferimento aeropuerto traslado",
    "delivery": "배달 음식 주문 배달앱 코리아오더 셔틀 딜리버리 korea order shuttle delivery food 外卖 点餐 livraison repas nourriture commander lieferung essen bestellen consegna cibo ordinare comida domicilio pedir",
    "rooms": "객실 침실 방 욕실 수건 침대 14인 rooms bedroom bathroom towels bed 房间 浴室 毛巾 chambres chambre lit salle de bain serviette douche zimmer bett bad handtuch dusche camere camera letto bagno asciugamano doccia habitaciones habitacion cama baño toalla ducha",
-   "house": "주방 거실 조명 보일러 난방 온수 에어컨 kitchen living lights boiler heating air 厨房 客厅 照明 锅炉 暖气 空调 cuisine salon lumiere lumière interrupteur chaudiere chaudière chauffage climatisation kueche küche wohnzimmer licht schalter heizung klimaanlage cucina soggiorno luci interruttore caldaia riscaldamento condizionatore cocina luz interruptor caldera calefaccion calefacción aire acondicionado",
+   "house": "주방 거실 조명 보일러 난방 온수 에어컨 냉난방 냉방 제습 송풍 리모컨 자동 kitchen living lights boiler heating air conditioning cooling dehumidify fan remote 厨房 客厅 照明 锅炉 暖气 空调 制冷 制热 除湿 送风 遥控器 cuisine salon lumiere lumière interrupteur chaudiere chaudière chauffage climatisation déshumidification ventilation télécommande kueche küche wohnzimmer licht schalter heizung klimaanlage kühlen entfeuchten lüften fernbedienung cucina soggiorno luci interruttore caldaia riscaldamento condizionatore raffreddamento deumidifica ventilazione telecomando cocina luz interruptor caldera calefaccion calefacción aire acondicionado frío deshumidificación ventilación mando",
    "meeting": "회의실 빔프로젝터 미팅 세미나 meeting room projector 会议室 投影仪 salle de reunion réunion projecteur besprechungsraum beamer sala riunioni proiettore sala de reuniones proyector",
    "garden": "정원 테라스 웰컴 선물 간식 garden terrace welcome gift 庭院 欢迎 礼物 jardin terrasse cadeau bienvenue collation garten geschenk willkommen giardino regalo benvenuto jardin regalo bienvenida",
    "guasha": "괄사 마사지 gua sha massage 刮痧 按摩 gua sha massage visage gesicht viso cara masaje",
@@ -5514,14 +5514,14 @@ var CONFIG =
     "es": "En casa"
    },
    "sub": {
-    "ko": "주방 · 거실 · 조명 · 보일러",
-    "en": "Kitchen, living room, lights and boiler",
-    "ja": "キッチン・リビング・照明・ボイラー",
-    "zh": "厨房 · 客厅 · 照明 · 锅炉",
-    "fr": "Cuisine, salon, lumière et chaudière",
-    "de": "Küche, Wohnzimmer, Licht und Heizung",
-    "it": "Cucina, soggiorno, luci e caldaia",
-    "es": "Cocina, salón, luces y caldera"
+    "ko": "주방 · 거실 · 조명 · 보일러 · 냉난방",
+    "en": "Kitchen · living · lights · boiler · A/C & heating",
+    "ja": "キッチン・リビング・照明・ボイラー・冷暖房",
+    "zh": "厨房 · 客厅 · 照明 · 锅炉 · 冷暖空调",
+    "fr": "Cuisine · salon · éclairage · chaudière · clim & chauffage",
+    "de": "Küche · Wohnzimmer · Licht · Heizung · Klima & Heizen",
+    "it": "Cucina · soggiorno · luci · caldaia · clima e riscaldamento",
+    "es": "Cocina · salón · luces · caldera · aire y calefacción"
    },
    "back": "hub",
    "tab": "home",
@@ -5982,27 +5982,185 @@ var CONFIG =
      "cap": true
     },
     {
+     "type": "heading",
+     "text": {
+      "ko": "냉난방 (에어컨)",
+      "en": "Air conditioning & heating",
+      "ja": "冷暖房（エアコン）",
+      "zh": "冷暖空调",
+      "fr": "Climatisation & chauffage",
+      "de": "Klimaanlage & Heizung",
+      "it": "Aria condizionata e riscaldamento",
+      "es": "Aire acondicionado y calefacción"
+     },
+     "sub": {
+      "ko": "모드 통일 · 멈추면 리모컨으로 복구",
+      "en": "One mode for the whole house · recover with the remote",
+      "ja": "モードの統一・止まったらリモコンで復旧",
+      "zh": "统一模式 · 停止时用遥控器恢复",
+      "fr": "Un seul mode pour toute la maison · récupérer avec la télécommande",
+      "de": "Ein Modus fürs ganze Haus · Wiederherstellung per Fernbedienung",
+      "it": "Una sola modalità per tutta la casa · ripristino con il telecomando",
+      "es": "Un solo modo para toda la casa · recuperación con el mando"
+     }
+    },
+    {
+     "type": "points",
+     "items": [
+      {
+       "t": {
+        "ko": "집 전체를 냉방 또는 난방 한 가지 모드로 통일해 주세요. 천장형 에어컨 9대가 실외기 2대를 공유해서, 방마다 냉방과 난방을 섞어 쓰면 오류가 나고 작동을 멈춥니다.",
+        "en": "Keep the whole house in one mode: cooling or heating. The nine ceiling air conditioners share two outdoor units, so mixing cooling and heating in different rooms triggers an error and stops them.",
+        "ja": "家全体を冷房か暖房のどちらか1つのモードに統一してください。天井型エアコン9台が室外機2台を共有しているため、部屋ごとに冷房と暖房を混ぜて使うとエラーになり、運転が止まります。",
+        "zh": "请将整栋房屋统一为制冷或制热中的一种模式。9台吊顶空调共用2台室外机，各房间冷热混用会报错并停止运行。",
+        "fr": "Gardez toute la maison dans un seul mode : climatisation ou chauffage. Les neuf climatiseurs de plafond partagent deux unités extérieures : mélanger clim et chauffage d'une pièce à l'autre déclenche une erreur et les arrête.",
+        "de": "Halten Sie das ganze Haus in einem einzigen Modus: Kühlen oder Heizen. Die neun Deckenklimaanlagen teilen sich zwei Außengeräte – Kühlen und Heizen in verschiedenen Räumen gemischt führt zu einem Fehler und stoppt sie.",
+        "it": "Tieni tutta la casa in un'unica modalità: freddo o caldo. I nove condizionatori a soffitto condividono due unità esterne: mescolare freddo e caldo tra le stanze provoca un errore e li blocca.",
+        "es": "Mantén toda la casa en un solo modo: frío o calor. Los nueve aires acondicionados de techo comparten dos unidades exteriores, así que mezclar frío y calor entre habitaciones provoca un error y los detiene."
+       }
+      },
+      {
+       "t": {
+        "ko": "냉방·제습끼리는 함께 쓸 수 있고, 난방은 난방끼리만 함께 쓸 수 있습니다. 바람만 필요한 방은 송풍(또는 공기청정)을 이용하세요.",
+        "en": "Cooling and dehumidifying can run together, while heating can only be used together with heating. For a room that only needs air circulation, use Fan (or Air Purify).",
+        "ja": "冷房・除湿は一緒に使えますが、暖房は暖房同士でのみ一緒に使えます。風だけ必要な部屋は送風（または空気清浄）をご利用ください。",
+        "zh": "制冷、除湿可以一起使用，制热只能与制热一起使用。只需送风的房间请使用送风（或空气净化）。",
+        "fr": "Climatisation et déshumidification peuvent fonctionner ensemble ; le chauffage uniquement avec le chauffage. Pour une pièce qui a seulement besoin d'air, utilisez Ventilation (ou Purification de l'air).",
+        "de": "Kühlen und Entfeuchten können zusammen laufen, Heizen nur mit Heizen. Für einen Raum, der nur Luft braucht, verwenden Sie Lüften (oder Luftreinigung).",
+        "it": "Freddo e deumidifica possono funzionare insieme; il caldo solo insieme al caldo. Per una stanza che ha bisogno solo di aria, usa Ventilazione (o Purificazione dell'aria).",
+        "es": "Frío y deshumidificación pueden funcionar juntos; la calefacción solo con calefacción. Para una habitación que solo necesita aire, usa Ventilación (o Purificación de aire)."
+       }
+      },
+      {
+       "t": {
+        "ko": "‘자동(AI)’ 모드는 기기가 냉방·난방을 오가며 충돌을 낼 수 있으니, 리모컨에서 냉방 또는 난방을 직접 선택해 주세요.",
+        "en": "Auto (AI) mode can make units switch between cooling and heating and clash, so choose Cool or Heat directly on the remote.",
+        "ja": "「自動（AI）」モードは機器が冷房と暖房を行き来して衝突することがあるため、リモコンで冷房または暖房を直接選んでください。",
+        "zh": "“自动(AI)”模式可能使机器在制冷与制热之间来回切换而产生冲突，请在遥控器上直接选择制冷或制热。",
+        "fr": "Le mode Auto (AI) peut faire passer les appareils du froid au chaud et créer un conflit : sélectionnez directement Froid ou Chauffage sur la télécommande.",
+        "de": "Der Modus Auto (KI) kann dazu führen, dass Geräte zwischen Kühlen und Heizen wechseln und sich widersprechen – wählen Sie auf der Fernbedienung direkt Kühlen oder Heizen.",
+        "it": "La modalità Auto (AI) può far passare le unità da freddo a caldo e creare conflitti: seleziona direttamente Freddo o Caldo sul telecomando.",
+        "es": "El modo Auto (IA) puede hacer que los equipos alternen entre frío y calor y entren en conflicto: elige directamente Frío o Calor en el mando."
+       }
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "text": {
+      "ko": "모드가 달라 멈췄을 때",
+      "en": "If the units stop after mixed modes",
+      "ja": "モードが違って止まったとき",
+      "zh": "因模式不同而停止时",
+      "fr": "Si les appareils s'arrêtent à cause d'un mode différent",
+      "de": "Wenn die Geräte wegen gemischter Modi stoppen",
+      "it": "Se le unità si fermano per modalità diverse",
+      "es": "Si los equipos se detienen por modos diferentes"
+     },
+     "sub": {
+      "ko": "리모컨만으로 복구할 수 있습니다",
+      "en": "You can recover using only the remote",
+      "ja": "リモコンだけで復旧できます",
+      "zh": "只用遥控器即可恢复",
+      "fr": "Vous pouvez récupérer avec la seule télécommande",
+      "de": "Sie können allein mit der Fernbedienung wiederherstellen",
+      "it": "Puoi ripristinare usando solo il telecomando",
+      "es": "Puedes recuperarlo solo con el mando"
+     }
+    },
+    {
+     "type": "steps",
+     "items": [
+      [
+       {
+        "ko": "9대 전원 모두 끄기",
+        "en": "Turn off all nine units",
+        "ja": "9台すべての電源を切る",
+        "zh": "关闭全部9台电源",
+        "fr": "Éteindre les neuf appareils",
+        "de": "Alle neun Geräte ausschalten",
+        "it": "Spegni tutte e nove le unità",
+        "es": "Apaga los nueve equipos"
+       },
+       {
+        "ko": "리모컨으로 천장형 에어컨 9대의 전원을 모두 끄고 3~5분 기다려 주세요.",
+        "en": "Using the remote, turn off all nine ceiling air conditioners and wait 3–5 minutes.",
+        "ja": "リモコンで天井型エアコン9台の電源をすべて切り、3〜5分お待ちください。",
+        "zh": "用遥控器关闭9台吊顶空调的电源，等待3~5分钟。",
+        "fr": "Éteignez les neuf climatiseurs de plafond avec la télécommande et attendez 3 à 5 minutes.",
+        "de": "Schalten Sie alle neun Deckenklimaanlagen mit der Fernbedienung aus und warten Sie 3–5 Minuten.",
+        "it": "Spegni tutti e nove i condizionatori a soffitto con il telecomando e aspetta 3–5 minuti.",
+        "es": "Apaga los nueve aires acondicionados de techo con el mando y espera de 3 a 5 minutos."
+       }
+      ],
+      [
+       {
+        "ko": "한 대씩 같은 모드로 다시 켜기",
+        "en": "Turn them on one by one in the same mode",
+        "ja": "1台ずつ同じモードで入れ直す",
+        "zh": "逐台以同一模式重新开启",
+        "fr": "Rallumer un par un dans le même mode",
+        "de": "Eines nach dem anderen im selben Modus einschalten",
+        "it": "Riaccendi una alla volta nella stessa modalità",
+        "es": "Enciéndelos uno a uno en el mismo modo"
+       },
+       {
+        "ko": "한 대씩 켜면서 모두 같은 모드(겨울 난방 / 여름 냉방)로 맞춰 주세요.",
+        "en": "As you switch them on one by one, set every unit to the same mode (heating in winter, cooling in summer).",
+        "ja": "1台ずつつけながら、すべて同じモード（冬は暖房／夏は冷房）に合わせてください。",
+        "zh": "逐台开启，同时将全部设为同一模式（冬季制热／夏季制冷）。",
+        "fr": "En les rallumant un par un, réglez-les tous sur le même mode (chauffage en hiver, climatisation en été).",
+        "de": "Stellen Sie beim Einschalten nacheinander alle Geräte auf denselben Modus (im Winter Heizen, im Sommer Kühlen).",
+        "it": "Mentre le riaccendi una alla volta, imposta tutte sulla stessa modalità (caldo d'inverno, freddo d'estate).",
+        "es": "A medida que los enciendas uno a uno, ponlos todos en el mismo modo (calor en invierno, frío en verano)."
+       }
+      ],
+      [
+       {
+        "ko": "그래도 오류가 계속되면",
+        "en": "If the error persists",
+        "ja": "それでもエラーが続くとき",
+        "zh": "若错误仍然持续",
+        "fr": "Si l'erreur persiste",
+        "de": "Wenn der Fehler bleibt",
+        "it": "Se l'errore continua",
+        "es": "Si el error continúa"
+       },
+       {
+        "ko": "작동하지 않거나 오류 숫자가 계속 뜨면 리모컨 조작을 멈추고, 오류 화면 사진을 찍어 호스트에게 연락해 주세요.",
+        "en": "If the units do not work or the error number stays on screen, stop using the remote, take a photo of the error screen and contact the host.",
+        "ja": "動かない、またはエラー番号が表示され続けるときはリモコンの操作をやめ、エラー画面の写真を撮ってホストへご連絡ください。",
+        "zh": "若仍无法运行或错误代码持续显示，请停止使用遥控器，拍下错误画面照片并联系房东。",
+        "fr": "Si les appareils ne fonctionnent pas ou si le numéro d'erreur reste affiché, arrêtez la télécommande, prenez une photo de l'écran d'erreur et contactez l'hôte.",
+        "de": "Wenn die Geräte nicht laufen oder die Fehlernummer stehen bleibt, hören Sie mit der Fernbedienung auf, fotografieren Sie den Fehlerbildschirm und kontaktieren Sie den Host.",
+        "it": "Se le unità non funzionano o il numero di errore resta visibile, smetti di usare il telecomando, fotografa lo schermo dell'errore e contatta l'host.",
+        "es": "Si los equipos no funcionan o el número de error sigue en pantalla, deja de usar el mando, haz una foto de la pantalla de error y contacta con el anfitrión."
+       }
+      ]
+     ]
+    },
+    {
      "type": "note",
      "tone": "accent",
      "title": {
-      "ko": "냉방과 난방을 동시에 쓰지 마세요",
-      "en": "Don't mix cooling and heating",
-      "ja": "冷房と暖房を同時に使わないでください",
-      "zh": "不要同时使用制冷和制热",
-      "fr": "Ne mélangez pas clim et chauffage",
-      "de": "Kühlen und Heizen nicht mischen",
-      "it": "Non mescolare raffreddamento e riscaldamento",
-      "es": "No mezcles aire acondicionado y calefacción"
+      "ko": "차단기·기기 본체는 직접 만지지 마세요",
+      "en": "Do not touch the breaker or the units themselves",
+      "ja": "分電盤・機器本体には触れないでください",
+      "zh": "请勿自行触碰配电箱或空调机身",
+      "fr": "Ne touchez ni au disjoncteur ni aux appareils",
+      "de": "Berühren Sie weder Sicherungskasten noch die Geräte selbst",
+      "it": "Non toccare il quadro elettrico né le unità",
+      "es": "No toques el cuadro eléctrico ni los equipos"
      },
      "text": {
-      "ko": "냉방과 난방을 동시에 쓰지 마세요 천장형 에어컨 9대가 실외기 2대에 연결되어 있어, 방마다 모드를 섞으면 오류가 나 작동이 멈출 수 있습니다. 집 전체를 냉방 또는 난방 한 가지 모드로만 사용해 주세요.",
-      "en": "Never mix cooling and heating nine ceiling air conditioners run off two outdoor units, so mixing modes between rooms can trigger an error and stop them. Keep the whole house in one mode: cooling only or heating only.",
-      "ja": "冷房と暖房を同時に使わないでください 天井のエアコン9台が室外機2台につながっているため、部屋ごとにモードを混ぜるとエラーになり停止することがあります。家全体を冷房か暖房のどちらか一方でご使用ください。",
-      "zh": "请勿同时使用制冷与制热 9 台吊顶空调连接 2 台室外机，各房间模式混用可能报错并停止运行。请整栋房屋统一使用制冷或制热其中一种模式。",
-      "fr": "Ne mélangez jamais climatisation et chauffage : les neuf climatiseurs de plafond fonctionnent sur deux unités extérieures, et mélanger les modes d'une pièce à l'autre peut déclencher une erreur et les arrêter. Gardez toute la maison dans un seul mode : froid uniquement ou chaud uniquement.",
-      "de": "Kühlen und Heizen nie mischen: Neun Deckenklimaanlagen laufen an zwei Außengeräten. Werden die Modi zwischen den Räumen gemischt, kann ein Fehler auftreten und sie stoppen. Bleiben Sie im ganzen Haus in einem Modus: nur kühlen oder nur heizen.",
-      "it": "Non mescolare mai raffreddamento e riscaldamento: nove condizionatori a soffitto funzionano su due unità esterne, e mescolare le modalità tra le stanze può causare un errore e bloccarli. Tieni tutta la casa in un'unica modalità: solo freddo o solo caldo.",
-      "es": "Nunca mezcles aire acondicionado y calefacción: nueve aires acondicionados de techo funcionan con dos unidades exteriores, y mezclar modos entre habitaciones puede provocar un error y detenerlos. Mantén toda la casa en un solo modo: solo frío o solo calor."
+      "ko": "천장형 기기 본체나 차단기는 직접 조작하지 마시고, 호스트가 안내할 때까지 기다려 주세요.",
+      "en": "Please do not touch the ceiling units or the breaker yourself; wait until the host gives you instructions.",
+      "ja": "天井型機器の本体や分電盤は自分で操作せず、ホストからの案内をお待ちください。",
+      "zh": "请勿自行操作吊顶空调机身或配电箱，等待房东的指引。",
+      "fr": "Ne manipulez pas vous-même les appareils de plafond ni le disjoncteur ; attendez les instructions de l'hôte.",
+      "de": "Bedienen Sie die Deckenklimageräte und den Sicherungskasten nicht selbst; warten Sie auf die Anweisungen des Hosts.",
+      "it": "Non manovrare da solo le unità a soffitto né il quadro elettrico; attendi le indicazioni dell'host.",
+      "es": "No manipules por tu cuenta los equipos de techo ni el cuadro eléctrico; espera las indicaciones del anfitrión."
      }
     },
     {
@@ -11129,14 +11287,14 @@ var CONFIG =
         "es": "¿Y si el aire acondicionado deja de funcionar?"
        },
        {
-        "ko": "천장형 에어컨 9대가 실외기 2대에 연결되어 있어, 방마다 냉방과 난방 모드를 섞으면 오류가 나 작동이 멈출 수 있습니다. 모든 에어컨을 끄고 5분 뒤 집 전체를 한 가지 모드로 다시 켜 주세요.",
-        "en": "Nine ceiling units run off two outdoor units, so mixing cooling and heating around the house can trigger an error and stop them. Turn every unit off, wait 5 minutes, then start them again in one mode only.",
-        "ja": "天井型エアコン9台が室外機2台につながっているため、部屋ごとに冷房と暖房を混ぜるとエラーで止まることがあります。すべてのエアコンを切り、5分後に家全体を1つのモードで入れ直してください。",
-        "zh": "九台天花板空调连接两台室外机，各房间冷暖气模式混用会报错停机。请把所有空调关掉，等5分钟后整栋只用一种模式重新开启。",
-        "fr": "Neuf climatiseurs de plafond fonctionnent sur deux unités extérieures : mélanger clim et chauffage d'une pièce à l'autre peut déclencher une erreur et les arrêter. Éteignez toutes les unités, attendez 5 minutes, puis rallumez-les dans un seul mode.",
-        "de": "Neun Deckenklimaanlagen laufen an zwei Außengeräten – werden Kühlen und Heizen von Raum zu Raum gemischt, kann ein Fehler auftreten und sie stoppen. Schalten Sie alle Geräte aus, warten Sie 5 Minuten und starten Sie sie dann in nur einem Modus.",
-        "it": "Nove condizionatori a soffitto funzionano su due unità esterne: mescolare freddo e caldo tra le stanze può causare un errore e fermarli. Spegni tutte le unità, aspetta 5 minuti e riaccendile in una sola modalità.",
-        "es": "Nueve aires acondicionados de techo funcionan con dos unidades exteriores: mezclar frío y calor entre habitaciones puede provocar un error y detenerlos. Apaga todas las unidades, espera 5 minutos y enciéndelas de nuevo en un solo modo."
+        "ko": "천장형 에어컨 9대가 실외기 2대를 공유해서, 방마다 냉방과 난방을 섞으면 오류가 나 작동을 멈춥니다. 리모컨으로 9대 전원을 모두 끄고 3~5분 뒤 한 대씩 같은 모드로 다시 켜 주세요. ‘자동(AI)’ 모드 대신 냉방 또는 난방을 직접 맞추고, 그래도 오류 숫자가 계속 뜨면 차단기나 본체는 만지지 말고 오류 화면 사진과 함께 호스트에게 연락해 주세요.",
+        "en": "Nine ceiling units share two outdoor units, so mixing cooling and heating between rooms can trigger an error and stop them. Using the remote, turn all nine off, wait 3–5 minutes, then switch them on one by one in the same mode. Choose Cool or Heat directly instead of Auto (AI); if the error code persists, do not touch the breaker or the unit itself and contact the host with a photo of the error screen.",
+        "ja": "天井型エアコン9台が室外機2台を共有しているため、部屋ごとに冷房と暖房を混ぜるとエラーになり止まります。リモコンで9台すべての電源を切り、3〜5分後に1台ずつ同じモードで入れ直してください。「自動（AI）」モードではなく冷房または暖房を直接選び、それでもエラー番号が続く場合は分電盤や本体に触れず、エラー画面の写真と一緒にホストへご連絡ください。",
+        "zh": "9台吊顶空调共用2台室外机，各房间冷热混用会报错停机。请用遥控器将9台全部关闭，3~5分钟后逐台以同一模式重新开启。请勿使用“自动(AI)”模式，直接选择制冷或制热；若错误代码仍持续显示，请勿触碰配电箱或机身，拍下错误画面照片并联系房东。",
+        "fr": "Les neuf climatiseurs de plafond partagent deux unités extérieures : mélanger clim et chauffage d'une pièce à l'autre peut déclencher une erreur et les arrêter. Avec la télécommande, éteignez les neuf, attendez 3 à 5 minutes, puis rallumez-les un par un dans le même mode. Choisissez directement Froid ou Chauffage plutôt que Auto (AI) ; si le code d'erreur persiste, ne touchez ni au disjoncteur ni à l'appareil et contactez l'hôte avec une photo de l'écran d'erreur.",
+        "de": "Neun Deckenklimaanlagen teilen sich zwei Außengeräte – Kühlen und Heizen in verschiedenen Räumen gemischt kann einen Fehler auslösen und sie stoppen. Schalten Sie mit der Fernbedienung alle neun aus, warten Sie 3–5 Minuten und schalten Sie sie dann nacheinander im selben Modus wieder ein. Wählen Sie direkt Kühlen oder Heizen statt Auto (KI); bleibt die Fehlernummer, berühren Sie weder Sicherungskasten noch Gerät und kontaktieren Sie den Host mit einem Foto des Fehlerbildschirms.",
+        "it": "Nove condizionatori a soffitto condividono due unità esterne: mescolare freddo e caldo tra le stanze può causare un errore e fermarli. Con il telecomando spegni tutti e nove, aspetta 3–5 minuti e riaccendili uno alla volta nella stessa modalità. Scegli direttamente Freddo o Caldo invece di Auto (AI); se il codice errore resta, non toccare il quadro elettrico né l'unità e contatta l'host con una foto dello schermo di errore.",
+        "es": "Nueve aires acondicionados de techo comparten dos unidades exteriores: mezclar frío y calor entre habitaciones puede provocar un error y detenerlos. Con el mando, apaga los nueve, espera de 3 a 5 minutos y vuelve a encenderlos uno a uno en el mismo modo. Elige directamente Frío o Calor en lugar de Auto (IA); si el código de error sigue apareciendo, no toques el cuadro eléctrico ni el equipo y contacta con el anfitrión con una foto de la pantalla de error."
        },
        "house",
        {
